@@ -1,0 +1,9 @@
+{
+  "name": "Teaching & Learning Playbook — St Anne's Catholic Primary School",
+  "short_name": "T&L Playbook",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#16633b",
+  "icons": [{ "src": "icons/shield.png", "sizes": "360x540", "type": "image/png" }]
+}

@@ -1,0 +1,3823 @@
+
+(function(){
+/* ===== icons.jsx (inlined so the playbook also works when opened directly from the unzipped folder) ===== */
+/* ============================================================================
+   ICON SYSTEM — consistent 24px line icons, stroke = currentColor
+   <Icon name="modelling" /> ;  exported to window.Icon
+   ============================================================================ */
+const {
+  createElement: h
+} = React;
+const ICON_PATHS = {
+  /* ---- strategy icons (Lucide-standard geometry, 24px grid) ---- */
+  "modelling": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M2 3h20"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m7 21 5-5 5 5"
+  })),
+  "cold-calling": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "m18 14 4 4-4 4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m18 2 4 4-4 4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M2 6h1.972a4 4 0 0 1 3.6 2.2"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"
+  })),
+  "targeted-questioning": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "10"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "6"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "2"
+  })),
+  "active-listening": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"
+  })),
+  "breaking-the-plane": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M3 5v14"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M21 12H7"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m15 18 6-6-6-6"
+  })),
+  "think-pair-share": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"
+  })),
+  "mini-whiteboards": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"
+  })),
+  "agree-challenge-build": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+  })),
+  "movement": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M12 2v20"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m15 19-3 3-3-3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m19 9 3 3-3 3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M2 12h20"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m5 9-3 3 3 3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m9 5 3-3 3 3"
+  })),
+  "peer-self-assessment": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
+    width: "8",
+    height: "4",
+    x: "8",
+    y: "2",
+    rx: "1",
+    ry: "1"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m9 14 2 2 4-4"
+  })),
+  "intensive-interactions": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M8 12h.01"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 12h.01"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M16 12h.01"
+  })),
+  "praise": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+  })),
+  "low-stakes-quiz": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "5",
+    width: "6",
+    height: "6",
+    rx: "1"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m3 17 2 2 4-4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M13 6h8"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M13 12h8"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M13 18h8"
+  })),
+  "whole-class-feedback": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M13 8H7"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M17 12H7"
+  })),
+  "responsive-teaching": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M21 3v5h-5"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M8 16H3v5"
+  })),
+  /* ---- phase / section ---- */
+  "found": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
+    width: "7",
+    height: "7",
+    x: "14",
+    y: "3",
+    rx: "1"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"
+  })),
+  "i-do": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "7",
+    r: "4"
+  })),
+  "we-do": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "9",
+    cy: "7",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M22 21v-2a4 4 0 0 0-3-3.87"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M16 3.13a4 4 0 0 1 0 7.75"
+  })),
+  "you-do": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "9",
+    cy: "7",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m16 11 2 2 4-4"
+  })),
+  "research": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M12 7v14"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+  })),
+  "ethos": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+  })),
+  "cross": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M12 4v16M6 9.5h12"
+  })),
+  /* ---- UI ---- */
+  "search": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+    cx: "11",
+    cy: "11",
+    r: "8"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m21 21-4.35-4.35"
+  })),
+  "print": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "6",
+    y: "14",
+    width: "12",
+    height: "8",
+    rx: "1"
+  })),
+  "check": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M20 6 9 17l-5-5"
+  })),
+  "check-circle": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "10"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m9 12 2 2 4-4"
+  })),
+  "plus-circle": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "10"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M8 12h8"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 8v8"
+  })),
+  "edit": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m15 5 4 4"
+  })),
+  "close": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M18 6 6 18"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m6 6 12 12"
+  })),
+  "arrow-right": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M5 12h14"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m12 5 7 7-7 7"
+  })),
+  "arrow-left": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "m12 19-7-7 7-7"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M19 12H5"
+  })),
+  "chevron-right": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "m9 18 6-6-6-6"
+  })),
+  "chevron-down": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "m6 9 6 6 6-6"
+  })),
+  "download": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m7 10 5 5 5-5"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 15V3"
+  })),
+  "list": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M3 12h.01"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M3 18h.01"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M3 6h.01"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M8 12h13"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M8 18h13"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M8 6h13"
+  })),
+  "map": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M15 5.764v15"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M9 3.236v15"
+  })),
+  "warn": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 9v4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 17h.01"
+  })),
+  "steps": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M10 12h11"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M10 18h11"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M10 6h11"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M4 10h2"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M4 6h1v4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"
+  })),
+  "eye": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "3"
+  })),
+  "inclusion": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+    cx: "16",
+    cy: "4",
+    r: "1"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m18 19 1-7-6 1"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m5 8 3-3 5.5 3-2.36 3.5"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M4.24 14.5a5 5 0 0 0 6.88 6"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M13.76 17.5a5 5 0 0 0-6.88-6"
+  })),
+  "sparkle": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M20 3v4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M22 5h-4"
+  })),
+  "mail": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
+    width: "20",
+    height: "16",
+    x: "2",
+    y: "4",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+  })),
+  "sliders": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("line", {
+    x1: "21",
+    x2: "14",
+    y1: "4",
+    y2: "4"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "10",
+    x2: "3",
+    y1: "4",
+    y2: "4"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "21",
+    x2: "12",
+    y1: "12",
+    y2: "12"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "8",
+    x2: "3",
+    y1: "12",
+    y2: "12"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "21",
+    x2: "16",
+    y1: "20",
+    y2: "20"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "12",
+    x2: "3",
+    y1: "20",
+    y2: "20"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "14",
+    x2: "14",
+    y1: "2",
+    y2: "6"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "8",
+    x2: "8",
+    y1: "10",
+    y2: "14"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "16",
+    x2: "16",
+    y1: "18",
+    y2: "22"
+  })),
+  "image": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("rect", {
+    width: "18",
+    height: "18",
+    x: "3",
+    y: "3",
+    rx: "2",
+    ry: "2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "9",
+    cy: "9",
+    r: "2"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+  })),
+  "brain": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"
+  })),
+  "whatsapp": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    fill: "currentColor",
+    stroke: "none",
+    d: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
+  }))
+};
+function Icon({
+  name,
+  size = 24,
+  stroke = 2,
+  className = "",
+  style = {}
+}) {
+  const path = ICON_PATHS[name] || ICON_PATHS["sparkle"];
+  return h("svg", {
+    className,
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: stroke,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    style,
+    "aria-hidden": "true"
+  }, path);
+}
+window.Icon = Icon;
+})();
+
+
+(function(){
+/* ===== researchGraphics.jsx (inlined so the playbook also works when opened directly from the unzipped folder) ===== */
+/* ============================================================================
+   RESEARCH GRAPHICS — a bespoke conceptual illustration per research area.
+   Brand palette, geometric, professional. viewBox 0 0 220 140.
+   <ResearchGraphic id="rosenshine" />  →  window.ResearchGraphic
+   ============================================================================ */
+(function () {
+  const G = "#16633b",
+    G2 = "#2c9a5f",
+    T = "#1f7d86",
+    GD = "#d99a14",
+    GD2 = "#f4c23d",
+    INK = "#13201a",
+    DK = "#0c3a23",
+    W = "#ffffff";
+  const TINT = {
+    green: "#e7f1ea",
+    teal: "#e2f0f1",
+    gold: "#fbf0d6"
+  };
+  const h = React.createElement;
+
+  // small helpers ----------------------------------------------------------
+  const star = (cx, cy, r, fill, key) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + i * Math.PI / 5;
+      const rr = i % 2 ? r * 0.46 : r;
+      pts.push((cx + rr * Math.cos(ang)).toFixed(1) + "," + (cy + rr * Math.sin(ang)).toFixed(1));
+    }
+    return h("polygon", {
+      key,
+      points: pts.join(" "),
+      fill
+    });
+  };
+  const cube = (x, y, s, front, top, side, key) => h("g", {
+    key
+  }, h("polygon", {
+    points: `${x},${y} ${x + s * 0.28},${y - s * 0.28} ${x + s + s * 0.28},${y - s * 0.28} ${x + s},${y}`,
+    fill: top
+  }), h("polygon", {
+    points: `${x + s},${y} ${x + s + s * 0.28},${y - s * 0.28} ${x + s + s * 0.28},${y + s - s * 0.28} ${x + s},${y + s}`,
+    fill: side
+  }), h("rect", {
+    x,
+    y,
+    width: s,
+    height: s,
+    rx: 2,
+    fill: front
+  }));
+  const SCENES = {
+    /* 1 — Rosenshine: staircase of explicit steps to a goal flag */
+    rosenshine: {
+      tint: "green",
+      art: [h("rect", {
+        key: 1,
+        x: 16,
+        y: 104,
+        width: 40,
+        height: 24,
+        rx: 3,
+        fill: T
+      }), h("rect", {
+        key: 2,
+        x: 56,
+        y: 86,
+        width: 40,
+        height: 42,
+        rx: 3,
+        fill: G2
+      }), h("rect", {
+        key: 3,
+        x: 96,
+        y: 66,
+        width: 40,
+        height: 62,
+        rx: 3,
+        fill: T
+      }), h("rect", {
+        key: 4,
+        x: 136,
+        y: 44,
+        width: 40,
+        height: 84,
+        rx: 3,
+        fill: G
+      }), h("circle", {
+        key: 5,
+        cx: 36,
+        cy: 94,
+        r: 9,
+        fill: GD2,
+        stroke: W,
+        strokeWidth: 2
+      }), h("line", {
+        key: 6,
+        x1: 168,
+        y1: 44,
+        x2: 168,
+        y2: 14,
+        stroke: INK,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }), h("polygon", {
+        key: 7,
+        points: "168,16 194,24 168,33",
+        fill: GD2
+      })]
+    },
+    /* 2 — Cognitive Load: funnel into a 3-slot working memory */
+    clt: {
+      tint: "teal",
+      art: [h("circle", {
+        key: 1,
+        cx: 62,
+        cy: 14,
+        r: 5,
+        fill: G2
+      }), h("circle", {
+        key: 2,
+        cx: 92,
+        cy: 9,
+        r: 5,
+        fill: GD2
+      }), h("circle", {
+        key: 3,
+        cx: 122,
+        cy: 15,
+        r: 5,
+        fill: T
+      }), h("circle", {
+        key: 4,
+        cx: 150,
+        cy: 10,
+        r: 5,
+        fill: G2
+      }), h("circle", {
+        key: 5,
+        cx: 106,
+        cy: 21,
+        r: 5,
+        fill: GD
+      }), h("polygon", {
+        key: 6,
+        points: "46,32 174,32 130,64 90,64",
+        fill: W,
+        stroke: T,
+        strokeWidth: 3,
+        strokeLinejoin: "round"
+      }), h("rect", {
+        key: 7,
+        x: 98,
+        y: 64,
+        width: 24,
+        height: 12,
+        fill: W,
+        stroke: T,
+        strokeWidth: 3
+      }), h("rect", {
+        key: 8,
+        x: 68,
+        y: 86,
+        width: 84,
+        height: 34,
+        rx: 9,
+        fill: W,
+        stroke: G,
+        strokeWidth: 3
+      }), h("circle", {
+        key: 9,
+        cx: 90,
+        cy: 103,
+        r: 7,
+        fill: G
+      }), h("circle", {
+        key: 10,
+        cx: 110,
+        cy: 103,
+        r: 7,
+        fill: T
+      }), h("circle", {
+        key: 11,
+        cx: 130,
+        cy: 103,
+        r: 7,
+        fill: GD2
+      })]
+    },
+    /* 3 — Vygotsky: ZPD ring, learner reaching a more-knowledgeable other */
+    vygotsky: {
+      tint: "green",
+      art: [h("ellipse", {
+        key: 1,
+        cx: 110,
+        cy: 78,
+        rx: 74,
+        ry: 46,
+        fill: "none",
+        stroke: GD,
+        strokeWidth: 3,
+        strokeDasharray: "6 7"
+      }), h("g", {
+        key: 2,
+        stroke: G2,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }, h("line", {
+        x1: 92,
+        y1: 108,
+        x2: 122,
+        y2: 62
+      }), h("line", {
+        x1: 104,
+        y1: 112,
+        x2: 134,
+        y2: 66
+      }), h("line", {
+        x1: 97,
+        y1: 100,
+        x2: 114,
+        y2: 96
+      }), h("line", {
+        x1: 104,
+        y1: 88,
+        x2: 121,
+        y2: 84
+      }), h("line", {
+        x1: 111,
+        y1: 76,
+        x2: 128,
+        y2: 72
+      })), h("circle", {
+        key: 3,
+        cx: 78,
+        cy: 104,
+        r: 11,
+        fill: G
+      }), h("circle", {
+        key: 4,
+        cx: 142,
+        cy: 56,
+        r: 11,
+        fill: T
+      }), h("circle", {
+        key: 5,
+        cx: 142,
+        cy: 56,
+        r: 4,
+        fill: GD2
+      })]
+    },
+    /* 4 — Piaget: children actively constructing knowledge from blocks */
+    piaget: {
+      tint: "gold",
+      art: [cube(46, 84, 34, G2, G, DK, "a"), cube(96, 84, 34, T, "#2a8f98", "#0c3d42", "b"), cube(71, 48, 34, GD2, GD, "#9c6c0a", "c"), h("path", {
+        key: "arr",
+        d: "M150,40 q22,4 16,28",
+        fill: "none",
+        stroke: INK,
+        strokeWidth: 2.5,
+        strokeLinecap: "round"
+      }), h("polygon", {
+        key: "arrh",
+        points: "160,66 168,68 166,58",
+        fill: INK
+      })]
+    },
+    /* 5 — Teach Like a Champion: champion rosette */
+    tlac: {
+      tint: "green",
+      art: [h("polygon", {
+        key: 1,
+        points: "96,92 112,92 108,128 100,118 92,128",
+        fill: G
+      }), h("polygon", {
+        key: 2,
+        points: "108,92 124,92 128,128 116,120 108,128",
+        fill: T
+      }), h("g", {
+        key: 3,
+        stroke: GD,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }, h("line", {
+        x1: 110,
+        y1: 18,
+        x2: 110,
+        y2: 30
+      }), h("line", {
+        x1: 150,
+        y1: 30,
+        x2: 142,
+        y2: 40
+      }), h("line", {
+        x1: 70,
+        y1: 30,
+        x2: 78,
+        y2: 40
+      }), h("line", {
+        x1: 160,
+        y1: 66,
+        x2: 148,
+        y2: 66
+      }), h("line", {
+        x1: 60,
+        y1: 66,
+        x2: 72,
+        y2: 66
+      })), h("circle", {
+        key: 4,
+        cx: 110,
+        cy: 64,
+        r: 34,
+        fill: W,
+        stroke: GD,
+        strokeWidth: 4
+      }), h("circle", {
+        key: 5,
+        cx: 110,
+        cy: 64,
+        r: 26,
+        fill: GD2
+      }), star(110, 64, 17, DK, "st")]
+    },
+    /* 6 — Formative Assessment: gauge + check, adapt loop */
+    formative: {
+      tint: "teal",
+      art: [h("path", {
+        key: 1,
+        d: "M52,104 A58,58 0 0 1 168,104",
+        fill: W,
+        stroke: G,
+        strokeWidth: 3
+      }), h("g", {
+        key: 2,
+        stroke: T,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }, h("line", {
+        x1: 60,
+        y1: 90,
+        x2: 68,
+        y2: 86
+      }), h("line", {
+        x1: 74,
+        y1: 66,
+        x2: 80,
+        y2: 73
+      }), h("line", {
+        x1: 110,
+        y1: 54,
+        x2: 110,
+        y2: 63
+      }), h("line", {
+        x1: 146,
+        y1: 66,
+        x2: 140,
+        y2: 73
+      }), h("line", {
+        x1: 160,
+        y1: 90,
+        x2: 152,
+        y2: 86
+      })), h("line", {
+        key: 3,
+        x1: 110,
+        y1: 104,
+        x2: 138,
+        y2: 70,
+        stroke: G,
+        strokeWidth: 4,
+        strokeLinecap: "round"
+      }), h("circle", {
+        key: 4,
+        cx: 110,
+        cy: 104,
+        r: 7,
+        fill: INK
+      }), h("circle", {
+        key: 5,
+        cx: 170,
+        cy: 50,
+        r: 16,
+        fill: G
+      }), h("path", {
+        key: 6,
+        d: "M163,50 l5,5 9,-10",
+        fill: "none",
+        stroke: W,
+        strokeWidth: 3,
+        strokeLinecap: "round",
+        strokeLinejoin: "round"
+      })]
+    },
+    /* 7 — Retrieval: forgetting curve with retrieval boosts */
+    retrieval: {
+      tint: "gold",
+      art: [h("line", {
+        key: 1,
+        x1: 38,
+        y1: 22,
+        x2: 38,
+        y2: 112,
+        stroke: INK,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }), h("line", {
+        key: 2,
+        x1: 38,
+        y1: 112,
+        x2: 194,
+        y2: 112,
+        stroke: INK,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }), h("path", {
+        key: 3,
+        d: "M44,46 Q66,84 84,86 L84,52 Q108,90 126,90 L126,56 Q152,92 188,96",
+        fill: "none",
+        stroke: G,
+        strokeWidth: 3.5,
+        strokeLinecap: "round",
+        strokeLinejoin: "round"
+      }), h("g", {
+        key: 4,
+        fill: GD
+      }, h("polygon", {
+        points: "84,50 78,62 90,62"
+      }), h("polygon", {
+        points: "126,54 120,66 132,66"
+      })), h("circle", {
+        key: 5,
+        cx: 44,
+        cy: 46,
+        r: 4,
+        fill: G
+      })]
+    },
+    /* 8 — Metacognition: head with a self-monitoring loop */
+    metacognition: {
+      tint: "green",
+      art: [h("path", {
+        key: 1,
+        d: "M110,28 a42,42 0 1 1 -30,72 l-14,2 6,-16 a42,42 0 0 1 38,-58 z",
+        fill: W,
+        stroke: G,
+        strokeWidth: 3,
+        strokeLinejoin: "round"
+      }), h("path", {
+        key: 2,
+        d: "M124,58 a20,20 0 1 1 -20,-16",
+        fill: "none",
+        stroke: T,
+        strokeWidth: 3.5,
+        strokeLinecap: "round"
+      }), h("polygon", {
+        key: 3,
+        points: "100,40 116,40 108,30",
+        fill: T
+      }), h("circle", {
+        key: 4,
+        cx: 108,
+        cy: 70,
+        r: 9,
+        fill: GD2
+      }), h("line", {
+        key: 5,
+        x1: 108,
+        y1: 79,
+        x2: 108,
+        y2: 86,
+        stroke: GD,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      })]
+    },
+    /* 9 — Dialogic: two voices in exchange */
+    dialogic: {
+      tint: "teal",
+      art: [h("g", {
+        key: 1
+      }, h("rect", {
+        x: 30,
+        y: 34,
+        width: 78,
+        height: 46,
+        rx: 13,
+        fill: G
+      }), h("polygon", {
+        points: "46,80 46,98 64,80",
+        fill: G
+      }), h("circle", {
+        cx: 52,
+        cy: 57,
+        r: 5,
+        fill: W
+      }), h("circle", {
+        cx: 69,
+        cy: 57,
+        r: 5,
+        fill: W
+      }), h("circle", {
+        cx: 86,
+        cy: 57,
+        r: 5,
+        fill: W
+      })), h("g", {
+        key: 2
+      }, h("rect", {
+        x: 112,
+        y: 62,
+        width: 78,
+        height: 46,
+        rx: 13,
+        fill: GD2
+      }), h("polygon", {
+        points: "174,108 174,126 156,108",
+        fill: GD2
+      }), h("line", {
+        x1: 126,
+        y1: 80,
+        x2: 176,
+        y2: 80,
+        stroke: DK,
+        strokeWidth: 4,
+        strokeLinecap: "round"
+      }), h("line", {
+        x1: 126,
+        y1: 92,
+        x2: 164,
+        y2: 92,
+        stroke: DK,
+        strokeWidth: 4,
+        strokeLinecap: "round"
+      })), h("path", {
+        key: 3,
+        d: "M150,40 q24,6 16,24",
+        fill: "none",
+        stroke: T,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }), h("polygon", {
+        key: 4,
+        points: "160,62 169,66 169,55",
+        fill: T
+      })]
+    },
+    /* 10 — Feedback: where I am → where to go, with an improve-loop */
+    feedback: {
+      tint: "gold",
+      art: [h("path", {
+        key: 1,
+        d: "M44,98 C80,98 78,52 116,52 C150,52 150,70 176,58",
+        fill: "none",
+        stroke: G,
+        strokeWidth: 3,
+        strokeDasharray: "2 8",
+        strokeLinecap: "round"
+      }), h("circle", {
+        key: 2,
+        cx: 44,
+        cy: 98,
+        r: 9,
+        fill: GD2,
+        stroke: GD,
+        strokeWidth: 2
+      }), h("circle", {
+        key: 3,
+        cx: 108,
+        cy: 53,
+        r: 6,
+        fill: T
+      }), h("line", {
+        key: 4,
+        x1: 182,
+        y1: 30,
+        x2: 182,
+        y2: 62,
+        stroke: INK,
+        strokeWidth: 3,
+        strokeLinecap: "round"
+      }), h("polygon", {
+        key: 5,
+        points: "182,30 158,37 182,46",
+        fill: G
+      }), h("path", {
+        key: 6,
+        d: "M176,68 q-26,18 -44,2",
+        fill: "none",
+        stroke: T,
+        strokeWidth: 2.5,
+        strokeLinecap: "round"
+      }), h("polygon", {
+        key: 7,
+        points: "134,62 130,74 142,72",
+        fill: T
+      })]
+    },
+    /* 11 — Kounin: teacher 'withitness' — an aware eye over the whole class */
+    behaviour: {
+      tint: "green",
+      art: [h("path", {
+        key: 1,
+        d: "M74,38 Q110,14 146,38 Q110,62 74,38 Z",
+        fill: W,
+        stroke: G,
+        strokeWidth: 3,
+        strokeLinejoin: "round"
+      }), h("circle", {
+        key: 2,
+        cx: 110,
+        cy: 38,
+        r: 11,
+        fill: T
+      }), h("circle", {
+        key: 3,
+        cx: 110,
+        cy: 38,
+        r: 4,
+        fill: GD2
+      }), h("path", {
+        key: 4,
+        d: "M70,70 Q110,52 150,70",
+        fill: "none",
+        stroke: T,
+        strokeWidth: 2.5,
+        strokeLinecap: "round",
+        opacity: .6
+      }), h("path", {
+        key: 5,
+        d: "M60,84 Q110,60 160,84",
+        fill: "none",
+        stroke: T,
+        strokeWidth: 2.5,
+        strokeLinecap: "round",
+        opacity: .35
+      }), h("g", {
+        key: 6
+      }, [64, 90, 116, 142].map((x, i) => h("rect", {
+        key: "r1" + i,
+        x,
+        y: 100,
+        width: 22,
+        height: 14,
+        rx: 3,
+        fill: i % 2 ? T : G2
+      })), [78, 104, 130].map((x, i) => h("rect", {
+        key: "r2" + i,
+        x,
+        y: 120,
+        width: 22,
+        height: 14,
+        rx: 3,
+        fill: i % 2 ? G2 : T
+      })))]
+    }
+  };
+
+  /* Quiet editorial treatment: tinted panel + one line icon from the site's own
+     icon language (no bespoke scene art). */
+  const RC_ICON = {
+    rosenshine: "steps",
+    clt: "agree-challenge-build",
+    vygotsky: "we-do",
+    piaget: "found",
+    tlac: "praise",
+    formative: "check-circle",
+    retrieval: "responsive-teaching",
+    metacognition: "brain",
+    dialogic: "think-pair-share",
+    feedback: "whole-class-feedback",
+    behaviour: "eye"
+  };
+  function ResearchGraphic({
+    id,
+    className
+  }) {
+    const s = SCENES[id];
+    const tint = s ? TINT[s.tint] : TINT.green;
+    return h("div", {
+      className: "rc-illus" + (className ? " " + className : ""),
+      style: {
+        background: tint
+      },
+      "aria-hidden": "true"
+    }, h(window.Icon, {
+      name: RC_ICON[id] || "research",
+      size: 52,
+      stroke: 1.4
+    }));
+  }
+  window.ResearchGraphic = ResearchGraphic;
+})();
+})();
+
+
+(function(){
+/* ===== dialogue.jsx — professional dialogue prompts + EEF conversation cycle ===== */
+(function () {
+  const h = React.createElement;
+  const STAGE_C = ["#16633b", "#1f7d86", "#2c9a5f", "#c9941f", "#0c3a23"];
+
+  /* Cycle ring graphic — recreates the five-stage diagram from the EEF's
+     'Professional Development Conversation Cycle' tool in our brand palette. */
+  function CycleRing({
+    size = 280,
+    active = -1,
+    mini = false
+  }) {
+    const c = size / 2,
+      R = size * (mini ? 0.34 : 0.355);
+    const P = deg => {
+      const a = deg * Math.PI / 180;
+      return [c + R * Math.cos(a), c + R * Math.sin(a)];
+    };
+    const nodes = [0, 1, 2, 3, 4].map(i => {
+      const [x, y] = P(-90 + i * 72);
+      return {
+        x,
+        y,
+        i
+      };
+    });
+    if (mini) {
+      return h("svg", {
+        width: size,
+        height: size,
+        viewBox: `0 0 ${size} ${size}`,
+        className: "dlg-ring",
+        "aria-hidden": true
+      }, h("circle", {
+        cx: c,
+        cy: c,
+        r: R,
+        fill: "none",
+        stroke: "var(--line-strong)",
+        strokeWidth: 1.5
+      }), nodes.map(n => h("circle", {
+        key: n.i,
+        cx: n.x,
+        cy: n.y,
+        r: n.i === active ? 5.5 : 3,
+        fill: n.i === active ? "var(--gold-400)" : "var(--green-200)",
+        stroke: n.i === active ? "var(--green-800)" : "none",
+        strokeWidth: 1.5
+      })), active >= 0 && h("text", {
+        x: c,
+        y: c + 5,
+        textAnchor: "middle",
+        fontSize: 14,
+        fontWeight: 800,
+        fill: "var(--green-800)",
+        fontFamily: "var(--display)"
+      }, active + 1));
+    }
+    const nr = size * 0.093;
+    const gap = Math.asin((nr + 6) / R) * 180 / Math.PI;
+    const arcs = [0, 1, 2, 3, 4].map(i => {
+      const a1 = -90 + i * 72 + gap,
+        a2 = -90 + (i + 1) * 72 - gap - 5;
+      const [x1, y1] = P(a1),
+        [x2, y2] = P(a2);
+      return h("path", {
+        key: i,
+        d: `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`,
+        fill: "none",
+        stroke: "var(--green-200)",
+        strokeWidth: 2.5,
+        markerEnd: "url(#pdc-arr)"
+      });
+    });
+    return h("svg", {
+      width: "100%",
+      viewBox: `0 0 ${size} ${size}`,
+      className: "pdc-ring",
+      role: "img",
+      "aria-label": "The five-stage professional development conversation cycle: prepare, build knowledge, develop practice, embed and review, review goals"
+    }, h("defs", null, h("marker", {
+      id: "pdc-arr",
+      viewBox: "0 0 10 10",
+      refX: 8,
+      refY: 5,
+      markerWidth: 7,
+      markerHeight: 7,
+      orient: "auto-start-reverse"
+    }, h("path", {
+      d: "M0,0 L10,5 L0,10 z",
+      fill: "var(--green-500)"
+    }))), arcs, nodes.map(n => h("g", {
+      key: n.i
+    }, h("circle", {
+      cx: n.x,
+      cy: n.y,
+      r: nr,
+      fill: "#fff",
+      stroke: STAGE_C[n.i],
+      strokeWidth: 3
+    }), h("text", {
+      x: n.x,
+      y: n.y + nr * 0.34,
+      textAnchor: "middle",
+      fontSize: nr * 0.95,
+      fontWeight: 800,
+      fill: STAGE_C[n.i],
+      fontFamily: "var(--display)"
+    }, n.i + 1))), size >= 220 && h("text", {
+      x: c,
+      y: c - 4,
+      textAnchor: "middle",
+      fontSize: size * 0.09,
+      fontWeight: 800,
+      fill: "var(--green-800)",
+      fontFamily: "var(--display)"
+    }, "5"), size >= 220 && h("text", {
+      x: c,
+      y: c + size * 0.055,
+      textAnchor: "middle",
+      fontSize: size * 0.04,
+      fontWeight: 700,
+      fill: "var(--ink-500)",
+      letterSpacing: ".1em"
+    }, "CONVERSATIONS"));
+  }
+
+  /* Reflection prompts card — one per section of the playbook */
+  function DialogueCard({
+    sec,
+    className
+  }) {
+    const ctx = window.useCtx();
+    const D = ctx.content.dialogue;
+    if (!D || !D.sections || !D.sections[sec]) return null;
+    const s = D.sections[sec];
+    const stage = D.cycle[s.stage - 1] || {};
+    return h("section", {
+      className: "dlg-card" + (className ? " " + className : "")
+    }, h("div", {
+      className: "dlg-head"
+    }, h(CycleRing, {
+      mini: true,
+      active: s.stage - 1,
+      size: 48
+    }), h("div", null, h("div", {
+      className: "dlg-kick"
+    }, "Professional dialogue"), h("div", {
+      className: "dlg-stage"
+    }, "Conversation cycle · Stage " + s.stage + " — " + stage.title))), h(window.Editable, {
+      className: "dlg-lead text-pretty",
+      tag: "p",
+      value: s.lead,
+      path: ["dialogue", "sections", sec, "lead"]
+    }), h(window.EList, {
+      items: s.questions,
+      path: ["dialogue", "sections", sec, "questions"],
+      className: "dlg-qs",
+      addLabel: "Add question",
+      render: (q, i, tools) => h("li", {
+        key: i
+      }, h("span", {
+        className: "dlg-qmark"
+      }, "Q" + (i + 1)), h("span", {
+        className: "dlg-qtxt"
+      }, h(window.Editable, {
+        value: q,
+        path: ["dialogue", "sections", sec, "questions", i],
+        tag: "span"
+      }), tools))
+    }), h("div", {
+      className: "dlg-cite"
+    }, h(window.Icon, {
+      name: "research",
+      size: 14
+    }), h("span", null, "Prompts adapted from the ", h("a", {
+      href: D.sourceUrl,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, D.sourceTitle), " — " + D.sourceOrg), sec !== "research" && h("a", {
+      className: "dlg-more no-print",
+      onClick: () => ctx.go({
+        view: "research"
+      })
+    }, "See the full cycle", h(window.Icon, {
+      name: "arrow-right",
+      size: 13
+    }))));
+  }
+
+  /* Full cycle panel — shown on the Research page */
+  function PDCyclePanel() {
+    const ctx = window.useCtx();
+    const D = ctx.content.dialogue;
+    if (!D) return null;
+    return h("section", {
+      className: "pdc"
+    }, h("div", {
+      className: "pdc-head"
+    }, h("div", {
+      className: "kicker"
+    }, "Professional dialogue"), h("h2", {
+      className: "text-pretty"
+    }, "How we talk about this evidence"), h(window.Editable, {
+      className: "pdc-lead text-pretty",
+      tag: "p",
+      value: D.intro,
+      path: ["dialogue", "intro"]
+    })), h("div", {
+      className: "pdc-grid"
+    }, h("figure", {
+      className: "pdc-fig"
+    }, h(CycleRing, {
+      size: 290
+    }), h("figcaption", {
+      className: "pdc-figcap"
+    }, "The five-stage cycle — " + D.sourceTitle + " (" + D.sourceOrg + ")")), h("ol", {
+      className: "pdc-stages"
+    }, D.cycle.map((st, i) => h("li", {
+      key: i
+    }, h("span", {
+      className: "pdc-n",
+      style: {
+        background: STAGE_C[i]
+      }
+    }, i + 1), h("div", null, h("h4", null, st.title), h("p", null, st.points.join(" · "))))))), h(DialogueCard, {
+      sec: "research"
+    }), h("div", {
+      className: "pdc-actions no-print"
+    }, h("button", {
+      className: "act-btn primary",
+      onClick: () => ctx.go({
+        view: "plan"
+      })
+    }, h(window.Icon, {
+      name: "edit",
+      size: 17
+    }), "Open my action plan")), h("p", {
+      className: "pdc-cite"
+    }, D.sourceNote));
+  }
+  Object.assign(window, {
+    CycleRing,
+    DialogueCard,
+    PDCyclePanel
+  });
+})();
+})();
+
+
+(function(){
+/* ===== tools.jsx — term focus band, reflection journal, action plan, print view ===== */
+(function () {
+  const h = React.createElement;
+  const {
+    useState,
+    useRef,
+    useEffect
+  } = React;
+  const PLAN_KEY = "pbpro-plan-v1";
+  const STAGE_C = ["#16633b", "#1f7d86", "#2c9a5f", "#c9941f", "#0c3a23"];
+  const readJSON = (k, f) => {
+    try {
+      return JSON.parse(localStorage.getItem(k)) || f;
+    } catch (e) {
+      return f;
+    }
+  };
+  const writeJSON = (k, v) => {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+  };
+  const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>");
+
+  /* --- This term's focus (home page) --- */
+  function TermFocusBand() {
+    const ctx = window.useCtx();
+    const C = ctx.content,
+      T = C.termFocus;
+    if (!T || !(T.strategies || []).length && !ctx.editMode) return null;
+    const chosen = (T.strategies || []).map(id => C.strategies.find(s => s.id === id)).filter(s => s && !s.hidden);
+    const avail = C.strategies.filter(s => !s.hidden && !(T.strategies || []).includes(s.id));
+    return h("section", {
+      className: "tf-band"
+    }, h("div", {
+      className: "tf-inner"
+    }, h("div", {
+      className: "tf-side"
+    }, h("div", {
+      className: "tf-kick"
+    }, h(window.Icon, {
+      name: "sparkle",
+      size: 15
+    }), "This term's focus"), h("h3", null, h(window.Editable, {
+      value: T.term,
+      path: ["termFocus", "term"],
+      tag: "span"
+    })), h(window.Editable, {
+      className: "tf-note text-pretty",
+      tag: "p",
+      value: T.note,
+      path: ["termFocus", "note"]
+    }), h("button", {
+      className: "tf-plan no-print",
+      onClick: () => ctx.go({
+        view: "plan"
+      })
+    }, h(window.Icon, {
+      name: "edit",
+      size: 15
+    }), "Open my action plan", h(window.Icon, {
+      name: "arrow-right",
+      size: 14
+    }))), h("div", {
+      className: "tf-strats"
+    }, chosen.map(s => h("div", {
+      key: s.id,
+      className: "tf-chip-wrap",
+      style: window.phaseVars(s.phase)
+    }, h("button", {
+      className: "tf-chip",
+      onClick: () => ctx.go({
+        view: "strategy",
+        id: s.id
+      })
+    }, h("span", {
+      className: "tf-ic"
+    }, h(window.Icon, {
+      name: s.icon,
+      size: 22
+    })), h("span", {
+      className: "tf-body"
+    }, h("span", {
+      className: "tf-t"
+    }, s.title), h("span", {
+      className: "tf-s"
+    }, s.summary)), h(window.Icon, {
+      name: "arrow-right",
+      size: 16
+    })), ctx.editMode && h("button", {
+      className: "tf-x",
+      title: "Remove from focus",
+      onClick: () => ctx.edit(["termFocus", "strategies"], T.strategies.filter(x => x !== s.id))
+    }, h(window.Icon, {
+      name: "close",
+      size: 13
+    })))), ctx.editMode && avail.length > 0 && h("select", {
+      className: "tf-add",
+      value: "",
+      onChange: e => {
+        if (e.target.value) ctx.edit(["termFocus", "strategies"], [...(T.strategies || []), e.target.value]);
+      }
+    }, h("option", {
+      value: ""
+    }, "+ Add a focus strategy\u2026"), avail.map(s => h("option", {
+      key: s.id,
+      value: s.id
+    }, s.title))))));
+  }
+
+  /* --- Reflection journal (strategy page) --- */
+  function ReflectionJournal({
+    id
+  }) {
+    const ctx = window.useCtx();
+    const [saved, setSaved] = useState(false);
+    const ref = useRef(null);
+    const notes = ctx.notes || {};
+    const save = () => {
+      const t = ref.current.innerText.replace(/\u00a0/g, " ").trim();
+      if (t === (notes[id] || "")) return;
+      ctx.setNote(id, t);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 1500);
+    };
+    return h("div", {
+      className: "journal no-print"
+    }, h("div", {
+      className: "jr-head"
+    }, h("span", {
+      className: "jr-ic"
+    }, h(window.Icon, {
+      name: "edit",
+      size: 16
+    })), h("div", null, h("h4", null, "My reflection \u2014 what impact did I see?"), h("p", null, "A line or two of classroom evidence. Saved on this device only \u2014 it appears in your action plan, ready for your PD conversation.")), saved && h("span", {
+      className: "jr-saved"
+    }, h(window.Icon, {
+      name: "check",
+      size: 13
+    }), " Saved")), h("div", {
+      className: "jr-box",
+      ref,
+      contentEditable: true,
+      suppressContentEditableWarning: true,
+      "data-ph": "e.g. More children answered first time this week \u2014 including two of my quieter children\u2026",
+      onBlur: save,
+      dangerouslySetInnerHTML: {
+        __html: esc(notes[id] || "")
+      }
+    }));
+  }
+
+  /* --- Fillable field --- */
+  function PlanField({
+    label,
+    value,
+    onSave,
+    small
+  }) {
+    const ref = useRef(null);
+    return h("div", {
+      className: "ap-field" + (small ? " small" : "")
+    }, h("label", null, label), h("div", {
+      className: "ap-box",
+      ref,
+      contentEditable: true,
+      suppressContentEditableWarning: true,
+      onBlur: () => onSave(ref.current.innerText.replace(/\u00a0/g, " ").trim()),
+      dangerouslySetInnerHTML: {
+        __html: esc(value)
+      }
+    }));
+  }
+  const PLAN_ROWS = [{
+    id: "r1",
+    stages: [1],
+    title: "Prepare, Reflect and Plan",
+    fields: [["date", "Date"], ["focus", "Agreed focus"], ["short", "Short term goal"], ["long", "Long term goal"]]
+  }, {
+    id: "r2",
+    stages: [2],
+    title: "Build Knowledge and Motivate",
+    fields: [["date", "Date"], ["impact", "Impact on children"], ["evidence", "What does the evidence tell us?"], ["bets", "Identified as 'best bets'"]]
+  }, {
+    id: "r3",
+    stages: [3, 4],
+    title: "Develop and embed practice",
+    fields: [["date", "Date"], ["develop", "Support for developing practice"], ["embed", "Support for embedding practice"], ["context", "Context for practice"]]
+  }, {
+    id: "r4",
+    stages: [5],
+    title: "Agree new goals",
+    fields: [["date", "Date"], ["successes", "Successes"], ["shortRev", "Review short term goals"], ["longRev", "Review long term goals"]]
+  }];
+
+  /* --- Personal action plan (fillable + printable) --- */
+  function ActionPlanView() {
+    const ctx = window.useCtx();
+    const C = ctx.content,
+      D = C.dialogue || {};
+    const [plan, setPlanState] = useState(() => readJSON(PLAN_KEY, {
+      name: "",
+      role: "",
+      rows: {}
+    }));
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, []);
+    const commit = n => {
+      setPlanState(n);
+      writeJSON(PLAN_KEY, n);
+    };
+    const saveTop = k => v => commit({
+      ...plan,
+      [k]: v
+    });
+    const saveField = (row, f) => v => commit({
+      ...plan,
+      rows: {
+        ...plan.rows,
+        [row]: {
+          ...(plan.rows[row] || {}),
+          [f]: v
+        }
+      }
+    });
+    const reset = () => {
+      if (confirm("Start a new action plan? Your current plan on this device will be cleared.")) commit({
+        name: "",
+        role: "",
+        rows: {}
+      });
+    };
+    const notes = ctx.notes || {};
+    const evid = C.strategies.filter(s => !s.hidden && (ctx.tried[s.id] || notes[s.id]));
+    const emailPlan = () => {
+      const L = ["Professional Development Action Plan \u2014 " + C.meta.school];
+      if (plan.name) L.push("Name: " + plan.name + (plan.role ? " (" + plan.role + ")" : ""));
+      PLAN_ROWS.forEach(r => {
+        const d = plan.rows[r.id] || {};
+        if (r.fields.some(([k]) => d[k])) {
+          L.push("", r.title.toUpperCase());
+          r.fields.forEach(([k, lab]) => {
+            if (d[k]) L.push(lab + ": " + d[k]);
+          });
+        }
+      });
+      if (evid.length) {
+        L.push("", "CLASSROOM EVIDENCE");
+        evid.forEach(s => L.push("\u2022 " + s.title + (notes[s.id] ? " \u2014 " + notes[s.id] : " (tried)")));
+      }
+      L.push("", "For the designed version: open " + location.href + " and choose Print / PDF, then attach the saved PDF to this email.");
+      location.href = "mailto:?subject=" + encodeURIComponent("PD action plan \u2014 " + (plan.name || C.meta.school)) + "&body=" + encodeURIComponent(L.join("\n"));
+    };
+    return h("div", {
+      className: "page view-enter ap-page",
+      style: window.phaseVars("i-do")
+    }, h("div", {
+      className: "qr-toolbar no-print"
+    }, h("button", {
+      className: "dt-back",
+      onClick: () => ctx.go({
+        view: "home"
+      })
+    }, h(window.Icon, {
+      name: "arrow-left",
+      size: 16
+    }), "Back to journey"), h("div", {
+      className: "qr-share"
+    }, h("button", {
+      className: "act-btn",
+      onClick: reset
+    }, h(window.Icon, {
+      name: "close",
+      size: 16
+    }), "Start a new plan"), h("button", {
+      className: "act-btn",
+      onClick: emailPlan,
+      title: "Opens an email with your plan as text \u2014 attach the saved PDF for the designed version"
+    }, h(window.Icon, {
+      name: "mail",
+      size: 18
+    }), "Email my plan"), h("button", {
+      className: "act-btn primary",
+      onClick: () => window.print()
+    }, h(window.Icon, {
+      name: "print",
+      size: 18
+    }), "Print / PDF"))), h("p", {
+      className: "pb-hint no-print"
+    }, "To share as a PDF: press Print / PDF, choose \u2018Save as PDF\u2019 as the destination, then attach the saved file to an email. \u2018Email my plan\u2019 drafts the email for you with your plan as text."), h("div", {
+      className: "print-only print-header"
+    }, h("div", {
+      className: "ph-left"
+    }, h("img", {
+      src: C.meta.logo || "icons/shield.png",
+      alt: ""
+    }), h("div", null, h("div", {
+      className: "ph-school"
+    }, C.meta.school), h("div", {
+      className: "ph-motto"
+    }, C.meta.motto))), h("div", {
+      className: "ph-right"
+    }, h("div", {
+      className: "ph-doc"
+    }, "Professional Development Action Plan"), h("div", {
+      className: "ph-meta"
+    }, C.meta.title), h("div", {
+      className: "ph-date"
+    }, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated))), h("div", {
+      className: "page-head ap-head"
+    }, h("div", null, h("div", {
+      className: "kicker"
+    }, "Professional dialogue"), h("h1", {
+      className: "text-pretty"
+    }, "My action plan"), h("p", {
+      className: "ph-lead text-pretty"
+    }, "This plan supports professional development conversations between individuals \u2014 peer to peer, or leader to educator. The time between conversations is flexible, as long as momentum and impact are maintained. Everything you type saves automatically on this device.")), window.CycleRing && h("div", {
+      className: "ap-ring"
+    }, h(window.CycleRing, {
+      size: 160
+    }))), h("div", {
+      className: "ap-who"
+    }, h(PlanField, {
+      label: "Name",
+      value: plan.name,
+      onSave: saveTop("name"),
+      small: true
+    }), h(PlanField, {
+      label: "Role",
+      value: plan.role,
+      onSave: saveTop("role"),
+      small: true
+    })), PLAN_ROWS.map(row => h("section", {
+      key: row.id,
+      className: "ap-row"
+    }, h("div", {
+      className: "ap-row-h"
+    }, h("span", {
+      className: "ap-badges"
+    }, row.stages.map(n => h("span", {
+      key: n,
+      className: "ap-n",
+      style: {
+        background: STAGE_C[n - 1]
+      }
+    }, n))), h("h3", null, row.title), row.stages.length > 1 && D.cycle && h("span", {
+      className: "ap-row-sub"
+    }, row.stages.map(n => (D.cycle[n - 1] || {}).title).join(" \u00b7 "))), h("div", {
+      className: "ap-grid"
+    }, row.fields.map(([f, label]) => h(PlanField, {
+      key: f,
+      label,
+      value: (plan.rows[row.id] || {})[f] || "",
+      onSave: saveField(row.id, f),
+      small: f === "date"
+    }))))), evid.length > 0 && h("section", {
+      className: "ap-evid"
+    }, h("h3", null, h(window.Icon, {
+      name: "check-circle",
+      size: 18
+    }), "My classroom evidence"), h("p", {
+      className: "ap-evid-lead"
+    }, "Strategies you've tried, with your reflections \u2014 ready to bring to the conversation."), h("ul", null, evid.map(s => h("li", {
+      key: s.id
+    }, h("b", null, s.title), notes[s.id] ? h("span", null, " \u2014 " + notes[s.id]) : h("em", null, " \u2014 tried; add a reflection on the strategy page."))))), D.sourceNote && h("p", {
+      className: "ap-cite"
+    }, "Template adapted from the ", h("a", {
+      href: D.sourceUrl,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, D.sourceTitle), " action plan \u2014 " + D.sourceOrg + "."));
+  }
+
+  /* --- Whole-playbook print view --- */
+  function PrintView() {
+    const ctx = window.useCtx();
+    const C = ctx.content,
+      D = C.dialogue;
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, []);
+    const stratsOf = pid => C.strategies.filter(s => s.phase === pid && !s.hidden);
+    return h("div", {
+      className: "pb-book view-enter",
+      style: window.phaseVars("i-do")
+    }, h("div", {
+      className: "qr-toolbar no-print"
+    }, h("button", {
+      className: "dt-back",
+      onClick: () => ctx.go({
+        view: "home"
+      })
+    }, h(window.Icon, {
+      name: "arrow-left",
+      size: 16
+    }), "Back to journey"), h("button", {
+      className: "act-btn primary",
+      onClick: () => window.print()
+    }, h(window.Icon, {
+      name: "print",
+      size: 18
+    }), "Print / Save as PDF")), h("p", {
+      className: "pb-hint no-print"
+    }, "This view lays the whole playbook out for print \u2014 cover, ethos, foundations, research and every strategy card. In the print dialog choose 'Save as PDF', then attach the saved file to an email to share it with governors or colleagues."), h("section", {
+      className: "pb-cover"
+    }, h("img", {
+      className: "pb-logo",
+      src: C.meta.logo || "icons/shield.png",
+      alt: ""
+    }), h("div", {
+      className: "pb-school"
+    }, C.meta.school), h("div", {
+      className: "pb-motto"
+    }, C.meta.motto), h("h1", null, C.meta.title), h("p", {
+      className: "pb-intro text-pretty"
+    }, C.meta.intro), h("div", {
+      className: "pb-meta"
+    }, "Version " + (C.meta.version || 1) + " \u00b7 Updated " + C.meta.updated)), C.ethos && h("section", {
+      className: "pb-sec"
+    }, h("div", {
+      className: "kicker"
+    }, C.ethos.kicker || "Prologue"), h("h2", null, C.ethos.title), h("p", {
+      className: "pb-lead"
+    }, C.ethos.lead), h("p", {
+      className: "pb-ctx"
+    }, C.ethos.context), h("ul", {
+      className: "pb-list"
+    }, (C.ethos.points || []).map((p, i) => h("li", {
+      key: i
+    }, p)))), h("section", {
+      className: "pb-sec"
+    }, h("div", {
+      className: "kicker"
+    }, C.preconditions.chapter + " \u00b7 Foundations"), h("h2", null, C.preconditions.title), h("p", {
+      className: "pb-lead"
+    }, C.preconditions.lead), C.preconditions.groups.map((g, i) => h("div", {
+      key: g.id,
+      className: "pb-group"
+    }, h("h3", null, i + 1 + ". " + g.title), h("ul", {
+      className: "pb-list"
+    }, g.items.map((it, j) => h("li", {
+      key: j
+    }, it)))))), h("section", {
+      className: "pb-sec"
+    }, h("div", {
+      className: "kicker"
+    }, "Evidence base"), h("h2", null, "Research-informed practice"), h("p", {
+      className: "pb-lead"
+    }, C.researchIntro), C.research.map(r => h("div", {
+      key: r.id,
+      className: "pb-research"
+    }, h("h3", null, r.name), h("div", {
+      className: "pb-who"
+    }, r.who), h("p", null, r.text)))), D && h("section", {
+      className: "pb-sec"
+    }, h("div", {
+      className: "kicker"
+    }, "Professional dialogue"), h("h2", null, "The professional development conversation cycle"), h("p", {
+      className: "pb-lead"
+    }, D.intro), h("ol", {
+      className: "pb-cycle"
+    }, D.cycle.map((st, i) => h("li", {
+      key: i
+    }, h("b", null, i + 1 + ". " + st.title), " \u2014 " + st.points.join("; ") + "."))), h("p", {
+      className: "pb-cite"
+    }, D.sourceNote)), C.phases.map(p => h(React.Fragment, {
+      key: p.id
+    }, h("section", {
+      className: "pb-phase",
+      style: window.phaseVars(p.id)
+    }, h("div", {
+      className: "kicker"
+    }, p.chapter), h("h2", null, p.label + " \u2014 " + p.name), h("p", {
+      className: "pb-lead"
+    }, p.lead || p.tagline)), stratsOf(p.id).map(s => h("div", {
+      key: s.id,
+      className: "pb-cardwrap",
+      style: window.phaseVars(s.phase)
+    }, h(window.QRCard, {
+      s
+    }))))), h("footer", {
+      className: "pb-foot"
+    }, C.meta.school + " \u00b7 " + C.meta.title + " \u00b7 Updated " + C.meta.updated));
+  }
+  Object.assign(window, {
+    TermFocusBand,
+    ReflectionJournal,
+    ActionPlanView,
+    PrintView
+  });
+})();
+})();
+
+
+(function(){
+/* ===== media.jsx — classroom video clips + five-picture reel (research page) ===== */
+(function () {
+  const h = React.createElement;
+  const {
+    useState,
+    useRef,
+    useEffect
+  } = React;
+  function VideoCard({
+    it,
+    idx
+  }) {
+    const ctx = window.useCtx();
+    const ref = useRef(null);
+    const [on, setOn] = useState(false);
+    const P = ["researchMedia", "videos", idx];
+    const toggle = () => {
+      const v = ref.current;
+      if (!v) return;
+      if (v.paused) {
+        v.play();
+        setOn(true);
+      } else {
+        v.pause();
+        setOn(false);
+      }
+    };
+    return h("figure", {
+      className: "vc"
+    }, it.src ? h("div", {
+      className: "vc-frame"
+    }, h("video", {
+      ref,
+      src: it.src,
+      poster: it.poster || undefined,
+      muted: true,
+      loop: true,
+      playsInline: true,
+      preload: "metadata",
+      onClick: toggle,
+      onEnded: () => setOn(false)
+    }), h("button", {
+      className: "vc-play" + (on ? " on" : ""),
+      onClick: toggle,
+      "aria-label": on ? "Pause clip" : "Play clip"
+    }, on ? h("span", {
+      className: "vc-pause"
+    }) : h("span", {
+      className: "vc-tri"
+    })), h("span", {
+      className: "vc-len"
+    }, "0:10")) : h("div", {
+      className: "vc-frame vc-ph"
+    }, h(window.Icon, {
+      name: "image",
+      size: 26
+    }), h("span", null, "Clip coming soon"), ctx.editMode && h("em", null, "Drop the video file into assets/videos/ then paste its path below.")), ctx.editMode && h("input", {
+      className: "vc-src",
+      value: it.src || "",
+      spellCheck: false,
+      placeholder: "assets/videos/clip.mp4",
+      onChange: e => ctx.edit([...P, "src"], e.target.value)
+    }), h("figcaption", null, h("span", {
+      className: "vc-note"
+    }, h(window.Editable, {
+      value: it.note,
+      path: [...P, "note"],
+      tag: "span"
+    })), h("span", {
+      className: "vc-t"
+    }, h(window.Editable, {
+      value: it.title,
+      path: [...P, "title"],
+      tag: "span"
+    }))));
+  }
+  function PhotoReel() {
+    const ctx = window.useCtx();
+    const slides = ctx.content.researchMedia.reel;
+    const [i, setI] = useState(0);
+    const [playing, setPlaying] = useState(true);
+    const any = slides.some(s => s.src);
+    useEffect(() => {
+      if (!playing || ctx.editMode) return;
+      const t = setTimeout(() => setI(v => (v + 1) % slides.length), 4000);
+      return () => clearTimeout(t);
+    }, [i, playing, slides.length, ctx.editMode]);
+    const go = d => setI(v => (v + d + slides.length) % slides.length);
+    const s = slides[i];
+    return h("div", {
+      className: "reel"
+    }, h("div", {
+      className: "reel-bars"
+    }, slides.map((_, k) => h("span", {
+      key: k,
+      className: "rb" + (k < i ? " done" : k === i ? " act" : ""),
+      onClick: () => setI(k)
+    }, k === i && playing && !ctx.editMode ? h("i", {
+      key: "a" + i,
+      className: "rb-fill"
+    }) : null))), h("div", {
+      className: "reel-frame"
+    }, s.src || ctx.editMode ? h(window.PhotoSlot, {
+      key: "s" + i,
+      src: s.src,
+      alt: s.caption || "",
+      path: ["researchMedia", "reel", i, "src"],
+      label: "Add picture " + (i + 1) + " of " + slides.length
+    }) : h("div", {
+      className: "reel-ph"
+    }, h(window.Icon, {
+      name: "image",
+      size: 26
+    }), h("span", null, "Picture " + (i + 1) + " coming soon")), h("div", {
+      className: "reel-cap"
+    }, h("span", {
+      className: "reel-n"
+    }, i + 1 + " / " + slides.length), h("span", {
+      className: "reel-c"
+    }, h(window.Editable, {
+      value: s.caption,
+      path: ["researchMedia", "reel", i, "caption"],
+      tag: "span"
+    }))), h("button", {
+      className: "reel-z prev",
+      "aria-label": "Previous picture",
+      onClick: () => go(-1)
+    }), h("button", {
+      className: "reel-z next",
+      "aria-label": "Next picture",
+      onClick: () => go(1)
+    })), h("div", {
+      className: "reel-ctrl"
+    }, h("button", {
+      className: "reel-pp",
+      onClick: () => setPlaying(p => !p)
+    }, playing ? "Pause" : "Play"), !any && h("span", {
+      className: "reel-hint"
+    }, "Drop five pictures onto the frame in Edit mode.")));
+  }
+  function ResearchMedia() {
+    const ctx = window.useCtx();
+    const M = ctx.content.researchMedia;
+    if (!M) return null;
+    /* 3.0: show each media block to readers only once it holds real media;
+       in edit mode both blocks always appear so clips and pictures can be added. */
+    const hasVideos = (M.videos || []).some(v => v && v.src);
+    const hasReel = (M.reel || []).some(s => s && s.src);
+    if (!ctx.editMode && !hasVideos && !hasReel) return null;
+    return h("section", {
+      className: "rm"
+    }, (ctx.editMode || hasVideos) && h("div", {
+      className: "rm-head"
+    }, h("div", {
+      className: "kicker"
+    }, "In motion"), h("h2", {
+      className: "text-pretty"
+    }, h(window.Editable, {
+      value: M.videosTitle,
+      path: ["researchMedia", "videosTitle"],
+      tag: "span"
+    })), h(window.Editable, {
+      className: "rm-lead text-pretty",
+      tag: "p",
+      value: M.videosLead,
+      path: ["researchMedia", "videosLead"]
+    })), (ctx.editMode || hasVideos) && h("div", {
+      className: "vc-row"
+    }, M.videos.map((it, idx) => h(VideoCard, {
+      key: idx,
+      it,
+      idx
+    }))), (ctx.editMode || hasReel) && h("div", {
+      className: "rm-reel-row"
+    }, h("div", {
+      className: "rm-reel-side"
+    }, h("div", {
+      className: "kicker"
+    }, "Picture reel"), h("h2", {
+      className: "text-pretty"
+    }, h(window.Editable, {
+      value: M.reelTitle,
+      path: ["researchMedia", "reelTitle"],
+      tag: "span"
+    })), h(window.Editable, {
+      className: "rm-lead text-pretty",
+      tag: "p",
+      value: M.reelLead,
+      path: ["researchMedia", "reelLead"]
+    })), h(PhotoReel, null)));
+  }
+  Object.assign(window, {
+    ResearchMedia
+  });
+})();
+})();
+
+
+(function(){
+/* ===== components.jsx (inlined so the playbook also works when opened directly from the unzipped folder) ===== */
+/* ============================================================================
+   SHARED COMPONENTS + helpers  → window
+   ============================================================================ */
+const {
+  useState,
+  useRef,
+  useEffect,
+  useContext,
+  useMemo
+} = React;
+
+/* phase accent theming ----------------------------------------------------- */
+const PHASE_THEME = {
+  "i-do": {
+    "--accent": "var(--i-do)",
+    "--accent-soft": "var(--i-do-soft)",
+    "--accent-ink": "var(--i-do-ink)",
+    "--accent-sh": "rgba(22,99,59,.32)",
+    "--accent-200": "var(--green-200)"
+  },
+  "we-do": {
+    "--accent": "var(--we-do)",
+    "--accent-soft": "var(--we-do-soft)",
+    "--accent-ink": "var(--we-do-ink)",
+    "--accent-sh": "rgba(31,125,134,.32)",
+    "--accent-200": "var(--we-do-200,#bfe2e5)"
+  },
+  "you-do": {
+    "--accent": "var(--you-do)",
+    "--accent-soft": "var(--you-do-soft)",
+    "--accent-ink": "var(--you-do-ink)",
+    "--accent-sh": "rgba(201,148,31,.32)",
+    "--accent-200": "var(--gold-200)"
+  },
+  "found": {
+    "--accent": "var(--found)",
+    "--accent-soft": "var(--found-soft)",
+    "--accent-ink": "var(--found-ink)",
+    "--accent-sh": "rgba(90,106,95,.3)",
+    "--accent-200": "#cfd6cf"
+  }
+};
+const phaseVars = p => PHASE_THEME[p] || PHASE_THEME["i-do"];
+window.phaseVars = phaseVars;
+window.PHASE_THEME = PHASE_THEME;
+const useCtx = () => useContext(window.PBContext);
+window.useCtx = useCtx;
+
+/* ---- Editable inline text ------------------------------------------------ */
+function Editable({
+  value,
+  path,
+  tag = "span",
+  className = "",
+  style
+}) {
+  const ctx = useCtx();
+  const ref = useRef(null);
+  if (!ctx.editMode) {
+    return React.createElement(tag, {
+      className,
+      style
+    }, value);
+  }
+  return React.createElement(tag, {
+    ref,
+    className: className + " editable",
+    style,
+    contentEditable: true,
+    suppressContentEditableWarning: true,
+    spellCheck: false,
+    onBlur: e => {
+      const t = e.target.textContent.replace(/\s+\n/g, "\n").trim();
+      if (t !== value) ctx.edit(path, t);
+    },
+    dangerouslySetInnerHTML: {
+      __html: escapeHtml(value)
+    }
+  });
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+window.Editable = Editable;
+
+/* ---- Editable list ------------------------------------------------------- */
+function EList({
+  items,
+  path,
+  className = "",
+  render,
+  ordered = false,
+  addLabel = "Add item"
+}) {
+  const ctx = useCtx();
+  const Tag = ordered ? "ol" : "ul";
+  return React.createElement(React.Fragment, null, React.createElement(Tag, {
+    className
+  }, (items || []).map((it, i) => render(it, i, ctx.editMode && React.createElement("span", {
+    className: "edit-li-tools",
+    contentEditable: false
+  }, React.createElement("button", {
+    className: "eli-btn",
+    title: "Remove",
+    onMouseDown: e => {
+      e.preventDefault();
+      ctx.listOp(path, "remove", i);
+    }
+  }, React.createElement(Icon, {
+    name: "close",
+    size: 13
+  })))))), ctx.editMode && React.createElement("button", {
+    className: "eli-add",
+    onClick: () => ctx.listOp(path, "add")
+  }, React.createElement(Icon, {
+    name: "plus-circle",
+    size: 16
+  }), addLabel));
+}
+window.EList = EList;
+
+/* ---- Progress ring ------------------------------------------------------- */
+function ProgressRing({
+  value,
+  total,
+  size = 42
+}) {
+  const pct = total ? value / total : 0;
+  const r = (size - 7) / 2,
+    c = 2 * Math.PI * r;
+  return React.createElement("div", {
+    className: "ring",
+    style: {
+      width: size,
+      height: size
+    }
+  }, React.createElement("svg", {
+    width: size,
+    height: size
+  }, React.createElement("circle", {
+    cx: size / 2,
+    cy: size / 2,
+    r,
+    fill: "none",
+    stroke: "var(--green-100)",
+    strokeWidth: 4.5
+  }), React.createElement("circle", {
+    cx: size / 2,
+    cy: size / 2,
+    r,
+    fill: "none",
+    stroke: "var(--green-600)",
+    strokeWidth: 4.5,
+    strokeLinecap: "round",
+    strokeDasharray: c,
+    strokeDashoffset: c * (1 - pct),
+    style: {
+      transition: "stroke-dashoffset .5s ease"
+    }
+  })), React.createElement("div", {
+    className: "ring-num"
+  }, value));
+}
+window.ProgressRing = ProgressRing;
+
+/* ---- Logo ---------------------------------------------------------------- */
+function Logo({
+  className
+}) {
+  const ctx = useCtx();
+  const m = ctx.content.meta;
+  return React.createElement("img", {
+    src: m.logo || "icons/shield.png",
+    alt: (m.school || "School") + " logo",
+    className
+  });
+}
+window.Logo = Logo;
+
+/* ---- TopBar -------------------------------------------------------------- */
+function TopBar() {
+  const ctx = useCtx();
+  const C = ctx.content;
+  return React.createElement("header", {
+    className: "topbar no-print"
+  }, React.createElement("div", {
+    className: "topbar-inner"
+  }, React.createElement("div", {
+    className: "brand",
+    role: "button",
+    tabIndex: 0,
+    "aria-label": "Go to home",
+    onKeyDown: e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        ctx.go({
+          view: "home"
+        });
+      }
+    },
+    onClick: () => ctx.go({
+      view: "home"
+    })
+  }, React.createElement(Logo, {
+    className: "brand-logo"
+  }), React.createElement("div", {
+    className: "brand-txt"
+  }, React.createElement("span", {
+    className: "brand-school"
+  }, C.meta.school), React.createElement("span", {
+    className: "brand-sub"
+  }, C.meta.title))), React.createElement("div", {
+    className: "topbar-spacer"
+  }), React.createElement("div", {
+    className: "tb-actions"
+  }, React.createElement("button", {
+    className: "tb-btn",
+    onClick: () => ctx.go({
+      view: "plan"
+    }),
+    title: "My professional development action plan"
+  }, React.createElement(Icon, {
+    name: "edit",
+    size: 16
+  }), React.createElement("span", null, "My action plan")), React.createElement("button", {
+    className: "tb-search",
+    onClick: () => ctx.setSearch(true),
+    title: "Search (press /)",
+    "aria-label": "Search the playbook"
+  }, React.createElement(Icon, {
+    name: "search",
+    size: 18
+  }), React.createElement("span", null, "Search the playbook"), React.createElement("kbd", null, "/")))));
+}
+window.TopBar = TopBar;
+
+/* ---- Edit banner --------------------------------------------------------- */
+function EditBanner() {
+  const ctx = useCtx();
+  if (!ctx.editMode) return null;
+  return React.createElement("div", {
+    className: "edit-banner no-print"
+  }, React.createElement("div", {
+    className: "wrap2"
+  }, React.createElement(Icon, {
+    name: "edit",
+    size: 16
+  }), React.createElement("span", null, React.createElement("b", null, "Edit mode. "), "Click any text to change it. Changes save to this browser — export a fresh content file when you're done."), React.createElement("button", {
+    className: "eb-btn",
+    onClick: ctx.exportContent
+  }, React.createElement(Icon, {
+    name: "download",
+    size: 15
+  }), "Export content file"), React.createElement("button", {
+    className: "eb-btn ghost",
+    onClick: ctx.resetContent,
+    title: "Discard local changes"
+  }, "Reset"), React.createElement("button", {
+    className: "eb-btn ghost",
+    onClick: ctx.toggleEdit
+  }, "Done")));
+}
+window.EditBanner = EditBanner;
+
+/* ---- Footer -------------------------------------------------------------- */
+function Footer() {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const links = [["The learning journey", {
+    view: "home"
+  }, "#/"], ["Why this matters", {
+    view: "ethos"
+  }, "#/ethos"], ["Preconditions of learning", {
+    view: "foundations"
+  }, "#/foundations"], ["Research evidence", {
+    view: "research"
+  }, "#/research"], ["My action plan", {
+    view: "plan"
+  }, "#/plan"]];
+  const mailHref = "mailto:" + (C.meta.contact || "") + "?subject=" + encodeURIComponent("The Teaching & Learning Playbook \u2014 for our school");
+  return React.createElement("footer", {
+    className: "footer no-print"
+  }, React.createElement("div", {
+    className: "footer-inner"
+  }, React.createElement("div", {
+    className: "f-brand"
+  }, React.createElement(Logo, {
+    className: null
+  }), React.createElement("div", null, React.createElement("div", {
+    className: "fb-t"
+  }, C.meta.school), React.createElement("div", {
+    className: "fb-s"
+  }, C.meta.motto), React.createElement("div", {
+    className: "fb-doc"
+  }, C.meta.title))), React.createElement("nav", {
+    className: "f-col f-nav",
+    "aria-label": "Playbook sections"
+  }, React.createElement("div", {
+    className: "f-h"
+  }, "Explore"), links.map(([label, go, href], i) => React.createElement("a", {
+    key: i,
+    href,
+    onClick: e => {
+      e.preventDefault();
+      ctx.go(go);
+    }
+  }, label))), React.createElement("div", {
+    className: "f-col"
+  }, React.createElement("div", {
+    className: "f-h"
+  }, "About"), React.createElement("div", {
+    className: "f-line"
+  }, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated), React.createElement("div", {
+    className: "f-line"
+  }, "Created by Saint Anne's Catholic Primary, supported by Inclusive Improvement"), React.createElement("a", {
+    className: "f-pitch",
+    href: mailHref
+  }, "Contact us \u2014 want this playbook for your school?"))), React.createElement("div", {
+    className: "f-bottom"
+  }, React.createElement("div", {
+    className: "f-bottom-inner"
+  }, React.createElement("span", null, "\u00a9 2026 " + C.meta.school), React.createElement("span", {
+    className: "f-dot"
+  }), React.createElement("span", null, "Designed by W. Gopaul"), React.createElement("span", {
+    className: "f-dot"
+  }), React.createElement("span", null, "Version " + (C.meta.version || 1)))));
+}
+window.Footer = Footer;
+
+/* ---- small helpers ---- */
+function Bullets({
+  items,
+  path,
+  variant = ""
+}) {
+  return React.createElement(EList, {
+    items,
+    path,
+    className: "b-list " + variant,
+    addLabel: "Add point",
+    render: (it, i, tools) => React.createElement("li", {
+      key: i
+    }, React.createElement("span", {
+      className: "bullet"
+    }), React.createElement(Editable, {
+      value: it,
+      path: [...path, i],
+      tag: "span"
+    }), tools)
+  });
+}
+window.Bullets = Bullets;
+})();
+
+
+(function(){
+/* ===== views.jsx (inlined so the playbook also works when opened directly from the unzipped folder) ===== */
+/* ============================================================================
+   VIEWS — Home (journey), Foundations, Research, Ethos  → window
+   ============================================================================ */
+
+/* ---- strategy chip (used on home + foundations) -------------------------- */
+function StratChip({
+  s
+}) {
+  const ctx = useCtx();
+  return React.createElement("button", {
+    className: "strat-chip" + (ctx.tried[s.id] ? " tried" : "") + (s.hidden ? " is-hidden" : ""),
+    onClick: () => ctx.go({
+      view: "strategy",
+      id: s.id
+    })
+  }, React.createElement("span", {
+    className: "sc-ico"
+  }, React.createElement(Icon, {
+    name: s.icon,
+    size: 23
+  })), React.createElement("span", {
+    className: "sc-body"
+  }, React.createElement("span", {
+    className: "sc-title"
+  }, s.title, s.draft && React.createElement("span", {
+    className: "sc-draft"
+  }, "Draft")), React.createElement("span", {
+    className: "sc-sum"
+  }, s.summary)), React.createElement("span", {
+    className: "sc-tick"
+  }, React.createElement(Icon, {
+    name: "check-circle",
+    size: 20
+  })));
+}
+
+/* ---- phase station ------------------------------------------------------- */
+function PhaseStation({
+  phase,
+  index
+}) {
+  const ctx = useCtx();
+  const withIdx = ctx.content.strategies.map((s, i) => ({
+    s,
+    i
+  })).filter(x => x.s.phase === phase.id);
+  const items = withIdx.filter(x => ctx.editMode || !x.s.hidden);
+  const liveCount = withIdx.filter(x => !x.s.hidden).length;
+  return React.createElement("div", {
+    className: "phase-station",
+    style: phaseVars(phase.id)
+  }, React.createElement("div", {
+    className: "ps-grid"
+  }, React.createElement("div", {
+    className: "ps-head"
+  }, React.createElement("div", {
+    className: "ps-num"
+  }, React.createElement("div", {
+    className: "ps-badge"
+  }, React.createElement(Icon, {
+    name: phase.id,
+    size: 27
+  })), React.createElement("div", null, React.createElement("div", {
+    className: "ps-label"
+  }, phase.label), React.createElement("div", {
+    className: "ps-chapter"
+  }, phase.chapter))), React.createElement("h3", null, phase.name), React.createElement("div", {
+    className: "ps-name"
+  }, liveCount + " strategies"), React.createElement("p", {
+    className: "ps-tagline text-pretty"
+  }, phase.tagline), liveCount > 0 && React.createElement("button", {
+    className: "ps-cards no-print",
+    onClick: () => ctx.go({
+      view: "cards",
+      id: phase.id
+    })
+  }, React.createElement(Icon, {
+    name: "print",
+    size: 14
+  }), "Print all " + liveCount + " cards")), React.createElement("div", {
+    className: "ps-strats"
+  }, items.map(({
+    s,
+    i
+  }) => ctx.editMode ? React.createElement("div", {
+    key: s.id,
+    className: "chip-wrap"
+  }, React.createElement(StratChip, {
+    s
+  }), React.createElement("button", {
+    className: "sc-vis",
+    title: s.hidden ? "Show this strategy" : "Hide this strategy",
+    "aria-label": (s.hidden ? "Show " : "Hide ") + s.title,
+    "aria-pressed": !!s.hidden,
+    onClick: e => {
+      e.stopPropagation();
+      ctx.edit(["strategies", i, "hidden"], !s.hidden);
+    }
+  }, React.createElement(Icon, {
+    name: "eye",
+    size: 14
+  }))) : React.createElement(StratChip, {
+    key: s.id,
+    s
+  })), ctx.editMode && React.createElement("button", {
+    className: "ps-add",
+    onClick: () => ctx.addStrategy(phase.id)
+  }, React.createElement(Icon, {
+    name: "plus-circle",
+    size: 17
+  }), "Add your own strategy"))), window.DialogueCard && React.createElement(window.DialogueCard, {
+    sec: phase.id,
+    className: "in-phase"
+  }));
+}
+
+/* ---- foundations band ---------------------------------------------------- */
+function FoundationsBand() {
+  const ctx = useCtx();
+  const ethosMode = ctx.content.meta.ethosMode || "faith";
+  const cards = [ethosMode !== "none" && {
+    icon: "ethos",
+    title: "Why this matters",
+    desc: ethosMode === "faith" ? "What our ethos and faith mean for every lesson." : "What our values mean for every lesson.",
+    go: {
+      view: "ethos"
+    }
+  }, {
+    icon: "found",
+    title: "Preconditions of learning",
+    desc: "The five conditions every lesson is built on.",
+    go: {
+      view: "foundations"
+    }
+  }, {
+    icon: "research",
+    title: "Research evidence",
+    desc: "The science and theory that underpin the playbook.",
+    go: {
+      view: "research"
+    }
+  }].filter(Boolean);
+  return React.createElement("div", {
+    className: "found-band",
+    style: phaseVars("found")
+  }, React.createElement("div", {
+    className: "fb-side"
+  }, React.createElement("span", {
+    className: "fb-badge"
+  }, React.createElement(Icon, {
+    name: "found",
+    size: 15
+  }), "Foundations"), React.createElement("h3", null, "Before the journey begins"), React.createElement("p", {
+    className: "text-pretty"
+  }, "Great teaching rests on shared foundations: our faith, the right conditions for learning and a strong evidence base.")), React.createElement("div", {
+    className: "fb-links"
+  }, cards.map((c, i) => React.createElement("button", {
+    key: i,
+    className: "fcard",
+    onClick: () => ctx.go(c.go)
+  }, React.createElement("span", {
+    className: "fi"
+  }, React.createElement(Icon, {
+    name: c.icon,
+    size: 21
+  })), React.createElement("h4", null, c.title), React.createElement("p", {
+    className: "text-pretty"
+  }, c.desc), React.createElement("span", {
+    className: "fc-go"
+  }, "Open ", React.createElement(Icon, {
+    name: "arrow-right",
+    size: 14
+  }))))));
+}
+
+/* ---- HOME ---------------------------------------------------------------- */
+function HomeView() {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const visibleStrats = C.strategies.filter(s => !s.hidden);
+  const total = visibleStrats.length;
+  const triedCount = visibleStrats.filter(s => ctx.tried[s.id]).length;
+  const filter = ctx.filter;
+  const showFound = filter === "all" || filter === "found";
+  return React.createElement("div", {
+    className: "view-enter"
+  }, /* hero */
+  React.createElement("section", {
+    className: "hero"
+  }, React.createElement("div", {
+    className: "hero-inner hero-grid"
+  }, React.createElement("div", {
+    className: "hero-copy"
+  }, React.createElement("div", {
+    className: "hero-crest"
+  }, React.createElement(Logo, null), React.createElement("div", {
+    className: "c-txt"
+  }, C.meta.school, React.createElement("em", null, C.meta.motto))), React.createElement("h1", {
+    className: "text-pretty"
+  }, "Teaching & Learning ", React.createElement("span", {
+    className: "gold"
+  }, "Playbook")), React.createElement(Editable, {
+    className: "hero-lead text-pretty",
+    path: ["meta", "intro"],
+    tag: "p",
+    value: C.meta.intro
+  }), React.createElement("div", {
+    className: "hero-meta"
+  }, React.createElement("div", {
+    className: "prog-pill"
+  }, React.createElement(ProgressRing, {
+    value: triedCount,
+    total
+  }), React.createElement("div", {
+    className: "pl-txt"
+  }, React.createElement("b", null, triedCount + " of " + total), " strategies you've tried")), React.createElement("div", {
+    className: "hero-stat"
+  }, React.createElement("b", null, "3"), " teaching phases"), React.createElement("span", {
+    className: "dot"
+  }), React.createElement("div", {
+    className: "hero-stat"
+  }, React.createElement("b", null, C.research.length), " research influences"), React.createElement("span", {
+    className: "dot"
+  }), React.createElement("div", {
+    className: "hero-stat"
+  }, React.createElement("b", null, "5"), " preconditions"))), (C.meta.heroPhoto || ctx.editMode) && React.createElement("figure", {
+    className: "hero-figure"
+  }, React.createElement(window.PhotoSlot, {
+    src: C.meta.heroPhoto,
+    alt: C.meta.heroPhotoAlt || "",
+    path: ["meta", "heroPhoto"],
+    label: "Add your hero photo",
+    eager: true
+  }), React.createElement("figcaption", null, React.createElement("span", {
+    className: "hf-dot"
+  }), "In our classrooms")))), window.TermFocusBand && React.createElement(window.TermFocusBand, null), /* journey */
+  React.createElement("section", {
+    className: "section"
+  }, React.createElement("div", {
+    className: "sec-head"
+  }, React.createElement("div", null, React.createElement("div", {
+    className: "kicker sh-kick"
+  }, "The learning journey"), React.createElement("h2", {
+    className: "text-pretty"
+  }, "I Do · We Do · You Do"), React.createElement("p", {
+    className: "sec-sub text-pretty"
+  }, "The gradual release of responsibility — from teacher-led instruction to confident, independent practice. Tap any strategy to open it."))), /* filter */
+  React.createElement("div", {
+    className: "filterbar no-print"
+  }, React.createElement("span", {
+    className: "fb-label"
+  }, "Show"), [["all", "All"], ["found", "Foundations"], ["i-do", "I Do"], ["we-do", "We Do"], ["you-do", "You Do"]].map(([id, label]) => {
+    const on = filter === id;
+    const vars = id === "all" ? {} : phaseVars(id === "found" ? "found" : id);
+    return React.createElement("button", {
+      key: id,
+      className: "chip-filter" + (on ? " on" : ""),
+      style: {
+        ...vars,
+        ...(on ? {
+          background: "var(--accent,var(--green-700))",
+          borderColor: "var(--accent,var(--green-700))"
+        } : {})
+      },
+      onClick: () => ctx.setFilter(id)
+    }, id !== "all" && React.createElement("span", {
+      className: "cf-dot"
+    }), label);
+  })), React.createElement("div", {
+    className: "journey-rail"
+  }, showFound && React.createElement(FoundationsBand, null), showFound && filter === "all" && React.createElement("div", {
+    className: "connector"
+  }, React.createElement("div", {
+    className: "cn"
+  }, React.createElement(Icon, {
+    name: "chevron-down",
+    size: 18
+  }))), C.phases.map((p, i) => {
+    if (filter !== "all" && filter !== "found" && filter !== p.id) return null;
+    if (filter === "found") return null;
+    return React.createElement(React.Fragment, {
+      key: p.id
+    }, React.createElement(PhaseStation, {
+      phase: p,
+      index: i
+    }), filter === "all" && i < C.phases.length - 1 && React.createElement("div", {
+      className: "connector"
+    }, React.createElement("div", {
+      className: "cn"
+    }, React.createElement(Icon, {
+      name: "chevron-down",
+      size: 18
+    }))));
+  }))));
+}
+window.HomeView = HomeView;
+
+/* ---- FOUNDATIONS (preconditions) ---------------------------------------- */
+function FoundationsView() {
+  const ctx = useCtx();
+  const P = ctx.content.preconditions;
+  return React.createElement("div", {
+    className: "page view-enter",
+    style: phaseVars("found")
+  }, React.createElement("button", {
+    className: "dt-back no-print",
+    onClick: () => ctx.go({
+      view: "home"
+    })
+  }, React.createElement(Icon, {
+    name: "arrow-left",
+    size: 16
+  }), "Back to journey"), React.createElement("div", {
+    className: "page-head"
+  }, React.createElement("div", {
+    className: "kicker"
+  }, P.chapter + " · Foundations"), React.createElement("h1", {
+    className: "text-pretty"
+  }, P.title), React.createElement(Editable, {
+    className: "ph-lead text-pretty",
+    tag: "p",
+    path: ["preconditions", "lead"],
+    value: P.lead
+  })), React.createElement("div", {
+    className: "precond-grid"
+  }, P.groups.map((g, gi) => React.createElement("div", {
+    key: g.id,
+    className: "precond"
+  }, React.createElement("div", {
+    className: "precond-head"
+  }, React.createElement("div", {
+    className: "pc-n"
+  }, gi + 1), React.createElement("h3", null, React.createElement(Editable, {
+    value: g.title,
+    path: ["preconditions", "groups", gi, "title"],
+    tag: "span"
+  }))), React.createElement("div", {
+    className: "precond-body"
+  }, React.createElement(Bullets, {
+    items: g.items,
+    path: ["preconditions", "groups", gi, "items"],
+    variant: ""
+  }))))), window.DialogueCard && React.createElement(window.DialogueCard, {
+    sec: "found"
+  }));
+}
+window.FoundationsView = FoundationsView;
+
+/* ---- RESEARCH ------------------------------------------------------------ */
+function ResearchView() {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const stratsUsing = rid => C.strategies.filter(s => (s.research || []).includes(rid));
+  return React.createElement("div", {
+    className: "page view-enter"
+  }, React.createElement("button", {
+    className: "dt-back no-print",
+    onClick: () => ctx.go({
+      view: "home"
+    })
+  }, React.createElement(Icon, {
+    name: "arrow-left",
+    size: 16
+  }), "Back to journey"), React.createElement("div", {
+    className: "page-head"
+  }, React.createElement("div", {
+    className: "kicker"
+  }, "Evidence base"), React.createElement("h1", {
+    className: "text-pretty"
+  }, "Research-informed practice"), React.createElement(Editable, {
+    className: "ph-lead text-pretty",
+    tag: "p",
+    path: ["researchIntro"],
+    value: C.researchIntro
+  })), React.createElement("div", {
+    className: "research-grid"
+  }, C.research.map((r, ri) => {
+    const used = stratsUsing(r.id);
+    return React.createElement("div", {
+      key: r.id,
+      className: "rcard"
+    }, React.createElement("div", {
+      className: "rc-graphic"
+    }, React.createElement(window.ResearchGraphic, {
+      id: r.id
+    })), React.createElement("div", {
+      className: "rc-body"
+    }, React.createElement("h3", null, React.createElement(Editable, {
+      value: r.name,
+      path: ["research", ri, "name"],
+      tag: "span"
+    })), React.createElement("div", {
+      className: "rc-who"
+    }, r.who), React.createElement(Editable, {
+      className: "text-pretty",
+      tag: "p",
+      value: r.text,
+      path: ["research", ri, "text"]
+    }), used.length > 0 && React.createElement("div", {
+      className: "rc-used"
+    }, used.map(s => React.createElement("button", {
+      key: s.id,
+      className: "rc-tag",
+      onClick: () => ctx.go({
+        view: "strategy",
+        id: s.id
+      })
+    }, s.title)))));
+  })), window.PDCyclePanel && React.createElement(window.PDCyclePanel, null), Array.isArray(C.researchGallery) && C.researchGallery.length > 0 && React.createElement("section", {
+    className: "research-practice"
+  }, React.createElement("div", {
+    className: "rp-head"
+  }, React.createElement("div", {
+    className: "kicker"
+  }, "In our classrooms"), React.createElement("h2", {
+    className: "text-pretty"
+  }, C.researchGalleryTitle), C.researchGalleryLead && React.createElement("p", {
+    className: "rp-lead text-pretty"
+  }, C.researchGalleryLead)), React.createElement("div", {
+    className: "rp-grid"
+  }, C.researchGallery.map((g, gi) => React.createElement("figure", {
+    key: gi,
+    className: "rp-item"
+  }, React.createElement(window.PhotoSlot, {
+    src: g.src,
+    alt: g.alt || "",
+    path: ["researchGallery", gi, "src"],
+    imgStyle: g.pos ? {
+      objectPosition: g.pos
+    } : undefined
+  }), React.createElement("figcaption", null, g.note && React.createElement("span", {
+    className: "rp-note"
+  }, g.note), React.createElement("span", {
+    className: "rp-cap"
+  }, g.caption)))))), window.ResearchMedia && React.createElement(window.ResearchMedia, null));
+}
+window.ResearchView = ResearchView;
+
+/* ---- ETHOS --------------------------------------------------------------- */
+function EthosView() {
+  const ctx = useCtx();
+  const E = ctx.content.ethos;
+  return React.createElement("div", {
+    className: "page view-enter"
+  }, React.createElement("button", {
+    className: "dt-back no-print",
+    onClick: () => ctx.go({
+      view: "home"
+    })
+  }, React.createElement(Icon, {
+    name: "arrow-left",
+    size: 16
+  }), "Back to journey"), React.createElement("div", {
+    className: "ethos-hero"
+  }, React.createElement("div", {
+    className: "eh-k"
+  }, E.kicker), React.createElement("h1", {
+    className: "text-pretty"
+  }, React.createElement(Editable, {
+    value: E.title,
+    path: ["ethos", "title"],
+    tag: "span"
+  })), React.createElement(Editable, {
+    className: "eh-lead text-pretty",
+    tag: "p",
+    value: E.lead,
+    path: ["ethos", "lead"]
+  }), React.createElement("div", {
+    style: {
+      marginTop: "26px",
+      fontWeight: 700,
+      color: "var(--gold-200)",
+      fontSize: "15px"
+    }
+  }, React.createElement(Editable, {
+    value: E.context,
+    path: ["ethos", "context"],
+    tag: "span"
+  })), React.createElement("div", {
+    className: "ethos-points"
+  }, React.createElement(EList, {
+    items: E.points,
+    path: ["ethos", "points"],
+    addLabel: "Add value",
+    render: (it, i, tools) => React.createElement("div", {
+      key: i,
+      className: "ethos-point"
+    }, React.createElement("span", {
+      className: "ep-ic"
+    }, React.createElement(Icon, {
+      name: "ethos",
+      size: 18
+    })), React.createElement("p", null, React.createElement(Editable, {
+      value: it,
+      path: ["ethos", "points", i],
+      tag: "span"
+    }), tools))
+  }))), (E.photo || E.photo2 || E.photo3 || ctx.editMode) && React.createElement("div", {
+    className: "ethos-gallery" + (E.photo3 || ctx.editMode ? " three" : "")
+  }, (E.photo || ctx.editMode) && React.createElement("figure", {
+    className: "eg-item"
+  }, React.createElement(window.PhotoSlot, {
+    src: E.photo,
+    alt: E.photoAlt || "",
+    path: ["ethos", "photo"]
+  })), (E.photo2 || ctx.editMode) && React.createElement("figure", {
+    className: "eg-item"
+  }, React.createElement(window.PhotoSlot, {
+    src: E.photo2,
+    alt: E.photo2Alt || "",
+    path: ["ethos", "photo2"]
+  }), E.photo2 && React.createElement("figcaption", null, React.createElement("span", {
+    className: "eg-q"
+  }, "\u201C"), "Every child, known and valued.")), (E.photo3 || ctx.editMode) && React.createElement("figure", {
+    className: "eg-item"
+  }, React.createElement(window.PhotoSlot, {
+    src: E.photo3,
+    alt: E.photo3Alt || "",
+    path: ["ethos", "photo3"]
+  }))), window.DialogueCard && React.createElement(window.DialogueCard, {
+    sec: "ethos"
+  }));
+}
+window.EthosView = EthosView;
+})();
+
+
+(function(){
+/* ===== detail.jsx (inlined so the playbook also works when opened directly from the unzipped folder) ===== */
+/* ============================================================================
+   STRATEGY DETAIL + QUICK-REFERENCE CARD  → window
+   ============================================================================ */
+const {
+  useEffect
+} = React;
+function Block({
+  variant,
+  icon,
+  title,
+  count,
+  tag,
+  id,
+  children
+}) {
+  return React.createElement("section", {
+    className: "block bh-" + variant,
+    id: id || undefined
+  }, React.createElement("div", {
+    className: "block-head"
+  }, React.createElement("span", {
+    className: "bh-ico"
+  }, React.createElement(Icon, {
+    name: icon,
+    size: 19
+  })), React.createElement("h3", null, title), tag && React.createElement("span", {
+    className: "bh-tag"
+  }, tag), count != null && React.createElement("span", {
+    className: "bh-count"
+  }, count)), children);
+}
+
+/* smooth-scroll helper (avoids scrollIntoView) */
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - 72;
+  window.scrollTo(0, y);
+}
+function StrategyDetail({
+  id
+}) {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const idx = C.strategies.findIndex(s => s.id === id);
+  const s = C.strategies[idx];
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+  if (!s) return React.createElement("div", {
+    className: "page"
+  }, "Strategy not found.");
+  const phase = C.phases.find(p => p.id === s.phase);
+  const tried = ctx.tried[s.id];
+  const vis = C.strategies.filter(x => !x.hidden || x.id === s.id);
+  const vIdx = vis.findIndex(x => x.id === s.id);
+  const prev = vis[vIdx - 1],
+    next = vis[vIdx + 1];
+  const evidence = (s.research || []).map(rid => C.research.find(r => r.id === rid)).filter(Boolean);
+  const P = ["strategies", idx];
+  const hasList = k => Array.isArray(s[k]) && (s[k].length > 0 || ctx.editMode);
+  return React.createElement("div", {
+    className: "detail view-enter",
+    style: phaseVars(s.phase)
+  }, React.createElement("div", null, /* main column */
+  React.createElement("div", {
+    className: "print-only print-header"
+  }, React.createElement("div", {
+    className: "ph-left"
+  }, React.createElement("img", {
+    src: C.meta.logo || "icons/shield.png",
+    alt: ""
+  }), React.createElement("div", null, React.createElement("div", {
+    className: "ph-school"
+  }, C.meta.school), React.createElement("div", {
+    className: "ph-motto"
+  }, C.meta.motto))), React.createElement("div", {
+    className: "ph-right"
+  }, React.createElement("div", {
+    className: "ph-doc"
+  }, C.meta.title), React.createElement("div", {
+    className: "ph-meta"
+  }, phase.label + " \u00b7 " + phase.name), React.createElement("div", {
+    className: "ph-date"
+  }, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated))), React.createElement("button", {
+    className: "dt-back no-print",
+    onClick: () => ctx.go({
+      view: "home"
+    })
+  }, React.createElement(Icon, {
+    name: "arrow-left",
+    size: 16
+  }), "Back to journey"), React.createElement("div", {
+    className: "dt-head"
+  }, React.createElement("span", {
+    className: "dt-phase"
+  }, React.createElement(Icon, {
+    name: phase.id,
+    size: 16
+  }), phase.label, " · ", phase.name), React.createElement("h1", {
+    className: "text-pretty"
+  }, React.createElement(Editable, {
+    value: s.title,
+    path: [...P, "title"],
+    tag: "span"
+  })), React.createElement(Editable, {
+    className: "dt-sum text-pretty",
+    tag: "p",
+    value: s.summary,
+    path: [...P, "summary"]
+  }), React.createElement("div", {
+    className: "dt-reviewed"
+  }, React.createElement("span", {
+    className: "rv-dot",
+    "aria-hidden": "true"
+  }), "Last reviewed \u00b7 ", React.createElement(Editable, {
+    value: s.reviewed || C.meta.updated,
+    path: [...P, "reviewed"],
+    tag: "span"
+  })), React.createElement("div", {
+    className: "dt-icon-badge"
+  }, React.createElement(Icon, {
+    name: s.icon,
+    size: 40,
+    stroke: 1.6
+  }))), (s.photo || ctx.editMode) && React.createElement("figure", {
+    className: "dt-photo"
+  }, React.createElement(window.PhotoSlot, {
+    src: s.photo,
+    alt: s.photoAlt || "",
+    path: [...P, "photo"],
+    label: "Add a classroom photo"
+  }), s.photo && React.createElement("figcaption", null, React.createElement(Icon, {
+    name: s.icon,
+    size: 14
+  }), phase.label + " in our classrooms")), React.createElement("div", {
+    className: "dt-actions no-print"
+  }, React.createElement("button", {
+    className: "act-btn " + (tried ? "tried" : "primary"),
+    onClick: () => ctx.toggleTried(s.id)
+  }, React.createElement(Icon, {
+    name: tried ? "check-circle" : "plus-circle",
+    size: 18
+  }), tried ? "You've tried this" : "Mark as tried"), React.createElement("button", {
+    className: "act-btn",
+    onClick: () => ctx.go({
+      view: "card",
+      id: s.id
+    })
+  }, React.createElement(Icon, {
+    name: "list",
+    size: 18
+  }), "Quick-reference card"), React.createElement("button", {
+    className: "act-btn",
+    onClick: () => window.print()
+  }, React.createElement(Icon, {
+    name: "print",
+    size: 18
+  }), "Print / PDF")), window.ReflectionJournal && React.createElement(window.ReflectionJournal, {
+    id: s.id
+  }), s.draft && React.createElement("div", {
+    className: "draft-note"
+  }, React.createElement("span", {
+    className: "dn-ico"
+  }, React.createElement(Icon, {
+    name: "warn",
+    size: 20
+  })), React.createElement("div", null, React.createElement("b", null, "Guidance in development. "), "The full teacher steps, routines and execution notes for this strategy are still being written and will follow in Version 2.")), /* purpose */
+  React.createElement("div", {
+    className: "purpose",
+    id: "sec-purpose"
+  }, React.createElement("span", {
+    className: "p-ico"
+  }, React.createElement(Icon, {
+    name: "targeted-questioning",
+    size: 22
+  })), React.createElement("div", null, React.createElement("h4", null, "Purpose"), React.createElement(Editable, {
+    className: "text-pretty",
+    tag: "p",
+    value: s.purpose,
+    path: [...P, "purpose"]
+  }))), hasList("useWhen") && React.createElement(Block, {
+    variant: "use",
+    icon: "eye",
+    title: "You could use this when…",
+    count: s.useWhen.length,
+    id: "sec-use"
+  }, React.createElement(Bullets, {
+    items: s.useWhen,
+    path: [...P, "useWhen"],
+    variant: "use"
+  })), hasList("steps") && React.createElement(Block, {
+    variant: "steps",
+    icon: "steps",
+    title: "Teacher steps",
+    count: s.draft ? null : s.steps.length,
+    id: "sec-steps"
+  }, React.createElement(EList, {
+    items: s.steps,
+    path: [...P, "steps"],
+    className: "steps-list",
+    ordered: true,
+    addLabel: "Add step",
+    render: (it, i, tools) => React.createElement("li", {
+      key: i
+    }, React.createElement("span", {
+      className: "st-txt"
+    }, React.createElement(Editable, {
+      value: it,
+      path: [...P, "steps", i],
+      tag: "span"
+    }), tools))
+  })), /* two-col: routines + excellent */
+  (hasList("routines") || hasList("excellent")) && React.createElement("div", {
+    className: "block-grid"
+  }, hasList("routines") && React.createElement(Block, {
+    variant: "routine",
+    icon: "active-listening",
+    title: "Visible routines for children",
+    count: s.routines.length,
+    id: "sec-routines"
+  }, React.createElement(Bullets, {
+    items: s.routines,
+    path: [...P, "routines"],
+    variant: ""
+  })), hasList("excellent") && React.createElement(Block, {
+    variant: "excellent",
+    icon: "praise",
+    title: "What excellent execution looks like",
+    count: s.excellent.length,
+    id: "sec-excellent"
+  }, React.createElement(Bullets, {
+    items: s.excellent,
+    path: [...P, "excellent"],
+    variant: "excellent"
+  }))), hasList("errors") && React.createElement(Block, {
+    variant: "error",
+    icon: "warn",
+    title: "Common errors that weaken impact",
+    count: s.errors.length
+  }, React.createElement(EList, {
+    items: s.errors,
+    path: [...P, "errors"],
+    className: "b-list error",
+    addLabel: "Add pitfall",
+    render: (it, i, tools) => React.createElement("li", {
+      key: i
+    }, React.createElement("span", {
+      className: "x"
+    }, React.createElement(Icon, {
+      name: "close",
+      size: 15
+    })), React.createElement(Editable, {
+      value: it,
+      path: [...P, "errors", i],
+      tag: "span"
+    }), tools)
+  })), hasList("leaders") && React.createElement(Block, {
+    variant: "leaders",
+    icon: "check-circle",
+    title: "How leaders know it's working",
+    count: s.leaders.length
+  }, React.createElement(Bullets, {
+    items: s.leaders,
+    path: [...P, "leaders"],
+    variant: "use"
+  })), hasList("inclusion") && React.createElement(Block, {
+    variant: "inclusion",
+    icon: "inclusion",
+    title: "Inclusion — adapting for every child",
+    count: s.inclusion.length,
+    tag: "SEND",
+    id: "send-adaptations"
+  }, React.createElement("p", {
+    style: {
+      margin: "-4px 0 14px",
+      color: "var(--ink-500)",
+      fontSize: "14.5px"
+    }
+  }, "When considering the needs of individual children — including those with SEND — you may need to adapt. This could include:"), React.createElement(Bullets, {
+    items: s.inclusion,
+    path: [...P, "inclusion"],
+    variant: "inclusion"
+  })), /* prev / next */
+  React.createElement("div", {
+    className: "dt-nav no-print"
+  }, prev ? React.createElement("a", {
+    className: "prev",
+    href: "#/strategy/" + prev.id,
+    onClick: e => {
+      e.preventDefault();
+      ctx.go({
+        view: "strategy",
+        id: prev.id
+      });
+    }
+  }, React.createElement("span", {
+    className: "nv-k"
+  }, React.createElement(Icon, {
+    name: "arrow-left",
+    size: 13
+  }), "Previous"), React.createElement("span", {
+    className: "nv-t"
+  }, prev.title)) : React.createElement("span"), next ? React.createElement("a", {
+    className: "next",
+    href: "#/strategy/" + next.id,
+    onClick: e => {
+      e.preventDefault();
+      ctx.go({
+        view: "strategy",
+        id: next.id
+      });
+    }
+  }, React.createElement("span", {
+    className: "nv-k"
+  }, "Next", React.createElement(Icon, {
+    name: "arrow-right",
+    size: 13
+  })), React.createElement("span", {
+    className: "nv-t"
+  }, next.title)) : React.createElement("span")), React.createElement("div", {
+    className: "print-only print-footer"
+  }, React.createElement("span", null, C.meta.school + " \u00b7 " + C.meta.title), React.createElement("span", null, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated))), /* sidebar */
+  React.createElement("aside", {
+    className: "dt-side no-print"
+  }, hasList("inclusion") && React.createElement("div", {
+    className: "side-card send-card"
+  }, React.createElement("div", {
+    className: "send-head"
+  }, React.createElement("span", {
+    className: "send-ic"
+  }, React.createElement(Icon, {
+    name: "inclusion",
+    size: 19
+  })), React.createElement("div", null, React.createElement("div", {
+    className: "send-k"
+  }, "SEND support"), React.createElement("div", {
+    className: "send-n"
+  }, s.inclusion.length + " adaptation" + (s.inclusion.length === 1 ? "" : "s")))), React.createElement("p", {
+    className: "send-lead"
+  }, "Remove barriers so every child can access this strategy. Plan adaptations in advance, not as an afterthought."), React.createElement("button", {
+    className: "send-jump",
+    onClick: () => scrollToId("send-adaptations")
+  }, "See the adaptations", React.createElement(Icon, {
+    name: "arrow-right",
+    size: 14
+  }))), (s.coaching || ctx.editMode) && React.createElement("div", {
+    className: "side-card coach-card"
+  }, React.createElement("h4", null, React.createElement(Icon, {
+    name: "edit",
+    size: 15
+  }), "Our coaching notes"), ctx.editMode ? React.createElement(Editable, {
+    className: "coach-body",
+    tag: "p",
+    value: s.coaching || "",
+    path: [...P, "coaching"]
+  }) : React.createElement("p", {
+    className: "coach-body"
+  }, s.coaching), ctx.editMode && !s.coaching && React.createElement("p", {
+    className: "coach-empty"
+  }, "Space for your school\u2019s CPD links, peer-observation focus or coaching prompts.")), React.createElement("div", {
+    className: "side-card meet-card"
+  }, React.createElement("h4", null, React.createElement(Icon, {
+    name: "think-pair-share",
+    size: 15
+  }), "Professional dialogue"), React.createElement("ul", {
+    className: "meet-list"
+  }, (C.dialogue && C.dialogue.sections && C.dialogue.sections[s.phase] ? C.dialogue.sections[s.phase].questions : ["Where has this landed well this week?", "What got in the way \u2014 and for which children?", "What will you try before we next meet?"]).map((q, i) => React.createElement("li", {
+    key: i
+  }, q))), C.dialogue && React.createElement("a", {
+    className: "meet-cite",
+    href: C.dialogue.sourceUrl,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "Adapted from the " + C.dialogue.sourceTitle + " \u2014 " + C.dialogue.sourceOrg)), evidence.length > 0 && React.createElement("div", {
+    className: "side-card"
+  }, React.createElement("h4", null, "Research evidence"), evidence.map(r => React.createElement("div", {
+    key: r.id,
+    className: "evidence-chip",
+    onClick: () => ctx.go({
+      view: "research"
+    })
+  }, React.createElement("span", {
+    className: "ec-ico"
+  }, React.createElement(Icon, {
+    name: "research",
+    size: 16
+  })), React.createElement("div", {
+    className: "ec-txt"
+  }, React.createElement("div", {
+    className: "ec-name"
+  }, r.name), React.createElement("div", {
+    className: "ec-who"
+  }, r.who))))), React.createElement("div", {
+    className: "side-card"
+  }, React.createElement("h4", null, "On this page"), React.createElement("nav", {
+    className: "side-nav"
+  }, [["sec-purpose", "Purpose", true], ["sec-use", "When to use", hasList("useWhen")], ["sec-steps", "Teacher steps", hasList("steps")], ["sec-routines", "Pupil routines", hasList("routines")], ["sec-excellent", "Excellent execution", hasList("excellent")], ["send-adaptations", "Inclusion", hasList("inclusion")]].filter(e => e[2]).map(([k, label]) => React.createElement("a", {
+    key: k,
+    onClick: () => scrollToId(k),
+    style: {
+      cursor: "pointer"
+    }
+  }, React.createElement("span", {
+    className: "n-dot"
+  }), label)))), React.createElement("div", {
+    className: "side-card",
+    style: {
+      background: "var(--accent-soft)",
+      borderColor: "transparent"
+    }
+  }, React.createElement("h4", {
+    style: {
+      color: "var(--accent-ink)"
+    }
+  }, "Phase"), React.createElement("div", {
+    style: {
+      fontFamily: "var(--display)",
+      fontWeight: 800,
+      fontSize: "22px",
+      color: "var(--accent-ink)",
+      letterSpacing: "-.02em"
+    }
+  }, phase.label), React.createElement("div", {
+    style: {
+      fontSize: "14px",
+      color: "var(--accent-ink)",
+      opacity: .8,
+      marginTop: "2px"
+    }
+  }, phase.name), React.createElement("p", {
+    style: {
+      fontSize: "13.5px",
+      color: "var(--accent-ink)",
+      opacity: .85,
+      marginTop: "10px",
+      lineHeight: 1.5
+    }
+  }, phase.tagline))));
+}
+window.StrategyDetail = StrategyDetail;
+
+/* ---- QUICK-REFERENCE CARD (one page, printable) ------------------------- */
+function QRCard({
+  s
+}) {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const phase = C.phases.find(p => p.id === s.phase);
+  const evidence = (s.research || []).map(rid => C.research.find(r => r.id === rid)).filter(Boolean);
+  const Col = (title, icon, items, ord) => items && items.length ? React.createElement("div", {
+    className: "qr-col"
+  }, React.createElement("div", {
+    className: "qr-col-h"
+  }, React.createElement(Icon, {
+    name: icon,
+    size: 16
+  }), title), React.createElement(ord ? "ol" : "ul", {
+    className: "qr-list" + (ord ? " ord" : "")
+  }, items.map((it, i) => React.createElement("li", {
+    key: i
+  }, it)))) : null;
+  return React.createElement("article", {
+    className: "qr-card"
+  }, React.createElement("header", {
+    className: "qr-head"
+  }, React.createElement("div", {
+    className: "qr-ic"
+  }, React.createElement(Icon, {
+    name: s.icon,
+    size: 30
+  })), React.createElement("div", {
+    className: "qr-titles"
+  }, React.createElement("div", {
+    className: "qr-phase"
+  }, phase.label + " \u00b7 " + phase.name), React.createElement("h1", null, s.title)), React.createElement("img", {
+    className: "qr-crest",
+    src: C.meta.logo || "icons/shield.png",
+    alt: ""
+  })), React.createElement("p", {
+    className: "qr-purpose text-pretty"
+  }, s.purpose), React.createElement("div", {
+    className: "qr-grid"
+  }, Col("When to use it", "eye", s.useWhen), Col("Teacher steps", "steps", s.steps, true), Col("Pupil routines", "active-listening", s.routines), Col("Excellent execution", "praise", s.excellent), Col("Common errors", "warn", s.errors), Col("Inclusion \u00b7 SEND", "inclusion", s.inclusion)), C.dialogue && C.dialogue.sections && C.dialogue.sections[s.phase] && React.createElement("div", {
+    className: "qr-dialogue"
+  }, React.createElement("div", {
+    className: "qr-dlg-h"
+  }, React.createElement(Icon, {
+    name: "think-pair-share",
+    size: 15
+  }), "Professional dialogue focus", React.createElement("span", {
+    className: "qr-dlg-stage"
+  }, "Cycle stage " + C.dialogue.sections[s.phase].stage + " \u00b7 " + (C.dialogue.cycle[C.dialogue.sections[s.phase].stage - 1] || {}).title)), React.createElement("ul", {
+    className: "qr-dlg-list"
+  }, C.dialogue.sections[s.phase].questions.map((q, i) => React.createElement("li", {
+    key: i
+  }, q))), React.createElement("div", {
+    className: "qr-dlg-cite"
+  }, "Adapted from the " + C.dialogue.sourceTitle + " \u2014 " + C.dialogue.sourceOrg)), React.createElement("footer", {
+    className: "qr-foot"
+  }, React.createElement("span", null, C.meta.school + " \u00b7 " + C.meta.title + " \u00b7 v" + C.meta.version + ", " + C.meta.updated), evidence.length > 0 && React.createElement("span", {
+    className: "qr-ev"
+  }, "Evidence: " + evidence.map(e => e.who).join(" \u00b7 "))));
+}
+window.QRCard = QRCard;
+function CardView({
+  id
+}) {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const s = C.strategies.find(x => x.id === id);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+  if (!s) return React.createElement("div", {
+    className: "page"
+  }, "Not found.");
+
+  /* share links — send a summary + a direct link to this card on the live site */
+  const shareUrl = location.origin + location.pathname + "#/card/" + s.id;
+  const shareText = s.title + " — " + C.meta.title + " (" + C.meta.school + ")\n\n" + s.purpose + "\n\nOpen the quick-reference card: " + shareUrl;
+  const mailHref = "mailto:?subject=" + encodeURIComponent(s.title + " — " + C.meta.title) + "&body=" + encodeURIComponent(shareText);
+  const waHref = "https://wa.me/?text=" + encodeURIComponent(shareText);
+  return React.createElement("div", {
+    className: "card-page view-enter",
+    style: phaseVars(s.phase)
+  }, React.createElement("div", {
+    className: "qr-toolbar no-print"
+  }, React.createElement("button", {
+    className: "dt-back",
+    onClick: () => ctx.go({
+      view: "strategy",
+      id: s.id
+    })
+  }, React.createElement(Icon, {
+    name: "arrow-left",
+    size: 16
+  }), "Full strategy"), React.createElement("div", {
+    className: "qr-share"
+  }, React.createElement("a", {
+    className: "act-btn",
+    href: mailHref,
+    title: "Share this card by email"
+  }, React.createElement(Icon, {
+    name: "mail",
+    size: 18
+  }), "Email"), React.createElement("a", {
+    className: "act-btn",
+    href: waHref,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    title: "Share this card on WhatsApp"
+  }, React.createElement(Icon, {
+    name: "whatsapp",
+    size: 18
+  }), "WhatsApp"), React.createElement("button", {
+    className: "act-btn primary",
+    onClick: () => window.print()
+  }, React.createElement(Icon, {
+    name: "print",
+    size: 18
+  }), "Print this card"))), React.createElement(QRCard, {
+    s
+  }));
+}
+function CardsView({
+  phase
+}) {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const p = C.phases.find(x => x.id === phase);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [phase]);
+  if (!p) return React.createElement("div", {
+    className: "page"
+  }, "Phase not found.");
+  const list = C.strategies.filter(s => s.phase === phase && !s.hidden);
+  return React.createElement("div", {
+    className: "card-page cards-all view-enter",
+    style: phaseVars(phase)
+  }, React.createElement("div", {
+    className: "qr-toolbar no-print"
+  }, React.createElement("button", {
+    className: "dt-back",
+    onClick: () => ctx.go({
+      view: "home"
+    })
+  }, React.createElement(Icon, {
+    name: "arrow-left",
+    size: 16
+  }), "Back to journey"), React.createElement("button", {
+    className: "act-btn primary",
+    onClick: () => window.print()
+  }, React.createElement(Icon, {
+    name: "print",
+    size: 18
+  }), "Print all " + list.length + " cards")), React.createElement("div", {
+    className: "cards-intro no-print"
+  }, React.createElement("div", {
+    className: "kicker"
+  }, p.label + " \u00b7 " + p.name), React.createElement("h1", {
+    className: "text-pretty"
+  }, "Quick-reference cards"), React.createElement("p", {
+    className: "text-pretty"
+  }, "One card per strategy \u2014 print the set for the staffroom wall or planning folders.")), list.map(s => React.createElement(QRCard, {
+    key: s.id,
+    s
+  })));
+}
+window.CardView = CardView;
+window.CardsView = CardsView;
+})();
+
+
+(function(){
+/* ===== access gate — one-time, light-touch email capture ===== */
+(function () {
+  const {
+    useState
+  } = React;
+  const GATE_KEY = "pbpro-access-v1";
+  function readAccess() {
+    try {
+      return JSON.parse(localStorage.getItem(GATE_KEY) || "null");
+    } catch (e) {
+      return null;
+    }
+  }
+  function AccessGate({
+    meta,
+    onUnlock
+  }) {
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [school, setSchool] = useState("");
+    const [role, setRole] = useState("");
+    const [err, setErr] = useState("");
+    const [busy, setBusy] = useState(false);
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    const submit = async e => {
+      e.preventDefault();
+      if (!name.trim()) {
+        setErr("Please enter your name.");
+        return;
+      }
+      if (!emailOk) {
+        setErr("Please enter a valid email address.");
+        return;
+      }
+      setErr("");
+      setBusy(true);
+      const record = {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        school: school.trim(),
+        role,
+        ts: new Date().toISOString()
+      };
+      try {
+        await fetch("/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: new URLSearchParams({
+            "form-name": "playbook-access",
+            ...record
+          }).toString()
+        });
+      } catch (_e) {/* offline or local preview — never block access */}
+      try {
+        localStorage.setItem(GATE_KEY, JSON.stringify(record));
+      } catch (_e) {}
+      onUnlock(record);
+    };
+    return React.createElement("div", {
+      className: "gate",
+      role: "dialog",
+      "aria-modal": true,
+      "aria-label": "Get access to the playbook"
+    }, React.createElement("div", {
+      className: "gate-card"
+    }, React.createElement("img", {
+      className: "gate-logo",
+      src: meta.logo || "icons/shield.png",
+      alt: ""
+    }), React.createElement("div", {
+      className: "kicker"
+    }, meta.school), React.createElement("h1", null, "Teaching & Learning Playbook"), React.createElement("p", {
+      className: "gate-lead text-pretty"
+    }, "Tell us who you are and the playbook opens straight away \u2014 no account, no password, and you won\u2019t be asked again on this device."), React.createElement("form", {
+      className: "gate-form",
+      onSubmit: submit,
+      noValidate: true
+    }, React.createElement("div", {
+      className: "gate-field"
+    }, React.createElement("label", {
+      htmlFor: "gate-name"
+    }, "Name"), React.createElement("input", {
+      id: "gate-name",
+      type: "text",
+      autoComplete: "name",
+      value: name,
+      autoFocus: true,
+      placeholder: "Your name",
+      onChange: e => setName(e.target.value)
+    })), React.createElement("div", {
+      className: "gate-field"
+    }, React.createElement("label", {
+      htmlFor: "gate-email"
+    }, "Email"), React.createElement("input", {
+      id: "gate-email",
+      type: "email",
+      autoComplete: "email",
+      value: email,
+      placeholder: "you@school.org.uk",
+      onChange: e => setEmail(e.target.value)
+    })), React.createElement("div", {
+      className: "gate-field"
+    }, React.createElement("label", {
+      htmlFor: "gate-school"
+    }, "School ", React.createElement("span", {
+      className: "opt"
+    }, "\u2014 optional")), React.createElement("input", {
+      id: "gate-school",
+      type: "text",
+      autoComplete: "organization",
+      value: school,
+      placeholder: "Your school or trust",
+      onChange: e => setSchool(e.target.value)
+    })), React.createElement("div", {
+      className: "gate-field"
+    }, React.createElement("label", {
+      htmlFor: "gate-role"
+    }, "Role ", React.createElement("span", {
+      className: "opt"
+    }, "\u2014 optional")), React.createElement("select", {
+      id: "gate-role",
+      value: role,
+      onChange: e => setRole(e.target.value)
+    }, ["", "Teacher", "Senior leader", "Teaching assistant", "ECT / trainee", "Governor", "Other"].map(r => React.createElement("option", {
+      key: r,
+      value: r
+    }, r === "" ? "Choose a role\u2026" : r)))), err && React.createElement("div", {
+      className: "gate-err",
+      role: "alert"
+    }, err), React.createElement("button", {
+      className: "gate-btn",
+      type: "submit",
+      disabled: busy
+    }, busy ? "Opening\u2026" : "Open the playbook", !busy && React.createElement(Icon, {
+      name: "arrow-right",
+      size: 17
+    }))), React.createElement("p", {
+      className: "gate-note"
+    }, "We only use this to understand who\u2019s using the playbook. No marketing, nothing shared."), React.createElement("details", {
+      className: "gate-privacy"
+    }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, "Your name and email are collected by " + (meta.school || "the school") + " so we can understand who is using the playbook and keep it useful. They are stored securely with our site host (Netlify), are never sold, and are never shared for marketing. To have your details removed at any time, email " + (meta.contact || "the school office") + ".")), React.createElement("div", {
+      className: "gate-foot"
+    }, React.createElement("span", null, meta.title || "Teaching & Learning Playbook"), React.createElement("span", null, "Version " + (meta.version || 1)))));
+  }
+  window.AccessGate = AccessGate;
+  window.readAccess = readAccess;
+  window.GATE_KEY = GATE_KEY;
+
+  /* ---- review tab: quick staff feedback → Netlify form "playbook-review" ---- */
+  function ReviewTab() {
+    const [open, setOpen] = useState(false);
+    const [stars, setStars] = useState(0);
+    const [msg, setMsg] = useState("");
+    const [sent, setSent] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const send = async () => {
+      if (!stars && !msg.trim()) return;
+      setBusy(true);
+      const who = readAccess() || {};
+      try {
+        await fetch("/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: new URLSearchParams({
+            "form-name": "playbook-review",
+            stars: String(stars),
+            message: msg.trim(),
+            name: who.name || "",
+            email: who.email || "",
+            page: location.hash || "#/",
+            ts: new Date().toISOString()
+          }).toString()
+        });
+      } catch (_e) {}
+      setBusy(false);
+      setSent(true);
+      setTimeout(() => {
+        setOpen(false);
+        setSent(false);
+        setStars(0);
+        setMsg("");
+      }, 1600);
+    };
+    return React.createElement(React.Fragment, null, !open && React.createElement("button", {
+      className: "review-tab no-print",
+      onClick: () => setOpen(true),
+      "aria-label": "Leave a review of the playbook"
+    }, "Review"), open && React.createElement("div", {
+      className: "review-panel no-print",
+      role: "dialog",
+      "aria-label": "Review the playbook",
+      onKeyDown: e => {
+        if (e.key === "Escape") setOpen(false);
+      }
+    }, React.createElement("button", {
+      className: "rv-x",
+      "aria-label": "Close",
+      onClick: () => setOpen(false)
+    }, React.createElement(Icon, {
+      name: "close",
+      size: 15
+    })), sent ? React.createElement("p", {
+      className: "rv-thanks"
+    }, React.createElement(Icon, {
+      name: "check-circle",
+      size: 18
+    }), "Thank you \u2014 received.") : React.createElement(React.Fragment, null, React.createElement("h4", null, "How is the playbook?"), React.createElement("div", {
+      className: "rv-stars",
+      role: "radiogroup",
+      "aria-label": "Rating out of five"
+    }, [1, 2, 3, 4, 5].map(n => React.createElement("button", {
+      key: n,
+      className: "rv-star" + (n <= stars ? " on" : ""),
+      role: "radio",
+      "aria-checked": n === stars,
+      "aria-label": n + " star" + (n === 1 ? "" : "s"),
+      onClick: () => setStars(n)
+    }, React.createElement(Icon, {
+      name: "praise",
+      size: 22
+    })))), React.createElement("textarea", {
+      className: "rv-msg",
+      rows: 3,
+      value: msg,
+      autoFocus: true,
+      placeholder: "What\u2019s working? What\u2019s missing?",
+      onChange: e => setMsg(e.target.value)
+    }), React.createElement("button", {
+      className: "gate-btn rv-send",
+      disabled: busy || !stars && !msg.trim(),
+      onClick: send
+    }, busy ? "Sending\u2026" : "Send review"))));
+  }
+  window.ReviewTab = ReviewTab;
+})();
+})();

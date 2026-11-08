@@ -80,7 +80,7 @@ window.PB = {
     { id: "metacognition", name: "Metacognition and self-regulation", who: "EEF",
       text: "Helping children understand, monitor and regulate their own learning has a strong impact. Modelling, self-assessment, feedback and guided reflection support these skills." },
     { id: "dialogic", name: "Dialogic Teaching", who: "Robin Alexander",
-      text: "Purposeful classroom talk develops understanding. Think-Pair-Share, Agree-Challenge-Build, targeted questioning and active listening reflect this approach." },
+      text: "Purposeful classroom talk develops understanding. Think–Pair–Share, Agree, Challenge, Build, targeted questioning and active listening reflect this approach." },
     { id: "feedback", name: "Feedback research", who: "Hattie & Timperley",
       text: "Feedback has significant impact when it helps children understand where they are, where they need to go and how to improve. Whole-class feedback, peer assessment and intensive interactions are informed by this." },
     { id: "behaviour", name: "Behaviour and classroom climate", who: "Jacob Kounin",
@@ -212,7 +212,7 @@ window.PB = {
         "Planning anticipates common misconceptions and addresses them explicitly.",
         "Opportunities embedded for retrieval practice and spaced learning to strengthen memory.",
       ]},
-      { id: "expectations", title: "Expectations, relationships and Catholicism", items: [
+      { id: "expectations", title: "Expectations, relationships and Catholic ethos", items: [
         "Consistently high expectations for all pupils.",
         "A calm, predictable and safe classroom established through clear routines and behaviour expectations.",
         "Strong teacher–child relationships built on trust, respect and consistency.",
@@ -410,6 +410,7 @@ window.PB = {
       inclusion: [
         "Support from a peer or adult.",
         "Ask the child the question, give thinking time, and come back to them for an answer.",
+        "Pre-warn a child who finds being called on difficult — agree the question or a signal beforehand so they can prepare a response.",
       ],
     },
 
@@ -528,7 +529,7 @@ window.PB = {
     /* ===== CHAPTER 3 — WE DO ============================================= */
     {
       id: "think-pair-share", phase: "we-do", icon: "think-pair-share",
-      title: "Think — Pair — Share",
+      title: "Think–Pair–Share",
       summary: "Every child processes a question before sharing, lifting participation and quality.",
       photo: "photos/strategy-think-pair-share.jpg", photoAlt: "St Anne's pupils talking and working together in a role-play activity",
       research: ["vygotsky", "dialogic"],
@@ -719,6 +720,7 @@ window.PB = {
       inclusion: [
         "Allow some children extra thinking time before asking for a response.",
         "Offer multiple ways to respond — stand, raise a hand, thumbs-up/down, point to a response card, or answer on a mini-whiteboard.",
+        "Plan movement that every child can join in with, with a seated or small-space alternative ready for children with mobility or sensory needs.",
       ],
     },
 
@@ -763,7 +765,8 @@ window.PB = {
       ],
       inclusion: [
         "Support from a peer or adult.",
-        "Working with another child.",
+        "Simplified or pictorial success criteria so the child can check against them independently.",
+        "Model the checking process first with a worked example before children assess their own or a partner's work.",
       ],
     },
 
@@ -1012,6 +1015,7 @@ window.PB = {
       inclusion: [
         "Adapt explanations and scaffolds to the needs of individual children.",
         "Provide additional processing time and worked examples where needed.",
+        "Check understanding in ways that do not rely on speaking in front of the class — whiteboards, pointing or a quiet one-to-one check.",
       ],
     },
 

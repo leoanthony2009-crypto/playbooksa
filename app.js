@@ -479,7 +479,7 @@ function App() {
       const m = document.getElementById("main-content");
       if (m) m.focus();
     }
-  }, "Skip to content"), React.createElement(TopBar), React.createElement("main", {
+  }, "Skip to content"), React.createElement(TopBar), React.createElement(window.EditBanner), React.createElement("main", {
     key: route.view + (route.id || ""),
     id: "main-content",
     tabIndex: -1,

@@ -75,6 +75,17 @@ try:
     ok("search survives odd queries", page.locator(".search-ov").count()==1 and not [e for e in errs if "PAGEERROR" in e])
     page.fill(".search-field input","cold"); page.keyboard.press("Enter"); page.wait_for_timeout(600)
     ok("search result navigates", "cold-calling" in page.url)
+    # ---------- edit mode ----------
+    nav(page,"#/",700)
+    ok("home shows compact dialogue rows, not full strips", page.locator(".phase-station .dlg-row").count()==3 and page.locator(".phase-station .dlg-card").count()==0)
+    ok("edit toggle present in top bar", page.locator(".tb-edit").count()==1)
+    page.click(".tb-edit"); page.wait_for_timeout(500)
+    ok("edit mode on: banner + body.editing + full dialogue strips editable", page.evaluate("()=>document.body.classList.contains('editing')") and page.locator(".edit-banner").count()==1 and page.locator(".phase-station .dlg-card").count()==3)
+    with page.expect_download() as d: page.click(".eb-btn:has-text('Export content file')")
+    txt=open(d.value.path(),encoding="utf-8").read()
+    ok("export content file carries v3.0 and photo paths, no base64", 'version": "3.0"' in txt and "photos/hero-maths-lesson.jpg" in txt and "base64" not in txt, f"{len(txt)} chars")
+    page.click(".eb-btn:has-text('Done')"); page.wait_for_timeout(300)
+    ok("edit mode off after Done", not page.evaluate("()=>document.body.classList.contains('editing')"))
     # ---------- cards / plan / routes ----------
     nav(page,"#/card/cold-calling"); ok("card view renders", page.locator(".qr-card").count()==1)
     nav(page,"#/cards/we-do",900); ok("We Do card set = 5 cards", page.locator(".qr-card").count()==5)

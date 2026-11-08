@@ -1712,3 +1712,29 @@ button.sf-esc{cursor:pointer; font:inherit}
   .ap-cite a, .pb-cite a, .qr-dlg-cite a{border-bottom:none; color:inherit; text-decoration:none}
   .sr-only{display:none}
 }
+
+/* ============================================================================
+   3.0 — DECISIONS ADOPTED AFTER COUNCIL REVIEW
+   ============================================================================ */
+/* Icon tiles: a bare line icon beside the heading everywhere except the strategy chips (wayfinding) */
+.fcard .fi, .purpose .p-ico, .block-head .bh-ico, .evidence-chip .ec-ico, .sr-item .sri-ic, .tf-ic, .jr-ic{
+  background:transparent !important; border:none; width:auto; height:auto; border-radius:0; padding:0; display:inline-flex; align-items:center}
+.fcard .fi{color:var(--found); margin-bottom:6px}
+.purpose .p-ico{color:var(--accent-ink); align-self:flex-start; margin-top:2px}
+.block-head .bh-ico{color:var(--accent-ink)}
+.bh-use .bh-ico{color:var(--green-700)} .bh-excellent .bh-ico{color:var(--gold-700)} .bh-error .bh-ico{color:var(--danger)}
+.bh-routine .bh-ico{color:var(--we-do-ink)} .bh-inclusion .bh-ico, .bh-leaders .bh-ico{color:var(--green-600)}
+.evidence-chip .ec-ico, .sr-item .sri-ic{color:var(--accent-ink)}
+.tf-ic{color:var(--accent-ink,var(--green-800))}
+.jr-ic{color:var(--green-800)}
+@media print{ .block-head .bh-ico{width:auto; height:auto} }
+
+/* Home page: one quiet dialogue row per phase station */
+.dlg-row{display:flex; align-items:center; gap:14px; padding:14px 26px 14px 30px; border-top:1px solid var(--line); background:var(--paper)}
+.dlg-row-txt{display:flex; flex-direction:column; gap:2px; min-width:0}
+.dlg-row-stage{font-size:14px; color:var(--ink-700)}
+.dlg-row .dlg-more{margin-left:auto}
+@media (max-width:560px){ .dlg-row{padding:14px 18px 14px 22px; flex-wrap:wrap} .dlg-row .dlg-more{margin-left:50px} }
+
+/* Edit toggle */
+.tb-edit.active{background:var(--gold-400); border-color:var(--gold-400); color:var(--green-900)}

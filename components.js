@@ -1263,13 +1263,39 @@ window.Icon = Icon;
   /* Reflection prompts card — one per section of the playbook */
   function DialogueCard({
     sec,
-    className
+    className,
+    compact
   }) {
     const ctx = window.useCtx();
     const D = ctx.content.dialogue;
     if (!D || !D.sections || !D.sections[sec]) return null;
     const s = D.sections[sec];
     const stage = D.cycle[s.stage - 1] || {};
+    /* 3.0: on the home page each phase station shows one quiet row rather than the full strip;
+       the prompts themselves are unchanged and open on the Research page (and in edit mode). */
+    if (compact && !ctx.editMode) return h("div", {
+      className: "dlg-row" + (className ? " " + className : "")
+    }, h(CycleRing, {
+      mini: true,
+      active: s.stage - 1,
+      size: 36
+    }), h("div", {
+      className: "dlg-row-txt"
+    }, h("span", {
+      className: "dlg-kick"
+    }, "Professional dialogue"), h("span", {
+      className: "dlg-row-stage"
+    }, "Stage " + s.stage + " \u2014 " + stage.title, " \u00b7 " + s.questions.length + " conversation prompts")), h("a", {
+      className: "dlg-more",
+      href: "#/research",
+      onClick: e => {
+        e.preventDefault();
+        ctx.go({ view: "research" });
+      }
+    }, "See the prompts", h(window.Icon, {
+      name: "arrow-right",
+      size: 13
+    })));
     return h("section", {
       className: "dlg-card" + (className ? " " + className : "")
     }, h("div", {
@@ -1314,9 +1340,11 @@ window.Icon = Icon;
       rel: "noopener noreferrer"
     }, D.sourceTitle), " — " + D.sourceOrg), sec !== "research" && h("a", {
       className: "dlg-more no-print",
-      onClick: () => ctx.go({
-        view: "research"
-      })
+      href: "#/research",
+      onClick: e => {
+        e.preventDefault();
+        ctx.go({ view: "research" });
+      }
     }, "See the full cycle", h(window.Icon, {
       name: "arrow-right",
       size: 13
@@ -2355,7 +2383,18 @@ function TopBar() {
     className: "topbar-spacer"
   }), React.createElement("div", {
     className: "tb-actions"
-  }, React.createElement("button", {
+  }, ctx.toggleEdit && React.createElement("button", {
+    className: "tb-btn tb-edit" + (ctx.editMode ? " active" : ""),
+    onClick: ctx.toggleEdit,
+    "aria-pressed": !!ctx.editMode,
+    "aria-label": ctx.editMode ? "Finish editing" : "Edit this playbook",
+    title: ctx.editMode ? "Finish editing" : "Edit this playbook (changes save to this browser)"
+  }, React.createElement(Icon, {
+    name: "edit",
+    size: 16
+  }), React.createElement("span", {
+    className: "lbl"
+  }, ctx.editMode ? "Done" : "Edit")), React.createElement("button", {
     className: "tb-btn tb-plan",
     onClick: () => ctx.go({
       view: "plan"
@@ -2617,7 +2656,8 @@ function PhaseStation({
     size: 17
   }), "Add your own strategy"))), window.DialogueCard && React.createElement(window.DialogueCard, {
     sec: phase.id,
-    className: "in-phase"
+    className: "in-phase",
+    compact: true
   }));
 }
 

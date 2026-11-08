@@ -212,7 +212,7 @@ window.PB = {
         "Planning anticipates common misconceptions and addresses them explicitly.",
         "Opportunities embedded for retrieval practice and spaced learning to strengthen memory.",
       ]},
-      { id: "expectations", title: "Expectations, relationships and Catholicism", items: [
+      { id: "expectations", title: "Expectations, relationships and Catholic ethos", items: [
         "Consistently high expectations for all pupils.",
         "A calm, predictable and safe classroom established through clear routines and behaviour expectations.",
         "Strong teacher–child relationships built on trust, respect and consistency.",
@@ -410,6 +410,7 @@ window.PB = {
       inclusion: [
         "Support from a peer or adult.",
         "Ask the child the question, give thinking time, and come back to them for an answer.",
+        "Pre-warn a child who finds being called on difficult — agree the question or a signal beforehand so they can prepare a response.",
       ],
     },
 
@@ -719,6 +720,7 @@ window.PB = {
       inclusion: [
         "Allow some children extra thinking time before asking for a response.",
         "Offer multiple ways to respond — stand, raise a hand, thumbs-up/down, point to a response card, or answer on a mini-whiteboard.",
+        "Plan movement that every child can join in with, with a seated or small-space alternative ready for children with mobility or sensory needs.",
       ],
     },
 
@@ -763,7 +765,8 @@ window.PB = {
       ],
       inclusion: [
         "Support from a peer or adult.",
-        "Working with another child.",
+        "Simplified or pictorial success criteria so the child can check against them independently.",
+        "Model the checking process first with a worked example before children assess their own or a partner's work.",
       ],
     },
 
@@ -1012,6 +1015,7 @@ window.PB = {
       inclusion: [
         "Adapt explanations and scaffolds to the needs of individual children.",
         "Provide additional processing time and worked examples where needed.",
+        "Check understanding in ways that do not rely on speaking in front of the class — whiteboards, pointing or a quiet one-to-one check.",
       ],
     },
 

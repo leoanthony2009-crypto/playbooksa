@@ -15,7 +15,11 @@ const LS = {
   content: "pbpro-content-v1",
   tried: "pbpro-tried-v1"
 };
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{} /*EDITMODE-END*/;
+/* 3.0: saved content must be structurally sound and from this release, or we fall back to the
+   shipped content. Prevents a corrupt or legacy localStorage value from blanking the app (S1, S5). */
+function validContent(c) {
+  return !!(c && typeof c === "object" && c.meta && typeof c.meta === "object" && Array.isArray(c.strategies) && c.strategies.length && Array.isArray(c.phases) && c.phases.length && c.strategies.every(s => s && typeof s.id === "string" && typeof s.title === "string") && (!c.research || Array.isArray(c.research)) && (!c.preconditions || Array.isArray(c.preconditions.groups)));
+}
 function ensurePro(c) {
   const m = c.meta || {};
   m.logo = m.logo || "icons/shield.png";
@@ -87,8 +91,26 @@ function SearchOverlay() {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const inputRef = useRef(null);
+  const panelRef = useRef(null);
   useEffect(() => {
+    const opener = document.activeElement;
     inputRef.current && inputRef.current.focus();
+    const onDocKey = e => {
+      if (e.key === "Escape") ctx.setSearch(false);
+      if (e.key === "Tab" && panelRef.current) {
+        /* keep keyboard focus inside the dialog */
+        const f = panelRef.current.querySelectorAll('input, button, [tabindex="0"]');
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onDocKey);
+    return () => {
+      document.removeEventListener("keydown", onDocKey);
+      try { opener && opener.focus && opener.focus(); } catch (e) {}
+    };
   }, []);
   const C = ctx.content;
   const pool = useMemo(() => {
@@ -153,7 +175,7 @@ function SearchOverlay() {
     });
   };
   const onKey = e => {
-    if (e.key === "Escape") ctx.setSearch(false);else if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
       setSel(s => Math.min(s + 1, results.length - 1));
     } else if (e.key === "ArrowUp") {
@@ -174,6 +196,9 @@ function SearchOverlay() {
     const tag = e.kind === "strategy" ? (C.phases.find(p => p.id === e.phase) || {}).label || "" : e.kind === "research" ? "Research" : "Foundations";
     return React.createElement("div", {
       key: e.kind + "-" + (e.ref.id || e.title),
+      id: "sr-opt-" + flatIndex,
+      role: "option",
+      "aria-selected": flatIndex === sel,
       className: "sr-item" + (flatIndex === sel ? " sel" : ""),
       style: phaseVars(e.phase || "found"),
       onMouseEnter: () => setSel(flatIndex),
@@ -203,7 +228,11 @@ function SearchOverlay() {
     className: "search-backdrop",
     onClick: () => ctx.setSearch(false)
   }), React.createElement("div", {
-    className: "search-panel"
+    className: "search-panel",
+    ref: panelRef,
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": "Search the playbook"
   }, React.createElement("div", {
     className: "search-field"
   }, React.createElement(Icon, {
@@ -215,12 +244,26 @@ function SearchOverlay() {
   }), React.createElement("input", {
     ref: inputRef,
     value: q,
+    type: "search",
+    "aria-label": "Search strategies, research and foundations",
+    role: "combobox",
+    "aria-expanded": "true",
+    "aria-controls": "search-listbox",
+    "aria-activedescendant": results[sel] ? "sr-opt-" + sel : undefined,
+    "aria-autocomplete": "list",
+    autoComplete: "off",
     placeholder: "Search strategies, research & foundations…",
     onChange: e => setQ(e.target.value)
-  }), React.createElement("span", {
-    className: "sf-esc"
+  }), React.createElement("button", {
+    type: "button",
+    className: "sf-esc",
+    onClick: () => ctx.setSearch(false),
+    "aria-label": "Close search"
   }, "Esc")), React.createElement("div", {
-    className: "search-results"
+    className: "search-results",
+    id: "search-listbox",
+    role: "listbox",
+    "aria-label": "Results"
   }, results.length === 0 && React.createElement("div", {
     className: "sr-empty"
   }, "Nothing matches \u201C" + q + "\u201D"), C.phases.map(p => {
@@ -243,8 +286,16 @@ function App() {
   const [content, setContent] = useState(() => {
     try {
       const saved = localStorage.getItem(LS.content);
-      if (saved) return ensurePro(JSON.parse(saved));
-    } catch (e) {}
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        const shipped = window.PB && window.PB.meta && String(window.PB.meta.version);
+        if (validContent(parsed) && String(parsed.meta.version || "") === shipped) return ensurePro(parsed);
+        /* stale (older release) or malformed saved content: retire it and use the shipped playbook */
+        localStorage.removeItem(LS.content);
+      }
+    } catch (e) {
+      try { localStorage.removeItem(LS.content); } catch (e2) {}
+    }
     return ensurePro(deepClone(window.PB));
   });
   const [route, setRoute] = useState(parseHash());
@@ -267,7 +318,6 @@ function App() {
       return {};
     }
   });
-  const [tw, setTweak] = window.useTweaks(TWEAK_DEFAULTS);
   useEffect(() => {
     const onHash = () => setRoute(parseHash());
     window.addEventListener("hashchange", onHash);
@@ -437,18 +487,54 @@ function App() {
     style: {
       outline: "none"
     }
-  }, view), showFooter && React.createElement(Footer), React.createElement(window.ReviewTab), search && React.createElement(SearchOverlay), React.createElement(window.TweaksPanel, null, React.createElement(window.TweakSection, {
-    label: "Email gate"
-  }), React.createElement(window.TweakButton, {
-    label: "Reset email gate",
-    onClick: () => {
-      try {
-        localStorage.removeItem(window.GATE_KEY);
-      } catch (e) {}
-      setAccess(null);
-      window.scrollTo(0, 0);
-    }
-  })));
+  }, view), showFooter && React.createElement(Footer), React.createElement(window.ReviewTab), search && React.createElement(SearchOverlay), React.createElement("div", {
+    id: "pb-live",
+    className: "sr-only",
+    "aria-live": "polite",
+    "aria-atomic": "true"
+  }));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+
+/* 3.0: error boundary — a runtime failure shows a plain-English card with a reset, never a blank page (S1) */
+class ErrorBoundary extends React.Component {
+  constructor(p) {
+    super(p);
+    this.state = { err: null };
+  }
+  static getDerivedStateFromError(err) {
+    return { err };
+  }
+  componentDidCatch(err) {
+    try { console.error("Playbook error:", err); } catch (e) {}
+  }
+  render() {
+    if (!this.state.err) return this.props.children;
+    const reset = () => {
+      try {
+        Object.keys(localStorage).filter(k => /^pbpro-|^pb-/.test(k)).forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+      location.hash = "#/";
+      location.reload();
+    };
+    return React.createElement("div", {
+      className: "boot",
+      role: "alert"
+    }, React.createElement("h1", null, "The playbook hit a problem"), React.createElement("p", null, "Something saved on this device could not be read. Reloading usually fixes it. If it keeps happening, reset this device's saved playbook data (your notes and action plan on this device will be cleared)."), React.createElement("p", null, React.createElement("button", {
+      type: "button",
+      className: "act-btn",
+      onClick: () => location.reload()
+    }, "Reload"), " ", React.createElement("button", {
+      type: "button",
+      className: "act-btn",
+      onClick: reset
+    }, "Reset this device")));
+  }
+}
+window.pbAnnounce = msg => {
+  const el = document.getElementById("pb-live");
+  if (!el) return;
+  el.textContent = "";
+  setTimeout(() => { el.textContent = msg; }, 30);
+};
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(ErrorBoundary, null, React.createElement(App)));
 })();

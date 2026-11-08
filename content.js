@@ -80,7 +80,7 @@ window.PB = {
     { id: "metacognition", name: "Metacognition and self-regulation", who: "EEF",
       text: "Helping children understand, monitor and regulate their own learning has a strong impact. Modelling, self-assessment, feedback and guided reflection support these skills." },
     { id: "dialogic", name: "Dialogic Teaching", who: "Robin Alexander",
-      text: "Purposeful classroom talk develops understanding. Think-Pair-Share, Agree-Challenge-Build, targeted questioning and active listening reflect this approach." },
+      text: "Purposeful classroom talk develops understanding. Think–Pair–Share, Agree, Challenge, Build, targeted questioning and active listening reflect this approach." },
     { id: "feedback", name: "Feedback research", who: "Hattie & Timperley",
       text: "Feedback has significant impact when it helps children understand where they are, where they need to go and how to improve. Whole-class feedback, peer assessment and intensive interactions are informed by this." },
     { id: "behaviour", name: "Behaviour and classroom climate", who: "Jacob Kounin",
@@ -528,7 +528,7 @@ window.PB = {
     /* ===== CHAPTER 3 — WE DO ============================================= */
     {
       id: "think-pair-share", phase: "we-do", icon: "think-pair-share",
-      title: "Think — Pair — Share",
+      title: "Think–Pair–Share",
       summary: "Every child processes a question before sharing, lifting participation and quality.",
       photo: "photos/strategy-think-pair-share.jpg", photoAlt: "St Anne's pupils talking and working together in a role-play activity",
       research: ["vygotsky", "dialogic"],

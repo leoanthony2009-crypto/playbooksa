@@ -43,8 +43,10 @@ function hslToHex(h, s, l) {
   return "#" + f(0) + f(8) + f(4);
 }
 function applyTheme(brand, accent) {
-  brand = brand || "#16633b";
-  accent = accent || "#f4c23d";
+  /* 3.0: only a six-digit hex colour may reach the style engine or the theme-color meta tag */
+  const HEX = /^#[0-9a-f]{6}$/i;
+  brand = HEX.test(brand || "") ? brand : "#16633b";
+  accent = HEX.test(accent || "") ? accent : "#f4c23d";
   const r = document.documentElement.style;
   const set = (k, v) => r.setProperty(k, v);
   const [bh, bs, bl] = hexToHsl(brand);

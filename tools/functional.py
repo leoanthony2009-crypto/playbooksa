@@ -141,7 +141,7 @@ try:
     nav(mp,"#/"); ok("mobile wordmark not truncated", mp.evaluate("()=>{const e=document.querySelector('.brand-school');return e&&e.scrollWidth<=e.clientWidth+1}"))
     ok("mobile plan button shows a visible label", mp.locator(".tb-plan .lbl-short").is_visible())
     m.close()
-    # ---------- coaching with the playbook ----------
+    # ---------- instructional coaching with the playbook ----------
     ctx,page,errs,fails,hosts=ctx_with(b,csp=True); nav(page,"#/",900); page.evaluate(GATE); page.reload(); page.wait_for_timeout(900)
     card = page.locator(".found-band .fcard:has-text('Instructional Coaching with the playbook')")
     ok("'Before the journey begins' holds the Instructional Coaching card", card.count()==1 and card.is_visible() and page.locator(".coach-band").count()==0)

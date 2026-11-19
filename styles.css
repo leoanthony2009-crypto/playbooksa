@@ -1879,7 +1879,6 @@ button.sf-esc{cursor:pointer; font:inherit}
 .er-foot{margin-top:18px; padding-top:14px; border-top:1px solid var(--line)}
 
 /* footer: for playbook leads, and your data on this device */
-.footer-inner.f-tools{grid-template-columns:1fr 1fr; padding-top:0; gap:44px; border-top:0}
 .f-link{display:block; width:fit-content; min-height:24px; padding:4px 0; background:none; border:0; font:inherit; font-size:14px; color:var(--ink-700);
   text-align:left; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
 .f-link:hover{color:var(--green-700)}
@@ -1887,7 +1886,6 @@ button.sf-esc{cursor:pointer; font:inherit}
 .f-privacy{margin-top:8px; font-size:13.5px; color:var(--ink-700); max-width:52ch}
 .f-privacy summary{cursor:pointer; min-height:24px; padding:3px 0; width:fit-content; text-decoration:underline; text-underline-offset:3px}
 .f-privacy p{margin:6px 0 0; line-height:1.55; color:var(--ink-500)}
-@media(max-width:560px){.footer-inner.f-tools{grid-template-columns:1fr; gap:26px}}
 .f-pitch{display:inline-block; min-height:24px; padding:2px 0}
 
 /* search */
@@ -1964,4 +1962,33 @@ button.sf-esc{cursor:pointer; font:inherit}
   /* folded sections always print in full */
   .block-body[hidden]{display:block !important}
   .block-toggle .bh-chev{display:none}
+}
+
+/* ============================================================================
+   Footer layout (November 2026): one grid, four areas, one link style
+   ============================================================================ */
+.footer .footer-inner{grid-template-columns:1.5fr 1fr 1fr 1.25fr; grid-template-areas:"brand explore leads data"; gap:40px}
+.f-brand-col{grid-area:brand; min-width:0}
+.footer .f-nav{grid-area:explore}
+.footer .f-leads{grid-area:leads}
+.footer .f-data{grid-area:data}
+.footer .f-col{display:flex; flex-direction:column; align-items:flex-start; min-width:0}
+.f-about{margin-top:18px; padding-top:16px; border-top:1px solid var(--line); max-width:38ch}
+.f-about .f-line{font-size:13.5px; color:var(--ink-500); line-height:1.55; margin-bottom:4px}
+.f-about .f-pitch{margin-top:8px}
+/* every footer link looks and behaves the same */
+.footer .f-nav a, .footer .f-link, .footer .f-privacy summary.f-link{display:block; width:fit-content; min-height:24px; padding:4px 0; margin:0; background:none; border:0;
+  font:inherit; font-size:14px; line-height:1.4; color:var(--ink-700); text-align:left; text-decoration:none; cursor:pointer}
+.footer .f-nav a:hover, .footer .f-link:hover{color:var(--green-700); text-decoration:underline; text-underline-offset:3px}
+.footer .f-privacy{margin:0; max-width:none; font-size:14px}
+.footer .f-privacy summary.f-link{display:list-item; list-style-position:inside}
+.footer .f-privacy p{margin:4px 0 6px; font-size:13px; line-height:1.55; color:var(--ink-500); max-width:44ch}
+.footer .f-col .f-line.f-small{font-size:13px; line-height:1.55; color:var(--ink-500); margin:10px 0 0; max-width:40ch}
+@media(max-width:1000px){
+  .footer .footer-inner{grid-template-columns:1fr 1fr; grid-template-areas:"brand brand" "explore leads" "explore data"; gap:28px 36px}
+  .f-about{max-width:none}
+}
+@media(max-width:560px){
+  .footer .footer-inner{grid-template-columns:1fr; grid-template-areas:"brand" "explore" "leads" "data"; gap:26px}
+  .footer .f-nav a, .footer .f-link{min-height:32px; padding:6px 0}
 }

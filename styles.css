@@ -1911,3 +1911,57 @@ button.sf-esc{cursor:pointer; font:inherit}
 /* whole-playbook view: small labels on tinted panels reach 4.5:1 */
 .pb-book .pb-phase .kicker{color:var(--accent-ink,var(--green-800))}
 .pb-book .qr-dlg-stage, .pb-book .qr-dlg-cite, .pb-book .qr-dialogue .qr-dlg-h{color:var(--ink-700)}
+
+/* ============================================================================
+   Batch 2 (November 2026): faster to the steps on a phone
+   The order of sections on a phone is set in components.js (useIsPhone), so the
+   reading and keyboard order always match what is on screen.
+   ============================================================================ */
+/* strategy page */
+.first-step-label{display:inline-block; margin:0 0 10px; padding:3px 9px; border-radius:var(--r-sm); background:var(--gold-50); border:1px solid var(--gold-200);
+  font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--gold-700)}
+.dt-jump{display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:8px; margin:0 0 14px}
+.dt-jump-btn, .phase-jump-btn{min-height:44px; padding:8px 10px; border-radius:var(--r-sm); border:1px solid var(--line-strong); background:var(--card);
+  font:inherit; font-size:14.5px; font-weight:700; color:var(--ink-900); cursor:pointer}
+.dt-actions.dt-actions-phone{display:grid; grid-template-columns:2fr 1fr; gap:8px}
+.dt-actions-phone .act-btn{min-height:44px; justify-content:center; width:100%}
+.dt-actions-phone .act-more svg{transition:transform .16s}
+.dt-actions-phone .act-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dt-more{grid-column:1/-1; display:grid; gap:8px}
+.bh-fold{margin:0}
+.block-toggle .bh-title{font:inherit; letter-spacing:inherit}
+.block-toggle{width:100%; min-height:44px; background:none; border:0; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer}
+.block-toggle .bh-chev{margin-left:auto; display:grid; place-items:center; color:var(--ink-500); transition:transform .16s}
+.block.is-open .block-toggle .bh-chev{transform:rotate(180deg)}
+.block.is-collapsible:not(.is-open) .block-head{margin-bottom:0}
+.block.is-collapsible .block-body{margin-top:14px}
+/* home page */
+.phase-jump{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 16px; margin:4px 0 16px}
+.phase-jump-btn{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink)}
+.home-tail{display:grid; gap:18px; margin-top:26px}
+.home-tail .hero-figure{margin:0}
+.ps-more-wrap{padding:4px 16px 14px}
+.ps-more{display:inline-flex; align-items:center; gap:6px; min-height:44px; background:none; border:0; padding:0; font:inherit; font-size:14px; font-weight:700;
+  color:var(--accent-ink,var(--green-700)); cursor:pointer; text-align:left}
+.ps-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ps-more-body{display:grid; gap:12px; padding-top:6px}
+@media(max-width:560px){
+  /* 44px targets in the top bar; the review tab gives way to the footer link */
+  .topbar .tb-btn, .topbar .tb-search{min-height:44px; min-width:44px}
+  .review-tab{display:none}
+  /* home: get to the strategies sooner */
+  .hero{min-height:0}
+  .hero .hero-inner{min-height:0; padding-bottom:6px; display:block}
+  .hero .hero-lead{margin-bottom:0}
+  .tf-band .tf-note, .tf-band .tf-plan{display:none}
+  .tf-band .tf-inner{padding-top:16px; padding-bottom:16px}
+  .sec-head .sec-sub{display:none}
+  .section{padding-top:18px}
+  /* strategy: the jump row replaces these two */
+  .dt-side .send-card, .dt-side .side-nav-card{display:none}
+}
+@media print{
+  /* folded sections always print in full */
+  .block-body[hidden]{display:block !important}
+  .block-toggle .bh-chev{display:none}
+}

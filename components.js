@@ -2460,81 +2460,58 @@ function Footer() {
     view: "plan"
   }, "#/plan"]];
   const mailHref = "mailto:" + (C.meta.contact || "") + "?subject=" + encodeURIComponent("The Teaching & Learning Playbook \u2014 for our school");
-  return React.createElement("footer", {
-    className: "footer no-print"
-  }, React.createElement("div", {
-    className: "footer-inner"
-  }, React.createElement("div", {
-    className: "f-brand"
-  }, React.createElement(Logo, {
-    className: null
-  }), React.createElement("div", null, React.createElement("div", {
-    className: "fb-t"
-  }, C.meta.school), React.createElement("div", {
-    className: "fb-s"
-  }, C.meta.motto), React.createElement("div", {
-    className: "fb-doc"
-  }, C.meta.title))), React.createElement("nav", {
-    className: "f-col f-nav",
-    "aria-label": "Playbook sections"
-  }, React.createElement("div", {
-    className: "f-h"
-  }, "Explore"), links.map(([label, go, href], i) => React.createElement("a", {
-    key: i,
-    href,
-    onClick: e => {
-      e.preventDefault();
-      ctx.go(go);
-    }
-  }, label))), React.createElement("div", {
-    className: "f-col"
-  }, React.createElement("div", {
-    className: "f-h"
-  }, "About"), React.createElement("div", {
-    className: "f-line"
-  }, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated), React.createElement("div", {
-    className: "f-line"
-  }, "Created by St Anne's Catholic Primary, supported by Inclusive Improvement"), React.createElement("a", {
-    className: "f-pitch",
-    href: mailHref
-  }, "Contact us \u2014 want this playbook for your school?"))), React.createElement("div", {
-    className: "footer-inner f-tools"
-  }, React.createElement("div", {
-    className: "f-col"
-  }, React.createElement("div", {
-    className: "f-h"
-  }, "For playbook leads"), React.createElement("button", {
-    className: "f-link f-edit",
-    onClick: () => { ctx.toggleEdit(); window.scrollTo(0, 0); },
-    "aria-pressed": !!ctx.editMode
-  }, ctx.editMode ? "Finish editing" : "Edit this playbook"), React.createElement("button", {
-    className: "f-link f-setup",
-    onClick: ctx.openSetup
-  }, "School setup"), React.createElement("div", {
-    className: "f-line f-small"
-  }, "Edits stay on this device until the content file is exported and published.")), React.createElement("div", {
-    className: "f-col"
-  }, React.createElement("div", {
-    className: "f-h"
-  }, "Your data on this device"), React.createElement("button", {
-    className: "f-link f-clear",
-    onClick: window.clearMyData
-  }, "Clear my notes and details"), React.createElement("div", {
-    className: "f-line f-small"
-  }, "Reflections, action plan and tried marks are saved in this browser only. On a shared device, clear them when you finish."), React.createElement("details", {
-    className: "f-privacy"
-  }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, window.privacyText(C.meta))), React.createElement("button", {
-    className: "f-link f-review",
-    onClick: () => window.dispatchEvent(new Event("pb-open-review"))
-  }, "Leave a review of the playbook"))), React.createElement("div", {
-    className: "f-bottom"
-  }, React.createElement("div", {
-    className: "f-bottom-inner"
-  }, React.createElement("span", null, "\u00a9 2026 " + C.meta.school), React.createElement("span", {
-    className: "f-dot"
-  }), React.createElement("span", null, "Designed by W. Gopaul"), React.createElement("span", {
-    className: "f-dot"
-  }), React.createElement("span", null, "Version " + (C.meta.version || 1)))));
+  const h = React.createElement;
+  /* One grid, four areas: brand and about, explore, for playbook leads, your data on this device. */
+  return h("footer", { className: "footer no-print" },
+    h("div", { className: "footer-inner" },
+      h("div", { className: "f-brand-col" },
+        h("div", { className: "f-brand" },
+          h(Logo, { className: null }),
+          h("div", null,
+            h("div", { className: "fb-t" }, C.meta.school),
+            h("div", { className: "fb-s" }, C.meta.motto),
+            h("div", { className: "fb-doc" }, C.meta.title))),
+        h("div", { className: "f-about" },
+          h("div", { className: "f-line" }, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated),
+          h("div", { className: "f-line" }, "Created by St Anne's Catholic Primary, supported by Inclusive Improvement"),
+          h("a", { className: "f-pitch", href: mailHref }, "Contact us \u2014 want this playbook for your school?"))),
+      h("nav", { className: "f-col f-nav", "aria-label": "Playbook sections" },
+        h("div", { className: "f-h" }, "Explore"),
+        links.map(([label, go, href], i) => h("a", {
+          key: i,
+          href,
+          onClick: e => {
+            e.preventDefault();
+            ctx.go(go);
+          }
+        }, label))),
+      h("div", { className: "f-col f-leads" },
+        h("div", { className: "f-h" }, "For playbook leads"),
+        h("button", {
+          className: "f-link f-edit",
+          onClick: () => { ctx.toggleEdit(); window.scrollTo(0, 0); },
+          "aria-pressed": !!ctx.editMode
+        }, ctx.editMode ? "Finish editing" : "Edit this playbook"),
+        h("button", { className: "f-link f-setup", onClick: ctx.openSetup }, "School setup"),
+        h("div", { className: "f-line f-small" }, "Edits stay on this device until the content file is exported and published.")),
+      h("div", { className: "f-col f-data" },
+        h("div", { className: "f-h" }, "Your data on this device"),
+        h("button", { className: "f-link f-clear", onClick: window.clearMyData }, "Clear my notes and details"),
+        h("button", {
+          className: "f-link f-review",
+          onClick: () => window.dispatchEvent(new Event("pb-open-review"))
+        }, "Leave a review of the playbook"),
+        h("details", { className: "f-privacy" },
+          h("summary", { className: "f-link" }, "How we use your details"),
+          h("p", null, window.privacyText(C.meta))),
+        h("div", { className: "f-line f-small" }, "Reflections, action plan and tried marks are saved in this browser only. On a shared device, clear them when you finish."))),
+    h("div", { className: "f-bottom" },
+      h("div", { className: "f-bottom-inner" },
+        h("span", null, "\u00a9 2026 " + C.meta.school),
+        h("span", { className: "f-dot" }),
+        h("span", null, "Designed by W. Gopaul"),
+        h("span", { className: "f-dot" }),
+        h("span", null, "Version " + (C.meta.version || 1)))));
 }
 window.Footer = Footer;
 

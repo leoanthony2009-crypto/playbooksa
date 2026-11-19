@@ -1742,13 +1742,7 @@ button.sf-esc{cursor:pointer; font:inherit}
 /* ==========================================================================
    COACHING WITH THE PLAYBOOK — #/coaching, #/coaching/visit/:id, home band
    ========================================================================== */
-.coach-band{max-width:1320px; margin:0 auto; padding:0 28px 64px; --accent:var(--green-700); --accent-ink:var(--green-800); --accent-soft:var(--green-50)}
-.coach-band-inner{display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;
   background:var(--card); border:1px solid var(--line); border-top:5px solid var(--green-700); border-radius:var(--r-lg); padding:26px 28px}
-.coach-band-inner > div{flex:1 1 420px; min-width:0}
-.coach-band h2{font-size:clamp(22px,2.8vw,30px); margin-top:8px}
-.coach-band p{margin:10px 0 0; max-width:64ch; color:var(--ink-700); font-size:16px; line-height:1.55}
-.coach-band .act-btn{flex:none; text-decoration:none}
 
 .coach .dt-actions .act-btn{text-decoration:none}
 .coach-start{max-width:72ch; font-size:15.5px; line-height:1.6; color:var(--ink-700); margin:0 0 8px}
@@ -1833,8 +1827,6 @@ button.sf-esc{cursor:pointer; font:inherit}
   .coach-two, .coach-sheets{grid-template-columns:1fr}
   .coach-dl{grid-template-columns:1fr}
   .coach-dl dd{border-top:none; padding-top:0}
-  .coach-band{padding:0 16px 48px}
-  .coach-band .act-btn{flex:1 1 100%; justify-content:center}
   .cv-sheet{padding:20px 18px 18px}
   .cv-fields{grid-template-columns:1fr 1fr}
   .cv-second{grid-template-columns:1fr}

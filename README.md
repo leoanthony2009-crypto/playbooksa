@@ -11,7 +11,7 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `components.js` | Icons, research graphics, dialogue prompts, tools, media, shared components, views, strategy detail, access gate |
 | `app.js` | App shell: context, hash router, search, edit/persist, mount |
 | `pro.js` | White-label engine: colour engine, school profile, photo slots, setup wizard, settings sheet |
-| `coaching.js` | Coaching with the playbook: the `#/coaching` page, the per-strategy visit and conversation sheet, and the home-page entry point. Text lives in `content.js` under `coaching` |
+| `coaching.js` | Instructional Coaching with the playbook: the `#/coaching` page, the per-strategy visit and conversation sheet, opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `coaching` |
 | `downloads/` | The printable coaching pack (PDF), linked from `#/coaching` |
 | `styles.css` | Design system, components, print stylesheets |
 | `vendor/` | React 18 + ReactDOM (pinned, self-hosted) |

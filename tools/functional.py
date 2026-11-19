@@ -143,9 +143,10 @@ try:
     m.close()
     # ---------- coaching with the playbook ----------
     ctx,page,errs,fails,hosts=ctx_with(b,csp=True); nav(page,"#/",900); page.evaluate(GATE); page.reload(); page.wait_for_timeout(900)
-    ok("home shows the coaching band with a visible link", page.locator(".coach-band a.act-btn").is_visible())
-    page.click(".coach-band a.act-btn"); page.wait_for_timeout(600)
-    ok("coaching route", page.url.endswith("#/coaching") and page.locator(".coach-week").count()==5, page.url)
+    card = page.locator(".found-band .fcard:has-text('Instructional Coaching with the playbook')")
+    ok("'Before the journey begins' holds the Instructional Coaching card", card.count()==1 and card.is_visible() and page.locator(".coach-band").count()==0)
+    card.click(); page.wait_for_timeout(600)
+    ok("coaching route", page.url.endswith("#/coaching") and page.locator(".coach-week").count()==5 and page.locator("main h1").inner_text().strip()=="Instructional Coaching with the playbook", page.url)
     ok("coaching page: 12 agreement terms and 5 conversation lines", page.locator(".coach-terms li").count()==12 and page.locator(".coach-lines li").count()==5)
     ok("coaching page lists a visit sheet for all 15 strategies", page.locator(".coach-sheets a").count()==15, page.locator(".coach-sheets a").count())
     ok("heading order has no skips on coaching page", page.evaluate("()=>{const hs=[...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h=>+h.tagName[1]);let ok=true;for(let i=1;i<hs.length;i++) if(hs[i]>hs[i-1]+1) ok=false;return ok}"))

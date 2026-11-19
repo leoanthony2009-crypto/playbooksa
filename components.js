@@ -2461,7 +2461,7 @@ function Footer() {
     view: "foundations"
   }, "#/foundations"], ["Research evidence", {
     view: "research"
-  }, "#/research"], ["Coaching with the playbook", {
+  }, "#/research"], ["Instructional Coaching with the playbook", {
     view: "coaching"
   }, "#/coaching"], ["My action plan", {
     view: "plan"
@@ -2688,6 +2688,13 @@ function FoundationsBand() {
     go: {
       view: "research"
     }
+  }, ctx.content.coaching && ctx.content.coaching.title && {
+    icon: "think-pair-share",
+    title: ctx.content.coaching.title,
+    desc: "How teachers use the playbook in pairs, half term by half term.",
+    go: {
+      view: "coaching"
+    }
   }].filter(Boolean);
   return React.createElement("div", {
     className: "found-band",
@@ -2846,7 +2853,7 @@ function HomeView() {
       name: "chevron-down",
       size: 18
     }))));
-  }))), window.CoachBand ? React.createElement(window.CoachBand) : null);
+  }))));
 }
 window.HomeView = HomeView;
 

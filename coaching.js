@@ -1,12 +1,12 @@
 (function () {
 /* ============================================================================
-   COACHING WITH THE PLAYBOOK
+   INSTRUCTIONAL COACHING WITH THE PLAYBOOK
    ----------------------------------------------------------------------------
    CoachingView ...... #/coaching            the reading page
    CoachVisitView .... #/coaching/visit/:id  a printable visit and conversation
                                              sheet for one strategy, with its
                                              "excellent execution" points filled in
-   CoachBand ......... the entry point shown at the foot of the home page
+   (the home-page entry is a card in the Foundations band, components.js)
    All text lives in content.js under `coaching`.
    ============================================================================ */
 const h = React.createElement;
@@ -30,19 +30,6 @@ function E(props) {
 }
 
 /* ---- entry point on the home page ---------------------------------------- */
-function CoachBand() {
-  const { ctx, K } = useParts();
-  if (!K.title) return null;
-  return h("section", { className: "coach-band no-print", "aria-labelledby": "coach-band-h" },
-    h("div", { className: "coach-band-inner" },
-      h("div", null,
-        h("div", { className: "kicker" }, K.kicker),
-        h("h2", { id: "coach-band-h", className: "text-pretty" }, K.title),
-        h("p", { className: "text-pretty" }, K.lead)),
-      h("a", Object.assign({ className: "act-btn primary" }, goLink(ctx, { view: "coaching" }, "#/coaching")),
-        "How coaching works", h(window.Icon, { name: "arrow-right", size: 18 }))));
-}
-
 /* ---- the reading page ----------------------------------------------------- */
 function CoachingView() {
   const { ctx, C, K } = useParts();
@@ -213,7 +200,6 @@ function CoachVisitView({ id }) {
         h("span", null, "For coaching only. Never used in appraisal, pay or capability."))));
 }
 
-window.CoachBand = CoachBand;
 window.CoachingView = CoachingView;
 window.CoachVisitView = CoachVisitView;
 })();

@@ -1021,12 +1021,12 @@ window.PB = {
     },
 
   ],
-  /* ------------------------------------------------- COACHING WITH THE PLAYBOOK
+  /* ------------------------------------------------- INSTRUCTIONAL COACHING WITH THE PLAYBOOK
      Instructional coaching: how the playbook gets used. Shown at #/coaching, and the
      conversation lines print on each strategy's visit sheet (#/coaching/visit/:id). */
   coaching: {
     "kicker": "Instructional coaching",
-    "title": "Coaching with the playbook",
+    "title": "Instructional Coaching with the playbook",
     "lead": "Instructional coaching is how the playbook gets used. Each half term, teachers work in pairs on one strategy: one small step, a model, a rehearsal and a second look.",
     "start": "Class teachers: read the half term below, then the conversation and the coaching agreement. Playbook lead: read the last section. Headteacher and governors: read who does what, the agreement and what the research supports.",
     "pdf": "downloads/coaching-with-the-playbook.pdf",

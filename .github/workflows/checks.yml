@@ -1,0 +1,23 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # the suite drives the Chrome already on the runner (/usr/bin/google-chrome); no browser download needed
+      - run: pip install playwright
+      - run: google-chrome --version
+      - run: cd tools && npm install
+      - run: python3 tools/functional.py

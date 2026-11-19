@@ -584,7 +584,7 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .search-field{display:flex; align-items:center; gap:13px; padding:18px 22px; border-bottom:1px solid var(--line)}
 .search-field input{flex:1; border:none; outline:none; font-family:var(--sans); font-size:19px; font-weight:550; color:var(--ink-900); background:transparent}
 .search-field input::placeholder{color:var(--ink-300)}
-.search-field .sf-esc{font-size:12px; font-weight:700; color:var(--ink-400); border:1px solid var(--line); border-radius:6px; padding:3px 8px}
+.search-field .sf-esc{font-size:12px; font-weight:700; color:var(--ink-700); border:1px solid var(--line); border-radius:6px; padding:3px 8px}
 .search-results{max-height:56vh; overflow:auto; padding:10px}
 .sr-empty{padding:34px 22px; text-align:center; color:var(--ink-400); font-weight:600}
 .sr-group-label{font-size:11.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-400); padding:12px 14px 6px}
@@ -1847,3 +1847,67 @@ button.sf-esc{cursor:pointer; font:inherit}
   .cv-second{grid-template-columns:1fr 2.4fr}
   .cv-foot{font-size:8.5pt}
 }
+
+/* ============================================================================
+   Batch 1 (November 2026): device edits notice and review, footer tools,
+   search match line and named-need notice, accessibility fixes
+   ============================================================================ */
+.edits-notice{background:var(--gold-50); border-bottom:1px solid var(--gold-200); color:var(--ink-700); font-size:13.5px}
+.edits-notice .wrap2{max-width:1320px; margin:0 auto; padding:8px 28px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.edits-notice .en-text{flex:1 1 280px; min-width:0; line-height:1.4}
+.en-btn{display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:5px 12px; border-radius:var(--r-sm); border:1px solid var(--green-700);
+  background:var(--green-700); color:#fff; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer}
+.en-btn.ghost{background:var(--card); color:var(--ink-900); border-color:var(--line-strong)}
+.en-btn:hover{filter:brightness(.96)}
+.edits-ov{position:fixed; inset:0; z-index:90; display:flex; align-items:flex-start; justify-content:center; padding:6vh 16px 16px}
+.edits-panel{position:relative; width:min(760px,100%); max-height:86vh; overflow:auto; background:var(--card); border-radius:var(--r-lg);
+  border:1px solid var(--line); box-shadow:var(--sh-xl); padding:22px 24px 20px}
+.er-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.er-top h2{font-family:var(--display); font-size:22px; font-weight:650}
+.er-lead{font-size:14.5px; line-height:1.55; color:var(--ink-700); margin:10px 0 0; max-width:68ch}
+.er-list{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:12px}
+.er-item{border:1px solid var(--line); border-radius:var(--r-md); padding:12px 14px}
+.er-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.er-head b{font-family:var(--display); font-size:16px}
+.er-tag{font-size:12.5px; font-weight:700; color:var(--ink-500)}
+.er-tag.warn{color:var(--gold-700)}
+.er-val{font-size:14px; line-height:1.45; color:var(--ink-900); margin-top:6px; overflow-wrap:anywhere}
+.er-val.pub{color:var(--ink-500)}
+.er-k{font-weight:700}
+.er-note{font-size:13.5px; color:var(--gold-700); margin-top:6px; font-weight:600}
+.er-acts, .er-foot{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.er-foot{margin-top:18px; padding-top:14px; border-top:1px solid var(--line)}
+
+/* footer: for playbook leads, and your data on this device */
+.footer-inner.f-tools{grid-template-columns:1fr 1fr; padding-top:0; gap:44px; border-top:0}
+.f-link{display:block; width:fit-content; min-height:24px; padding:4px 0; background:none; border:0; font:inherit; font-size:14px; color:var(--ink-700);
+  text-align:left; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.f-link:hover{color:var(--green-700)}
+.f-col .f-line.f-small{font-size:13px; margin-top:6px; max-width:44ch}
+.f-privacy{margin-top:8px; font-size:13.5px; color:var(--ink-700); max-width:52ch}
+.f-privacy summary{cursor:pointer; min-height:24px; padding:3px 0; width:fit-content; text-decoration:underline; text-underline-offset:3px}
+.f-privacy p{margin:6px 0 0; line-height:1.55; color:var(--ink-500)}
+@media(max-width:560px){.footer-inner.f-tools{grid-template-columns:1fr; gap:26px}}
+.f-pitch{display:inline-block; min-height:24px; padding:2px 0}
+
+/* search */
+.sr-item .sri-s.sri-match{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:normal}
+.sr-item .sri-s.sri-match b{color:var(--ink-700); font-weight:700}
+.sr-need{margin:10px 12px 4px; padding:12px 14px; border-radius:var(--r-md); background:var(--gold-50); border:1px solid var(--gold-200);
+  font-size:14px; line-height:1.5; color:var(--ink-900)}
+.sr-empty p{margin:0 0 12px}
+.sr-browse{min-height:44px; padding:8px 16px; border-radius:var(--r-sm); border:1px solid var(--green-700); background:var(--green-700); color:#fff;
+  font:inherit; font-weight:700; cursor:pointer}
+
+/* strategy page: the note that inclusion adaptations are general */
+.inclusion-note{margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:14px; line-height:1.5; color:var(--ink-700)}
+
+/* "Why this matters": points are list items now */
+.ethos-points li.ethos-point{list-style:none}
+
+/* small text links: 24px minimum target (WCAG 2.5.8) */
+.dlg-more{min-height:24px; display:inline-flex; align-items:center}
+
+/* whole-playbook view: small labels on tinted panels reach 4.5:1 */
+.pb-book .pb-phase .kicker{color:var(--accent-ink,var(--green-800))}
+.pb-book .qr-dlg-stage, .pb-book .qr-dlg-cite, .pb-book .qr-dialogue .qr-dlg-h{color:var(--ink-700)}

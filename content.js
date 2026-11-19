@@ -2,9 +2,9 @@
    ST ANNE'S TEACHING & LEARNING PLAYBOOK  —  CONTENT FILE
    ----------------------------------------------------------------------------
    This is the single source of truth for everything in the playbook.
-   You can edit it directly here, OR use the "Edit" button inside the playbook
-   (top-right) which lets you change text in the page and download a fresh copy
-   of this file.
+   You can edit it directly here, OR use "Edit this playbook" in the footer of the
+   site, which lets you change text in the page and download a fresh copy of this
+   file. After publishing a change, run:  node tools/build-history.js
 
    HOW IT IS ORGANISED
    • meta ............ school name, motto, intro
@@ -38,6 +38,9 @@ window.PB = {
     updated: "November 2026",
     version: "3.0",
     contact: "w.gopaul@st-annes.bham.sch.uk",
+    /* shown under every strategy's inclusion list, so that general adaptations are not mistaken
+       for guidance written for a named need */
+    inclusionNote: "These are general adaptations for any child who needs support. They are not specific to a named need such as autism, dyslexia or ADHD.",
     heroPhoto: "photos/hero-maths-lesson.jpg",
     heroPhotoAlt: "Children at St Anne's working at their desks during a maths lesson",
   },

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#16633b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="T&amp;L Playbook">
-<link rel="apple-touch-icon" href="icons/shield.png">
+<link rel="apple-touch-icon" href="icons/app-192.png">
 <title>Teaching &amp; Learning Playbook · St Anne's Catholic Primary School</title>
 <meta name="description" content="St Anne's Catholic Primary School — a research-informed Teaching &amp; Learning Playbook built around I Do, We Do, You Do.">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="A research-informed Teaching &amp; Learning Playbook built around I Do, We Do, You Do.">
 <meta name="twitter:image" content="https://playbooksa.netlify.app/photos/hero-maths-lesson.jpg">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/shield.png">
+<link rel="icon" type="image/png" href="icons/shield-sm.png">
 <link rel="stylesheet" href="styles.css">
 
 </head>
@@ -79,6 +79,8 @@
 
 <!-- content (single source of truth — edit here or export from the app) -->
 <script src="content.js"></script>
+<!-- hashes of earlier published content: lets a device tell an old saved copy from a real edit (tools/build-history.js) -->
+<script src="content-history.js"></script>
 
 <!-- React 18 + ReactDOM (pinned, self-hosted) -->
 <script src="vendor/react.production.min.js"></script>
@@ -88,6 +90,7 @@
 <script src="components.js"></script>
 
 <script src="pro.js"></script>
+<script src="edits.js"></script>
 <script src="coaching.js"></script>
 <script src="app.js"></script>
 

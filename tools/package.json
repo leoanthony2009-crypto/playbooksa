@@ -1,0 +1,6 @@
+{
+  "name": "playbook-tools",
+  "private": true,
+  "description": "Development tools for the Teaching & Learning Playbook. Not needed to run or deploy the site.",
+  "devDependencies": { "axe-core": "^4.10.0" }
+}

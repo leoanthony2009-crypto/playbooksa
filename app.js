@@ -123,66 +123,104 @@ function SearchOverlay() {
     };
   }, []);
   const C = ctx.content;
+  /* Everything searchable, with its text kept in labelled fields so that a result can show the
+     line that matched. Strategies are searched through all of their sections, not only the summary. */
   const pool = useMemo(() => {
     const P = [];
-    C.strategies.filter(s => !s.hidden).forEach(s => P.push({
-      kind: "strategy",
-      ref: s,
-      title: s.title,
-      sub: s.summary,
-      icon: s.icon,
-      phase: s.phase,
-      hay: (s.title + " " + s.summary + " " + s.purpose + " " + (s.useWhen || []).join(" ")).toLowerCase()
-    }));
-    (C.research || []).forEach(r => P.push({
-      kind: "research",
-      ref: r,
-      title: r.name,
-      sub: r.who + " \u00b7 " + r.text,
-      icon: "research",
-      hay: (r.name + " " + r.who + " " + r.text).toLowerCase()
-    }));
-    (C.preconditions && C.preconditions.groups || []).forEach(g => P.push({
-      kind: "foundation",
-      ref: g,
-      title: g.title,
-      sub: g.items && g.items[0] || "Preconditions of learning",
-      icon: "found",
-      hay: (g.title + " " + (g.items || []).join(" ")).toLowerCase()
-    }));
+    const mk = (o, fields) => {
+      o.fields = fields.filter(f => f[1] && f[1].length).map(f => ({ label: f[0], lines: f[1].map(String), norm: f[1].map(x => normText(String(x))) }));
+      o.titleN = normText(o.title);
+      o.subN = normText(o.sub || "");
+      o.hay = o.titleN + " " + o.subN + " " + o.fields.map(f => f.norm.join(" ")).join(" ");
+      P.push(o);
+    };
+    C.strategies.filter(s => !s.hidden).forEach(s => mk({
+      kind: "strategy", ref: s, title: s.title, sub: s.summary, icon: s.icon, phase: s.phase
+    }, [["Purpose", [s.purpose || ""]], ["When to use", s.useWhen || []], ["Teacher steps", s.steps || []], ["Routines for children", s.routines || []], ["Excellent execution", s.excellent || []], ["Common errors", s.errors || []], ["Inclusion (general adaptations)", s.inclusion || []]]));
+    (C.research || []).forEach(r => mk({
+      kind: "research", ref: r, title: r.name, sub: r.who + " · " + r.text, icon: "research"
+    }, []));
+    (C.preconditions && C.preconditions.groups || []).forEach(g => mk({
+      kind: "foundation", ref: g, title: g.title, sub: g.items && g.items[0] || "Preconditions of learning", icon: "found"
+    }, [["Preconditions", g.items || []]]));
+    if (C.coaching && C.coaching.title) {
+      const lines = [];
+      const walk = v => { if (typeof v === "string") { if (v.length > 2 && !/\.pdf$/.test(v)) lines.push(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k])); };
+      walk(Object.assign({}, C.coaching, { title: "", lead: "", kicker: "" }));
+      lines.push("Printable visit sheet and conversation sheet for every strategy");
+      mk({ kind: "coaching", ref: { id: "coaching" }, title: C.coaching.title, sub: C.coaching.lead, icon: "think-pair-share" }, [["Coaching", lines]]);
+    }
+    if (C.ethos && (C.meta.ethosMode || "faith") !== "none") {
+      const lines = [];
+      ["lead", "context"].forEach(k => typeof C.ethos[k] === "string" && lines.push(C.ethos[k]));
+      (C.ethos.points || []).forEach(x => typeof x === "string" && lines.push(x));
+      mk({ kind: "ethos", ref: { id: "ethos" }, title: "Why this matters", sub: lines[0] || "", icon: "ethos" }, [["Why this matters", lines.slice(1)]]);
+    }
     return P;
   }, [C]);
+  const term = normQuery(q);
+  /* A named need (autism, dyslexia, ADHD ...) that the playbook's text never mentions. */
+  const need = useMemo(() => {
+    if (!term) return null;
+    const n = NAMED_NEEDS.find(x => x.terms.some(t => (" " + term + " ").includes(" " + t + " ")));
+    if (!n) return null;
+    return pool.some(e => n.terms.some(t => (" " + e.hay + " ").includes(" " + t + " "))) ? null : n;
+  }, [term, pool]);
   const results = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    if (!term) return pool.filter(e => e.kind === "strategy").map(e => ({
-      e
-    }));
-    return pool.map(e => {
+    if (!term) return pool.filter(e => e.kind === "strategy").map(e => ({ e }));
+    if (need) {
+      /* nothing specific exists: offer the general adaptations, labelled as general */
+      return pool.filter(e => e.kind === "strategy" && e.ref.inclusion && e.ref.inclusion.length).map(e => ({
+        e, score: 1, line: { label: "General adaptations", text: e.ref.inclusion.join(" · ") }, toInclusion: true
+      }));
+    }
+    const words = term.split(" ").filter(w => w && !(STOP[w] && term.split(" ").length > 1));
+    if (!words.length) return [];
+    const general = GENERAL_INCLUSION[term];   /* "SEND", "inclusion": every strategy's inclusion section answers this */
+    const has = (text, w) => (" " + text).includes(" " + w);      /* a word, or the start of one: "quiz" finds "quizzes" */
+    return pool.map((e, order) => {
+      if (general && e.kind === "strategy" && e.ref.inclusion && e.ref.inclusion.length) {
+        return { e, score: 10, line: { label: "Inclusion (general adaptations)", text: e.ref.inclusion.join(" \u00b7 ") }, toInclusion: true, order };
+      }
+      if (!words.every(w => has(e.hay, w))) return null;
       let score = 0;
-      if (e.title.toLowerCase().includes(term)) score += 10;
-      if (e.hay.includes(term)) score += 3;
-      term.split(/\s+/).forEach(w => {
-        if (w && e.hay.includes(w)) score += 1;
-      });
-      return {
-        e,
-        score
-      };
-    }).filter(r => r.score > 0).sort((a, b) => b.score - a.score);
-  }, [q, C]);
+      if (has(e.titleN, term)) score += 20;
+      else if (words.every(w => has(e.titleN, w))) score += 12;
+      if (has(e.subN, term)) score += 6;
+      /* the line to show: an exact phrase beats all the words, which beats any one word */
+      let best = null, rank = 0;
+      for (const f of e.fields) {
+        f.norm.forEach((x, i) => {
+          const q = has(x, term) ? 3 : words.every(w => has(x, w)) ? 2 : words.some(w => has(x, w)) ? 1 : 0;
+          if (q > rank) { rank = q; best = { label: f.label, text: f.lines[i] }; }
+        });
+        if (f.norm.some(x => has(x, term))) score += 4;
+        if (f.norm.some(x => words.some(w => has(x, w)))) score += 1;
+      }
+      const inTop = words.every(w => has(e.titleN + " " + e.subN, w));
+      const line = inTop ? null : best;
+      return { e, score, line, toInclusion: !!line && /^Inclusion/.test(line.label), order };
+    }).filter(Boolean).sort((a, b) => b.score - a.score || a.order - b.order);
+  }, [term, need, pool]);
   useEffect(() => {
     setSel(0);
   }, [q]);
-  const choose = e => {
+  const choose = r => {
+    const e = r.e;
     ctx.setSearch(false);
-    if (e.kind === "strategy") ctx.go({
-      view: "strategy",
-      id: e.ref.id
-    });else if (e.kind === "research") ctx.go({
-      view: "research"
-    });else ctx.go({
-      view: "foundations"
-    });
+    if (e.kind === "strategy") {
+      ctx.go({ view: "strategy", id: e.ref.id });
+      if (r.toInclusion) {
+        /* go to the inclusion section; once more after photographs have loaded and moved it, unless the reader has scrolled */
+        let at = -1;
+        const jump = () => { try { window.scrollToId && window.scrollToId("send-adaptations"); at = window.scrollY; } catch (err) {} };
+        setTimeout(jump, 300);
+        setTimeout(() => { if (Math.abs(window.scrollY - at) < 4) jump(); }, 1000);
+      }
+    } else if (e.kind === "research") ctx.go({ view: "research" });
+    else if (e.kind === "coaching") ctx.go({ view: "coaching" });
+    else if (e.kind === "ethos") ctx.go({ view: "ethos" });
+    else ctx.go({ view: "foundations" });
   };
   const onKey = e => {
     if (e.key === "ArrowDown") {
@@ -191,19 +229,18 @@ function SearchOverlay() {
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setSel(s => Math.max(s - 1, 0));
-    } else if (e.key === "Enter" && results[sel]) choose(results[sel].e);
+    } else if (e.key === "Enter" && results[sel]) choose(results[sel]);
   };
-  const byPhase = {};
-  const extras = {
-    research: [],
-    foundation: []
-  };
-  results.forEach(r => {
-    if (r.e.kind === "strategy") (byPhase[r.e.phase] = byPhase[r.e.phase] || []).push(r.e);else extras[r.e.kind].push(r.e);
-  });
-  const Row = e => {
-    const flatIndex = results.findIndex(r => r.e === e);
-    const tag = e.kind === "strategy" ? (C.phases.find(p => p.id === e.phase) || {}).label || "" : e.kind === "research" ? "Research" : "Foundations";
+  useEffect(() => {
+    /* keep the highlighted row in view when moving with the arrow keys */
+    const el = document.getElementById("sr-opt-" + sel);
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+  }, [sel]);
+  const TAGS = { research: "Research", foundation: "Foundations", coaching: "Coaching", ethos: "Ethos" };
+  /* One order for the eye and the keyboard: rows are drawn in exactly the order of `results`. */
+  const Row = (r, flatIndex) => {
+    const e = r.e;
+    const tag = e.kind === "strategy" ? (C.phases.find(p => p.id === e.phase) || {}).label || "" : TAGS[e.kind] || "";
     return React.createElement("div", {
       key: e.kind + "-" + (e.ref.id || e.title),
       id: "sr-opt-" + flatIndex,
@@ -212,7 +249,7 @@ function SearchOverlay() {
       className: "sr-item" + (flatIndex === sel ? " sel" : ""),
       style: phaseVars(e.phase || "found"),
       onMouseEnter: () => setSel(flatIndex),
-      onClick: () => choose(e)
+      onClick: () => choose(r)
     }, React.createElement("span", {
       className: "sri-ic"
     }, React.createElement(Icon, {
@@ -225,12 +262,30 @@ function SearchOverlay() {
       }
     }, React.createElement("div", {
       className: "sri-t"
-    }, e.title), React.createElement("div", {
+    }, e.title), r.line ? React.createElement("div", {
+      className: "sri-s sri-match"
+    }, React.createElement("b", null, r.line.label + ": "), r.line.text) : React.createElement("div", {
       className: "sri-s"
     }, e.sub)), React.createElement("span", {
       className: "sri-ph"
     }, tag));
   };
+  const nStrat = pool.filter(e => e.kind === "strategy").length;
+  const browse = !term;
+  let rows;
+  if (browse) {
+    /* empty field: the browse view, grouped by phase. `results` is already in phase order. */
+    let n = 0;
+    rows = C.phases.map(p => {
+      const list = results.filter(r => r.e.phase === p.id);
+      if (!list.length) return null;
+      const start = n; n += list.length;
+      return React.createElement("div", { key: p.id, role: "group", "aria-label": p.label + " · " + p.name },
+        React.createElement("div", { className: "sr-group-label", "aria-hidden": "true" }, p.label + " · " + p.name),
+        list.map((r, i) => Row(r, start + i)));
+    });
+  } else rows = results.map(Row);
+  const status = browse ? "" : need ? "No guidance specific to " + need.label + ". Showing general inclusion adaptations for " + results.length + " strategies." : results.length === 0 ? "No results" : results.length === 1 ? "1 result" : results.length + " results";
   return React.createElement("div", {
     className: "search-ov no-print",
     onKeyDown: onKey
@@ -268,46 +323,82 @@ function SearchOverlay() {
     type: "button",
     className: "sf-esc",
     onClick: () => ctx.setSearch(false),
-    "aria-label": "Close search"
+    "aria-label": "Esc, close search"
   }, "Esc")), React.createElement("div", {
     className: "search-results",
+    tabIndex: 0,
+    role: "region",
+    "aria-label": "Search results"
+  }, React.createElement("div", {
+    className: "sr-only",
+    role: "status",
+    "aria-live": "polite",
+    "aria-atomic": "true"
+  }, status), need && React.createElement("div", {
+    className: "sr-need"
+  }, React.createElement("b", null, "No guidance specific to " + need.label + "."), " This playbook does not name this need. Each strategy has general inclusion adaptations, written for any child who needs support, not for " + need.label + " in particular. They are listed below."), !browse && results.length === 0 && React.createElement("div", {
+    className: "sr-empty"
+  }, React.createElement("p", null, "Nothing matches \u201C" + q.trim() + "\u201D."), React.createElement("button", {
+    type: "button",
+    className: "sr-browse",
+    onClick: () => { setQ(""); inputRef.current && inputRef.current.focus(); }
+  }, "Browse all " + nStrat + " strategies")), React.createElement("div", {
     id: "search-listbox",
     role: "listbox",
-    "aria-label": "Results"
-  }, results.length === 0 && React.createElement("div", {
-    className: "sr-empty"
-  }, "Nothing matches \u201C" + q + "\u201D"), C.phases.map(p => {
-    const list = byPhase[p.id];
-    if (!list || !list.length) return null;
-    return React.createElement("div", {
-      key: p.id
-    }, React.createElement("div", {
-      className: "sr-group-label"
-    }, p.label + " · " + p.name), list.map(Row));
-  }), extras.research.length > 0 && React.createElement("div", null, React.createElement("div", {
-    className: "sr-group-label"
-  }, "Research evidence"), extras.research.map(Row)), extras.foundation.length > 0 && React.createElement("div", null, React.createElement("div", {
-    className: "sr-group-label"
-  }, "Preconditions of learning"), extras.foundation.map(Row)))));
+    "aria-label": browse ? "All strategies" : "Results"
+  }, rows))));
 }
+
+/* search helpers ------------------------------------------------------------------------------ */
+/* lower case, punctuation and dashes to spaces, so "think pair share" finds "Think–Pair–Share" */
+function normText(t) {
+  return String(t || "").toLowerCase().replace(/[\u2018\u2019']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+/* the query, with common American spellings mapped to the British ones the playbook uses */
+const SPELL = { modeling: "modelling", modeled: "modelled", behavior: "behaviour", behaviors: "behaviours", color: "colour", center: "centre", practicing: "practising", labeled: "labelled", labeling: "labelling", program: "programme", favorite: "favourite", math: "maths" };
+function normQuery(q) {
+  return normText(q).split(" ").filter(Boolean).map(w => SPELL[w] || w.replace(/^(\w{3,})iz(e|ed|es|ing|ation|ations)$/, "$1is$2")).join(" ");
+}
+const GENERAL_INCLUSION = { send: 1, sen: 1, inclusion: 1, inclusive: 1, adaptations: 1, adaptation: 1, adapt: 1, "special educational needs": 1, "additional needs": 1 };
+const STOP = { the: 1, a: 1, an: 1, of: 1, to: 1, for: 1, and: 1, in: 1, on: 1, with: 1, my: 1, how: 1, do: 1, i: 1 };
+/* Named needs. If the playbook's text mentions none of a need's terms, search says so plainly and
+   offers the general adaptations instead of implying that specific guidance exists. */
+const NAMED_NEEDS = [
+  { label: "autism", terms: ["autism", "autistic", "asd", "asc"] },
+  { label: "dyslexia", terms: ["dyslexia", "dyslexic"] },
+  { label: "ADHD", terms: ["adhd", "attention deficit"] },
+  { label: "dyspraxia", terms: ["dyspraxia", "dyspraxic", "dcd"] },
+  { label: "dyscalculia", terms: ["dyscalculia"] },
+  { label: "speech, language and communication needs", terms: ["slcn", "speech and language", "speech language", "dld"] },
+  { label: "hearing impairment", terms: ["hearing impairment", "deaf", "hearing loss"] },
+  { label: "visual impairment", terms: ["visual impairment", "vision impairment", "blind"] },
+  { label: "Down syndrome", terms: ["down syndrome", "downs syndrome", "down s syndrome"] },
+  { label: "Tourette syndrome", terms: ["tourette", "tourettes"] }
+];
 
 /* ---- App ---- */
 function App() {
+  /* The published playbook (content.js) is always the base. This device's own changes, if any,
+     are applied on top of it (edits.js). An old full saved copy is converted once and kept as a backup. */
+  const published = useMemo(() => ensurePro(deepClone(window.PB)), []);
+  const [editsRec, setEditsRec] = useState(() => {
+    try {
+      return window.PBEdits.load({ published, history: window.PB_HISTORY, valid: validContent, prepare: c => ensurePro(c) });
+    } catch (e) {
+      return { v: 1, units: {} };
+    }
+  });
   const [content, setContent] = useState(() => {
     try {
-      const saved = localStorage.getItem(LS.content);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        const shipped = window.PB && window.PB.meta && String(window.PB.meta.version);
-        if (validContent(parsed) && String(parsed.meta.version || "") === shipped) return ensurePro(parsed);
-        /* stale (older release) or malformed saved content: retire it and use the shipped playbook */
-        localStorage.removeItem(LS.content);
-      }
-    } catch (e) {
-      try { localStorage.removeItem(LS.content); } catch (e2) {}
-    }
-    return ensurePro(deepClone(window.PB));
+      const c = ensurePro(window.PBEdits.apply(published, editsRec.units));
+      if (validContent(c)) return c;
+    } catch (e) {}
+    return deepClone(published);
   });
+  const [viewPublished, setViewPublished] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [hasBackup, setHasBackup] = useState(() => window.PBEdits.hasBackup());
+  const shown = viewPublished ? published : content;   /* what is on screen */
   const [route, setRoute] = useState(parseHash());
   const [editMode, setEditMode] = useState(false);
   const [search, setSearch] = useState(false);
@@ -358,20 +449,34 @@ function App() {
     document.body.classList.toggle("editing", editMode);
   }, [editMode]);
   useEffect(() => {
-    window.applyTheme(content.meta.brand, content.meta.accent);
-  }, [content.meta.brand, content.meta.accent]);
+    window.applyTheme(shown.meta.brand, shown.meta.accent);
+  }, [shown.meta.brand, shown.meta.accent]);
   useEffect(() => {
-    document.title = content.meta.school + " \u00b7 " + content.meta.title;
-  }, [content.meta.school, content.meta.title]);
+    /* a title per view, most specific part first (WCAG 2.4.2) */
+    const names = { foundations: "Preconditions of learning", research: "Research evidence", ethos: "Why this matters", plan: "My action plan", print: "Whole playbook", coaching: (shown.coaching && shown.coaching.title) || "Instructional Coaching", cards: "Quick-reference cards" };
+    const st = route.id && shown.strategies.find(x => x.id === route.id);
+    let page = names[route.view] || "";
+    if (route.view === "strategy") page = st ? st.title : "Strategy not found";
+    else if (route.view === "card") page = st ? st.title + " \u00b7 quick-reference card" : "Quick-reference card";
+    else if (route.view === "coachvisit") page = st ? st.title + " \u00b7 coaching visit sheet" : "Coaching visit sheet";
+    else if (route.view === "cards") { const ph = shown.phases.find(x => x.id === route.id); page = (ph ? ph.label + " \u00b7 " : "") + "quick-reference cards"; }
+    const base = shown.meta.title + " \u00b7 " + shown.meta.school;
+    document.title = page ? page + " \u00b7 " + base : base;
+  }, [shown.meta.school, shown.meta.title, route.view, route.id, shown.strategies]);
   const go = r => {
     const hash = routeToHash(r);
     if (location.hash !== hash) location.hash = hash;else setRoute(r);
     window.scrollTo(0, 0);
   };
+  const saveRec = rec => {
+    setEditsRec(rec);
+    window.PBEdits.writeRecord(rec);
+  };
   const persist = c => {
+    if (viewPublished) return;
     setContent(c);
     try {
-      localStorage.setItem(LS.content, JSON.stringify(c));
+      saveRec(window.PBEdits.record(c, published, editsRec));
     } catch (e) {}
   };
   const edit = (path, value) => persist(setByPath(content, path, value));
@@ -396,11 +501,51 @@ function App() {
       localStorage.setItem("pbpro-notes-v1", JSON.stringify(n));
     } catch (e) {}
   };
-  const toggleEdit = () => setEditMode(m => !m);
+  const toggleEdit = () => { setViewPublished(false); setEditMode(m => !m); };
   const resetContent = () => {
-    if (confirm("Discard all local edits and restore the original playbook content?")) {
-      localStorage.removeItem(LS.content);
-      persist(deepClone(window.PB));
+    if (confirm("Discard every change made on this device and show the published playbook?" + (hasBackup ? "\n\nThe backup of the earlier saved copy is kept." : ""))) {
+      saveRec(Object.assign({}, editsRec, { v: 1, units: {} }));
+      setContent(deepClone(published));
+      setViewPublished(false);
+      setReviewOpen(false);
+    }
+  };
+  const changeUnits = fn => {
+    const u = Object.assign({}, editsRec.units);
+    fn(u);
+    const rec = Object.assign({}, editsRec, { units: u });
+    saveRec(rec);
+    try {
+      const c = ensurePro(window.PBEdits.apply(published, u));
+      if (validContent(c)) setContent(c);
+    } catch (e) {}
+  };
+  const edits = {
+    record: editsRec,
+    published,
+    viewPublished,
+    reviewOpen,
+    hasBackup,
+    openReview: () => setReviewOpen(true),
+    closeReview: () => setReviewOpen(false),
+    togglePublished: () => { setEditMode(false); setViewPublished(v => !v); },
+    reset: resetContent,
+    drop: key => changeUnits(u => { delete u[key]; }),
+    confirm: key => changeUnits(u => { u[key] = Object.assign({}, u[key], { origin: "edit" }); }),
+    downloadBackup: () => {
+      const raw = window.PBEdits.backupText();
+      if (!raw) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+      a.download = "playbook-device-backup.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    },
+    deleteBackup: () => {
+      if (confirm("Delete the backup of the earlier saved copy from this device? This cannot be undone.")) {
+        window.PBEdits.deleteBackup();
+        setHasBackup(false);
+      }
     }
   };
   const exportContent = () => {
@@ -444,7 +589,8 @@ function App() {
     });
   };
   const ctx = {
-    content,
+    content: shown,
+    edits,
     editMode,
     edit,
     listOp,
@@ -491,7 +637,7 @@ function App() {
       const m = document.getElementById("main-content");
       if (m) m.focus();
     }
-  }, "Skip to content"), React.createElement(TopBar), React.createElement(window.EditBanner), React.createElement("main", {
+  }, "Skip to content"), React.createElement(TopBar), React.createElement(window.EditBanner), window.EditsNotice && React.createElement(window.EditsNotice), React.createElement("main", {
     key: route.view + (route.id || ""),
     id: "main-content",
     tabIndex: -1,
@@ -499,7 +645,7 @@ function App() {
     style: {
       outline: "none"
     }
-  }, view), showFooter && React.createElement(Footer), React.createElement(window.ReviewTab), search && React.createElement(SearchOverlay), React.createElement("div", {
+  }, view), showFooter && React.createElement(Footer), React.createElement(window.ReviewTab), search && React.createElement(SearchOverlay), window.EditsReview && React.createElement(window.EditsReview), React.createElement("div", {
     id: "pb-live",
     className: "sr-only",
     "aria-live": "polite",

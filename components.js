@@ -2339,8 +2339,10 @@ function Logo({
 }) {
   const ctx = useCtx();
   const m = ctx.content.meta;
+  /* the crest is shown at 24 to 36px on screen: use the small file unless the school has set its own logo */
+  const src = !m.logo || m.logo === "icons/shield.png" ? "icons/shield-sm.png" : m.logo;
   return React.createElement("img", {
-    src: m.logo || "icons/shield.png",
+    src,
     alt: (m.school || "School") + " logo",
     className
   });
@@ -2359,7 +2361,7 @@ function TopBar() {
     className: "brand",
     role: "button",
     tabIndex: 0,
-    "aria-label": "Go to home",
+
     onKeyDown: e => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -2379,22 +2381,13 @@ function TopBar() {
     className: "brand-school"
   }, C.meta.school), React.createElement("span", {
     className: "brand-sub"
-  }, C.meta.title))), React.createElement("div", {
+  }, C.meta.title)), React.createElement("span", {
+    className: "sr-only"
+  }, " home")), React.createElement("div", {
     className: "topbar-spacer"
   }), React.createElement("div", {
     className: "tb-actions"
-  }, ctx.toggleEdit && React.createElement("button", {
-    className: "tb-btn tb-edit" + (ctx.editMode ? " active" : ""),
-    onClick: ctx.toggleEdit,
-    "aria-pressed": !!ctx.editMode,
-    "aria-label": ctx.editMode ? "Finish editing" : "Edit this playbook",
-    title: ctx.editMode ? "Finish editing" : "Edit this playbook (changes save to this browser)"
-  }, React.createElement(Icon, {
-    name: "edit",
-    size: 16
-  }), React.createElement("span", {
-    className: "lbl"
-  }, ctx.editMode ? "Done" : "Edit")), React.createElement("button", {
+  }, React.createElement("button", {
     className: "tb-btn tb-plan",
     onClick: () => ctx.go({
       view: "plan"
@@ -2432,7 +2425,7 @@ function EditBanner() {
   }, React.createElement(Icon, {
     name: "edit",
     size: 16
-  }), React.createElement("span", null, React.createElement("b", null, "Edit mode. "), "Click any text to change it. Changes save to this browser — export a fresh content file when you're done."), React.createElement("button", {
+  }), React.createElement("span", null, React.createElement("b", null, "Edit mode. "), "Click any text to change it. Changes stay on this device only. Other staff see them only after you export the content file and it is published."), React.createElement("button", {
     className: "eb-btn",
     onClick: ctx.exportContent
   }, React.createElement(Icon, {
@@ -2505,6 +2498,32 @@ function Footer() {
     className: "f-pitch",
     href: mailHref
   }, "Contact us \u2014 want this playbook for your school?"))), React.createElement("div", {
+    className: "footer-inner f-tools"
+  }, React.createElement("div", {
+    className: "f-col"
+  }, React.createElement("div", {
+    className: "f-h"
+  }, "For playbook leads"), React.createElement("button", {
+    className: "f-link f-edit",
+    onClick: () => { ctx.toggleEdit(); window.scrollTo(0, 0); },
+    "aria-pressed": !!ctx.editMode
+  }, ctx.editMode ? "Finish editing" : "Edit this playbook"), React.createElement("button", {
+    className: "f-link f-setup",
+    onClick: ctx.openSetup
+  }, "School setup"), React.createElement("div", {
+    className: "f-line f-small"
+  }, "Edits stay on this device until the content file is exported and published.")), React.createElement("div", {
+    className: "f-col"
+  }, React.createElement("div", {
+    className: "f-h"
+  }, "Your data on this device"), React.createElement("button", {
+    className: "f-link f-clear",
+    onClick: window.clearMyData
+  }, "Clear my notes and details"), React.createElement("div", {
+    className: "f-line f-small"
+  }, "Reflections, action plan and tried marks are saved in this browser only. On a shared device, clear them when you finish."), React.createElement("details", {
+    className: "f-privacy"
+  }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, window.privacyText(C.meta))))), React.createElement("div", {
     className: "f-bottom"
   }, React.createElement("div", {
     className: "f-bottom-inner"
@@ -2555,7 +2574,6 @@ function StratChip({
   const ctx = useCtx();
   return React.createElement("button", {
     className: "strat-chip" + (ctx.tried[s.id] ? " tried" : "") + (s.hidden ? " is-hidden" : ""),
-    "aria-label": s.title + (ctx.tried[s.id] ? ", tried" : ""),
     onClick: () => ctx.go({
       view: "strategy",
       id: s.id
@@ -3050,7 +3068,7 @@ function EthosView() {
     items: E.points,
     path: ["ethos", "points"],
     addLabel: "Add value",
-    render: (it, i, tools) => React.createElement("div", {
+    render: (it, i, tools) => React.createElement("li", {
       key: i,
       className: "ethos-point"
     }, React.createElement("span", {
@@ -3134,6 +3152,7 @@ function scrollToId(id) {
   const y = el.getBoundingClientRect().top + window.scrollY - 72;
   window.scrollTo(0, y);
 }
+window.scrollToId = scrollToId;
 function StrategyDetail({
   id
 }) {
@@ -3395,6 +3414,11 @@ function StrategyDetail({
     items: s.inclusion,
     path: [...P, "inclusion"],
     variant: "inclusion"
+  }), C.meta.inclusionNote && React.createElement(Editable, {
+    className: "inclusion-note",
+    tag: "p",
+    path: ["meta", "inclusionNote"],
+    value: C.meta.inclusionNote
   })), /* prev / next */
   React.createElement("div", {
     className: "dt-nav no-print"
@@ -3746,13 +3770,35 @@ window.CardsView = CardsView;
     useState
   } = React;
   const GATE_KEY = "pbpro-access-v1";
+  /* The gate key holds only a flag and a time. Name and email go to the school's form and are not
+     kept in the browser, so the next person to use a shared device cannot read them. A record
+     saved by an earlier version is trimmed the first time it is read. */
   function readAccess() {
     try {
-      return JSON.parse(localStorage.getItem(GATE_KEY) || "null");
+      const r = JSON.parse(localStorage.getItem(GATE_KEY) || "null");
+      if (!r || typeof r !== "object") return null;
+      if ("name" in r || "email" in r || "school" in r || "role" in r) {
+        const slim = { ok: true, ts: r.ts || new Date().toISOString() };
+        try { localStorage.setItem(GATE_KEY, JSON.stringify(slim)); } catch (e) {}
+        return slim;
+      }
+      return r;
     } catch (e) {
       return null;
     }
   }
+  function privacyText(meta) {
+    return "Your name and email are collected by " + (meta.school || "the school") + " so we can understand who is using the playbook and keep it useful. They are stored securely with our site host (Netlify), are not kept in this browser, are never sold, and are never shared for marketing. To have your details removed at any time, email " + (meta.contact || "the school office") + ".";
+  }
+  /* footer: "Clear my notes and details" */
+  function clearMyData() {
+    if (!confirm("Clear from this device:\n\n\u2022 your reflections on strategies\n\u2022 your action plan\n\u2022 your \u201Ctried\u201D marks\n\u2022 the record that you have opened the playbook (you will be asked for your name and email next time)\n\nEdits made in Edit mode are not affected. This cannot be undone.")) return;
+    ["pbpro-notes-v1", "pbpro-plan-v1", "pbpro-tried-v1", GATE_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    location.hash = "#/";
+    location.reload();
+  }
+  window.privacyText = privacyText;
+  window.clearMyData = clearMyData;
   function AccessGate({
     meta,
     onUnlock
@@ -3798,10 +3844,11 @@ window.CardsView = CardsView;
           }).toString()
         });
       } catch (_e) {/* offline or local preview — never block access */}
+      const flag = { ok: true, ts: record.ts };
       try {
-        localStorage.setItem(GATE_KEY, JSON.stringify(record));
+        localStorage.setItem(GATE_KEY, JSON.stringify(flag));
       } catch (_e) {}
-      onUnlock(record);
+      onUnlock(flag);
     };
     return React.createElement("div", {
       className: "gate",
@@ -3812,7 +3859,7 @@ window.CardsView = CardsView;
       className: "gate-card"
     }, React.createElement("img", {
       className: "gate-logo",
-      src: meta.logo || "icons/shield.png",
+      src: !meta.logo || meta.logo === "icons/shield.png" ? "icons/shield-sm.png" : meta.logo,
       alt: ""
     }), React.createElement("div", {
       className: "kicker"
@@ -3895,7 +3942,7 @@ window.CardsView = CardsView;
       className: "gate-note"
     }, "We only use this to understand who\u2019s using the playbook. No marketing, nothing shared."), React.createElement("details", {
       className: "gate-privacy"
-    }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, "Your name and email are collected by " + (meta.school || "the school") + " so we can understand who is using the playbook and keep it useful. They are stored securely with our site host (Netlify), are never sold, and are never shared for marketing. To have your details removed at any time, email " + (meta.contact || "the school office") + ".")), React.createElement("div", {
+    }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, privacyText(meta))), React.createElement("div", {
       className: "gate-foot"
     }, React.createElement("span", null, meta.title || "Teaching & Learning Playbook"), React.createElement("span", null, "Version " + (meta.version || 1)))));
   }

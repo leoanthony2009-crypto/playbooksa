@@ -9,8 +9,10 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `index.html` | Page shell, boot diagnostic, hidden Netlify form definitions |
 | `content.js` | **All educational content** (`window.PB`) — edit here or export from the app |
 | `components.js` | Icons, research graphics, dialogue prompts, tools, media, shared components, views, strategy detail, access gate |
-| `app.js` | App shell: context, hash router, search, edit/persist, mount |
+| `app.js` | App shell: context, hash router, search, edit/persist, page titles, mount |
 | `pro.js` | White-label engine: colour engine, school profile, photo slots, setup wizard, settings sheet |
+| `edits.js` | Device edits: saves only the fields changed in Edit mode and applies them over the published content on every load; converts an older full saved copy once, keeping it as a backup; the notice and review panel |
+| `content-history.js` | Generated. Short hashes of content published earlier in this release, so a device can tell an out-of-date saved copy from a real edit. Regenerate with `node tools/build-history.js` whenever `content.js` is published with a change |
 | `coaching.js` | Instructional Coaching with the playbook: the `#/coaching` page, the per-strategy visit and conversation sheet, opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `coaching` |
 | `downloads/` | The printable coaching pack (PDF), linked from `#/coaching` |
 | `styles.css` | Design system, components, print stylesheets |
@@ -25,16 +27,32 @@ Routes: `#/` home · `#/foundations` · `#/research` · `#/ethos` · `#/plan` ·
 
 Netlify Forms used: `playbook-access`, `playbook-review` (definitions in `index.html`).
 
+## Publishing a content change
+
+1. Edit `content.js` (or use "Edit this playbook" in the site footer and export the file).
+2. Run `node tools/build-history.js`. This refreshes `content-history.js`.
+3. Run the checks below, then commit both files.
+
+Devices that hold their own edits keep those fields and receive everything else.
+
 ## Browser storage keys
 
 | Key | Holds |
 |---|---|
-| `pbpro-access-v1` | Access-gate record (name, email, school, role, time). Any value unlocks the gate — it is a lead-capture gate, not authentication |
+| `pbpro-access-v1` | A flag and a time, recording that the visitor has passed the access gate. Name and email are sent to the Netlify form and are not kept in the browser. It is a lead-capture gate, not authentication |
 | `pbpro-tried-v1` | Strategies marked as tried |
 | `pbpro-notes-v1` | Reflection notes per strategy |
 | `pbpro-plan-v1` | Action plan fields |
-| `pbpro-content-v1` | Edited content (only used when its `meta.version` matches the shipped `content.js`) |
+| `pbpro-edits-v1` | Fields changed on this device in Edit mode, each marked `edit` or `carried` (carried over from an older saved copy and not yet confirmed) |
+| `pbpro-content-v1` | Only on devices that edited before November 2026: the old full saved copy. No longer read as content. Kept untouched as a backup until the user deletes it from the review panel |
+
+"Clear my notes and details" in the footer removes the first four. "Reset" in the device-edits notice empties `pbpro-edits-v1`.
 
 ## Checks
 
-`tools/` in the working repo holds the Playwright regression suite (78 checks), screenshot and print-PDF scripts used for release validation.
+```
+cd tools && npm install        # once: installs axe-core for the accessibility checks
+python3 tools/functional.py    # needs Python 3 with Playwright (pip install playwright && playwright install chromium)
+```
+
+144 checks: the access gate, every route, cards, plan, print, coaching, the published security headers, device-edit conversion and review, search, accessibility (axe-core, WCAG 2.0 to 2.2 A and AA, on every route at 390 and 1280px), privacy on shared devices, first-load weight, and that the text of all 15 strategies matches the baseline branch. Results are written to `tools/out/`.

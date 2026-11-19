@@ -11,6 +11,8 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `components.js` | Icons, research graphics, dialogue prompts, tools, media, shared components, views, strategy detail, access gate |
 | `app.js` | App shell: context, hash router, search, edit/persist, mount |
 | `pro.js` | White-label engine: colour engine, school profile, photo slots, setup wizard, settings sheet |
+| `coaching.js` | Instructional Coaching with the playbook: the `#/coaching` page, the per-strategy visit and conversation sheet, opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `coaching` |
+| `downloads/` | The printable coaching pack (PDF), linked from `#/coaching` |
 | `styles.css` | Design system, components, print stylesheets |
 | `vendor/` | React 18 + ReactDOM (pinned, self-hosted) |
 | `fonts/` | Fraunces + Public Sans (woff2, self-hosted) |
@@ -19,7 +21,7 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `manifest.webmanifest` | Installable web-app metadata |
 | `_headers` | Netlify security headers (CSP etc.) — regenerate the inline-script hash if the boot script in `index.html` changes |
 
-Routes: `#/` home · `#/foundations` · `#/research` · `#/ethos` · `#/plan` · `#/print` · `#/strategy/:id` · `#/card/:id` · `#/cards/:phase`
+Routes: `#/` home · `#/foundations` · `#/research` · `#/ethos` · `#/plan` · `#/print` · `#/strategy/:id` · `#/card/:id` · `#/cards/:phase` · `#/coaching` · `#/coaching/visit/:id`
 
 Netlify Forms used: `playbook-access`, `playbook-review` (definitions in `index.html`).
 
@@ -35,4 +37,4 @@ Netlify Forms used: `playbook-access`, `playbook-review` (definitions in `index.
 
 ## Checks
 
-`tools/` in the working repo holds the Playwright regression suite (59 checks), screenshot and print-PDF scripts used for release validation.
+`tools/` in the working repo holds the Playwright regression suite (78 checks), screenshot and print-PDF scripts used for release validation.

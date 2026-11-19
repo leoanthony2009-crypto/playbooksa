@@ -2461,7 +2461,9 @@ function Footer() {
     view: "foundations"
   }, "#/foundations"], ["Research evidence", {
     view: "research"
-  }, "#/research"], ["My action plan", {
+  }, "#/research"], ["Instructional Coaching with the playbook", {
+    view: "coaching"
+  }, "#/coaching"], ["My action plan", {
     view: "plan"
   }, "#/plan"]];
   const mailHref = "mailto:" + (C.meta.contact || "") + "?subject=" + encodeURIComponent("The Teaching & Learning Playbook \u2014 for our school");
@@ -2685,6 +2687,13 @@ function FoundationsBand() {
     desc: "The science and theory that underpin the playbook.",
     go: {
       view: "research"
+    }
+  }, ctx.content.coaching && ctx.content.coaching.title && {
+    icon: "think-pair-share",
+    title: ctx.content.coaching.title,
+    desc: "How teachers use the playbook in pairs, half term by half term.",
+    go: {
+      view: "coaching"
     }
   }].filter(Boolean);
   return React.createElement("div", {
@@ -3244,7 +3253,16 @@ function StrategyDetail({
   }, React.createElement(Icon, {
     name: "list",
     size: 18
-  }), "Quick-reference card"), React.createElement("button", {
+  }), "Quick-reference card"), ctx.content.coaching && React.createElement("button", {
+    className: "act-btn",
+    onClick: () => ctx.go({
+      view: "coachvisit",
+      id: s.id
+    })
+  }, React.createElement(Icon, {
+    name: "check-circle",
+    size: 18
+  }), "Coaching visit sheet"), React.createElement("button", {
     className: "act-btn",
     onClick: () => window.print()
   }, React.createElement(Icon, {

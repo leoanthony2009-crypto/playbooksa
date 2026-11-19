@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright && playwright install --with-deps chromium
+      # the suite drives the Chrome already on the runner (/usr/bin/google-chrome); no browser download needed
+      - run: pip install playwright
+      - run: google-chrome --version
       - run: cd tools && npm install
       - run: python3 tools/functional.py

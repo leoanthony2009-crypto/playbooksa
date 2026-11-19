@@ -13,7 +13,7 @@ CHROME=os.environ.get("PB_CHROME") or ("/usr/bin/google-chrome" if os.path.exist
 LAUNCH=dict(args=["--no-sandbox"], **({"executable_path":CHROME} if CHROME else {}))
 srv=subprocess.Popen(["python3","-m","http.server",str(PORT),"--bind","127.0.0.1"],cwd=site,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 R=[]
-def ok(name,cond,extra=""): R.append({"test":name,"pass":bool(cond),"detail":str(extra)[:300]}); print(("PASS " if cond else "FAIL ")+name, (extra if not cond else ""))
+def ok(name,cond,extra=""): R.append({"test":name,"pass":bool(cond),"detail":str(extra)[:900]}); print(("PASS " if cond else "FAIL ")+name, (extra if not cond else ""))
 GATE="()=>localStorage.setItem('pbpro-access-v1',JSON.stringify({name:'QA',email:'qa@example.org',ts:Date.now()}))"
 CSP=[l.split(": ",1)[1] for l in open(site+"/_headers") if "Content-Security-Policy" in l][0].strip()
 def ctx_with(b, w=1280, h=900, csp=False, **kw):
@@ -335,7 +335,7 @@ try:
             if g.returncode==0: base=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),"-"],input=g.stdout,capture_output=True,text=True).stdout; break
         if base: ok("the text of all 15 strategies is identical to the baseline", cur==base and cur.count("\n")==15, "strategy text differs from "+ref)
         h=subprocess.run(["node",str(ROOT/"tools"/"build-history.js"),"--check"],cwd=ROOT,capture_output=True,text=True)
-        ok("content-history.js matches the repository history", h.returncode==0, h.stderr.strip())
+        ok("content-history.js matches the repository history", h.returncode==0, h.stderr.strip()[:900])
     else: print("NOTE node or git not available: content-integrity checks skipped")
     # reduced motion
     rm,rp,_,_,_=ctx_with(b,reduced_motion="reduce"); nav(rp,"#/",800); rp.evaluate(GATE); rp.reload(); rp.wait_for_timeout(800)

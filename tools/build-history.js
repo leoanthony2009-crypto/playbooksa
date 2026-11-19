@@ -24,6 +24,13 @@ const current = loadContent(fs.readFileSync(path.join(rootDir, "content.js"), "u
 const version = String(current.meta.version);
 const curUnits = E.units(current);
 
+/* a shallow clone hides earlier versions and would produce an incomplete file */
+try {
+  if (execSync("git rev-parse --is-shallow-repository", { cwd: rootDir, encoding: "utf8" }).trim() === "true") {
+    console.error("This is a shallow clone. Fetch the full history first:  git fetch --unshallow");
+    process.exit(1);
+  }
+} catch (e) {}
 let commits = [];
 try {
   commits = execSync("git log --format=%H -- content.js", { cwd: rootDir, encoding: "utf8" }).trim().split("\n").filter(Boolean);

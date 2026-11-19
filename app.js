@@ -33,6 +33,8 @@ function ensurePro(c) {
   /* Roll forward the old Autumn 1 default focus (saved on devices before the Autumn 2 update) */
   if (c.termFocus && window.PB && window.PB.termFocus && /^Autumn 1\b/.test(c.termFocus.term || "") && (c.termFocus.strategies || []).join(",") === "cold-calling,mini-whiteboards") c.termFocus = JSON.parse(JSON.stringify(window.PB.termFocus));
   if (!c.researchMedia && window.PB && window.PB.researchMedia) c.researchMedia = JSON.parse(JSON.stringify(window.PB.researchMedia));
+  /* coaching section added after 3.0 shipped: give it to devices holding saved 3.0 content */
+  if (!c.coaching && window.PB && window.PB.coaching) c.coaching = JSON.parse(JSON.stringify(window.PB.coaching));
   c.meta = m;
   return c;
 }
@@ -57,7 +59,14 @@ function listChange(obj, path, op, index) {
 /* ---- route <-> hash ---- */
 function parseHash() {
   const h = (location.hash || "").replace(/^#\/?/, "");
-  const [view, id] = h.split("/");
+  const [view, id, id2] = h.split("/");
+  if (view === "coaching" && id === "visit" && id2) return {
+    view: "coachvisit",
+    id: id2
+  };
+  if (view === "coaching") return {
+    view: "coaching"
+  };
   if (view === "strategy" && id) return {
     view: "strategy",
     id
@@ -81,6 +90,7 @@ function routeToHash(r) {
   if (r.view === "strategy") return "#/strategy/" + r.id;
   if (r.view === "card") return "#/card/" + r.id;
   if (r.view === "cards") return "#/cards/" + r.id;
+  if (r.view === "coachvisit") return "#/coaching/visit/" + r.id;
   if (r.view === "home") return "#/";
   return "#/" + r.view;
 }
@@ -461,8 +471,10 @@ function App() {
     id: route.id
   });else if (route.view === "cards") view = React.createElement(window.CardsView, {
     phase: route.id
-  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else view = React.createElement(HomeView);
-  const showFooter = route.view !== "card" && route.view !== "cards" && route.view !== "print";
+  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "coachvisit" && window.CoachVisitView) view = React.createElement(window.CoachVisitView, {
+    id: route.id
+  });else view = React.createElement(HomeView);
+  const showFooter = route.view !== "card" && route.view !== "cards" && route.view !== "print" && route.view !== "coachvisit";
   if (!access) {
     return React.createElement(window.AccessGate, {
       meta: content.meta,

@@ -2461,7 +2461,9 @@ function Footer() {
     view: "foundations"
   }, "#/foundations"], ["Research evidence", {
     view: "research"
-  }, "#/research"], ["My action plan", {
+  }, "#/research"], ["Coaching with the playbook", {
+    view: "coaching"
+  }, "#/coaching"], ["My action plan", {
     view: "plan"
   }, "#/plan"]];
   const mailHref = "mailto:" + (C.meta.contact || "") + "?subject=" + encodeURIComponent("The Teaching & Learning Playbook \u2014 for our school");
@@ -2844,7 +2846,7 @@ function HomeView() {
       name: "chevron-down",
       size: 18
     }))));
-  }))));
+  }))), window.CoachBand ? React.createElement(window.CoachBand) : null);
 }
 window.HomeView = HomeView;
 
@@ -3244,7 +3246,16 @@ function StrategyDetail({
   }, React.createElement(Icon, {
     name: "list",
     size: 18
-  }), "Quick-reference card"), React.createElement("button", {
+  }), "Quick-reference card"), ctx.content.coaching && React.createElement("button", {
+    className: "act-btn",
+    onClick: () => ctx.go({
+      view: "coachvisit",
+      id: s.id
+    })
+  }, React.createElement(Icon, {
+    name: "check-circle",
+    size: 18
+  }), "Coaching visit sheet"), React.createElement("button", {
     className: "act-btn",
     onClick: () => window.print()
   }, React.createElement(Icon, {

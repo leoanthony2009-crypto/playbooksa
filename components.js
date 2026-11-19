@@ -2523,7 +2523,10 @@ function Footer() {
     className: "f-line f-small"
   }, "Reflections, action plan and tried marks are saved in this browser only. On a shared device, clear them when you finish."), React.createElement("details", {
     className: "f-privacy"
-  }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, window.privacyText(C.meta))))), React.createElement("div", {
+  }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, window.privacyText(C.meta))), React.createElement("button", {
+    className: "f-link f-review",
+    onClick: () => window.dispatchEvent(new Event("pb-open-review"))
+  }, "Leave a review of the playbook"))), React.createElement("div", {
     className: "f-bottom"
   }, React.createElement("div", {
     className: "f-bottom-inner"
@@ -2612,8 +2615,26 @@ function PhaseStation({
   })).filter(x => x.s.phase === phase.id);
   const items = withIdx.filter(x => ctx.editMode || !x.s.hidden);
   const liveCount = withIdx.filter(x => !x.s.hidden).length;
+  const isPhone = window.useIsPhone() && !ctx.editMode;
+  const [more, setMore] = React.useState(false);
+  const pCards = liveCount > 0 && React.createElement("button", {
+    className: "ps-cards no-print",
+    onClick: () => ctx.go({
+      view: "cards",
+      id: phase.id
+    })
+  }, React.createElement(Icon, {
+    name: "print",
+    size: 14
+  }), "Print all " + liveCount + " cards");
+  const pDialogue = window.DialogueCard && React.createElement(window.DialogueCard, {
+    sec: phase.id,
+    className: "in-phase",
+    compact: true
+  });
   return React.createElement("div", {
     className: "phase-station",
+    id: "phase-" + phase.id,
     style: phaseVars(phase.id)
   }, React.createElement("div", {
     className: "ps-grid"
@@ -2634,16 +2655,7 @@ function PhaseStation({
     className: "ps-name"
   }, liveCount + " strategies"), React.createElement("p", {
     className: "ps-tagline text-pretty"
-  }, phase.tagline), liveCount > 0 && React.createElement("button", {
-    className: "ps-cards no-print",
-    onClick: () => ctx.go({
-      view: "cards",
-      id: phase.id
-    })
-  }, React.createElement(Icon, {
-    name: "print",
-    size: 14
-  }), "Print all " + liveCount + " cards")), React.createElement("div", {
+  }, phase.tagline), !isPhone && pCards), React.createElement("div", {
     className: "ps-strats"
   }, items.map(({
     s,
@@ -2674,11 +2686,20 @@ function PhaseStation({
   }, React.createElement(Icon, {
     name: "plus-circle",
     size: 17
-  }), "Add your own strategy"))), window.DialogueCard && React.createElement(window.DialogueCard, {
-    sec: phase.id,
-    className: "in-phase",
-    compact: true
-  }));
+  }), "Add your own strategy"))), !isPhone && pDialogue, isPhone && React.createElement("div", {
+    className: "ps-more-wrap no-print"
+  }, React.createElement("button", {
+    className: "ps-more",
+    "aria-expanded": more,
+    "aria-controls": "ps-more-" + phase.id,
+    onClick: () => setMore(o => !o)
+  }, "More: print the cards, dialogue prompts", React.createElement(Icon, {
+    name: "chevron-down",
+    size: 16
+  })), more && React.createElement("div", {
+    className: "ps-more-body",
+    id: "ps-more-" + phase.id
+  }, pCards, pDialogue)));
 }
 
 /* ---- foundations band ---------------------------------------------------- */
@@ -2748,37 +2769,20 @@ function FoundationsBand() {
 }
 
 /* ---- HOME ---------------------------------------------------------------- */
+function firstSentence(t) {
+  const m = String(t || "").match(/^.*?[.!?](?=\s|$)/);
+  return m ? m[0] : String(t || "");
+}
 function HomeView() {
   const ctx = useCtx();
   const C = ctx.content;
   const visibleStrats = C.strategies.filter(s => !s.hidden);
   const total = visibleStrats.length;
   const triedCount = visibleStrats.filter(s => ctx.tried[s.id]).length;
-  const filter = ctx.filter;
+  const isPhone = window.useIsPhone() && !ctx.editMode;   /* Edit mode always uses the full layout */
+  const filter = isPhone ? "all" : ctx.filter;            /* a phone has phase buttons in place of the filter */
   const showFound = filter === "all" || filter === "found";
-  return React.createElement("div", {
-    className: "view-enter"
-  }, /* hero */
-  React.createElement("section", {
-    className: "hero"
-  }, React.createElement("div", {
-    className: "hero-inner hero-grid"
-  }, React.createElement("div", {
-    className: "hero-copy"
-  }, React.createElement("div", {
-    className: "hero-crest"
-  }, React.createElement(Logo, null), React.createElement("div", {
-    className: "c-txt"
-  }, C.meta.school, React.createElement("em", null, C.meta.motto))), React.createElement("h1", {
-    className: "text-pretty"
-  }, "Teaching & Learning ", React.createElement("span", {
-    className: "gold"
-  }, "Playbook")), React.createElement(Editable, {
-    className: "hero-lead text-pretty",
-    path: ["meta", "intro"],
-    tag: "p",
-    value: C.meta.intro
-  }), React.createElement("div", {
+  const pMeta = React.createElement("div", {
     className: "hero-meta"
   }, React.createElement("div", {
     className: "prog-pill"
@@ -2799,7 +2803,8 @@ function HomeView() {
     className: "dot"
   }), React.createElement("div", {
     className: "hero-stat"
-  }, React.createElement("b", null, (C.preconditions && C.preconditions.groups || []).length || 5), " preconditions")))), (C.meta.heroPhoto || ctx.editMode) && React.createElement("figure", {
+  }, React.createElement("b", null, (C.preconditions && C.preconditions.groups || []).length || 5), " preconditions")));
+  const pFigure = React.createElement("figure", {
     className: "hero-figure"
   }, React.createElement(window.PhotoSlot, {
     src: C.meta.heroPhoto,
@@ -2809,7 +2814,47 @@ function HomeView() {
     eager: true
   }), React.createElement("figcaption", null, React.createElement("span", {
     className: "hf-dot"
-  }), "In our classrooms")))), window.TermFocusBand && React.createElement(window.TermFocusBand, null), /* journey */
+  }), "In our classrooms"));
+  /* phone: three buttons that jump to the phases, in place of the filter chips */
+  const pPhaseJump = isPhone && React.createElement("nav", {
+    className: "phase-jump no-print",
+    "aria-label": "Jump to a phase"
+  }, C.phases.map(p => React.createElement("button", {
+    key: p.id,
+    className: "phase-jump-btn",
+    style: phaseVars(p.id),
+    onClick: () => {
+      scrollToId("phase-" + p.id);
+      const t = document.getElementById("phase-" + p.id);
+      if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+    }
+  }, p.label)));
+  const pFound = showFound && React.createElement(FoundationsBand, null);
+  return React.createElement("div", {
+    className: "view-enter"
+  }, /* hero */
+  React.createElement("section", {
+    className: "hero"
+  }, React.createElement("div", {
+    className: "hero-inner hero-grid"
+  }, React.createElement("div", {
+    className: "hero-copy"
+  }, React.createElement("div", {
+    className: "hero-crest"
+  }, React.createElement(Logo, null), React.createElement("div", {
+    className: "c-txt"
+  }, C.meta.school, React.createElement("em", null, C.meta.motto))), React.createElement("h1", {
+    className: "text-pretty"
+  }, "Teaching & Learning ", React.createElement("span", {
+    className: "gold"
+  }, "Playbook")), (isPhone ? React.createElement("p", {
+    className: "hero-lead text-pretty"
+  }, firstSentence(C.meta.intro)) : React.createElement(Editable, {
+    className: "hero-lead text-pretty",
+    path: ["meta", "intro"],
+    tag: "p",
+    value: C.meta.intro
+  })), !isPhone && pMeta), !isPhone && (C.meta.heroPhoto || ctx.editMode) && pFigure)), pPhaseJump, window.TermFocusBand && React.createElement(window.TermFocusBand, null), /* journey */
   React.createElement("section", {
     className: "section"
   }, React.createElement("div", {
@@ -2821,7 +2866,7 @@ function HomeView() {
   }, "I Do · We Do · You Do"), React.createElement("p", {
     className: "sec-sub text-pretty"
   }, "The gradual release of responsibility — from teacher-led instruction to confident, independent practice. Tap any strategy to open it."))), /* filter */
-  React.createElement("div", {
+  !isPhone && React.createElement("div", {
     className: "filterbar no-print",
     role: "group",
     "aria-label": "Show strategies by phase"
@@ -2848,7 +2893,7 @@ function HomeView() {
     }), label);
   })), React.createElement("div", {
     className: "journey-rail"
-  }, showFound && React.createElement(FoundationsBand, null), showFound && filter === "all" && React.createElement("div", {
+  }, !isPhone && pFound, !isPhone && showFound && filter === "all" && React.createElement("div", {
     className: "connector"
   }, React.createElement("div", {
     className: "cn"
@@ -2863,7 +2908,7 @@ function HomeView() {
     }, React.createElement(PhaseStation, {
       phase: p,
       index: i
-    }), filter === "all" && i < C.phases.length - 1 && React.createElement("div", {
+    }), !isPhone && filter === "all" && i < C.phases.length - 1 && React.createElement("div", {
       className: "connector"
     }, React.createElement("div", {
       className: "cn"
@@ -2871,7 +2916,9 @@ function HomeView() {
       name: "chevron-down",
       size: 18
     }))));
-  }))));
+  }), isPhone && pFound, isPhone && React.createElement("div", {
+    className: "home-tail"
+  }, pMeta, (C.meta.heroPhoto || ctx.editMode) && pFigure))));
 }
 window.HomeView = HomeView;
 
@@ -3119,6 +3166,20 @@ window.EthosView = EthosView;
 const {
   useEffect
 } = React;
+function useIsPhone() {
+  const q = "(max-width: 560px)";
+  const get = () => !!(window.matchMedia && window.matchMedia(q).matches);
+  const [v, setV] = React.useState(get);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const m = window.matchMedia(q);
+    const on = () => setV(m.matches);
+    m.addEventListener ? m.addEventListener("change", on) : m.addListener(on);
+    return () => { m.removeEventListener ? m.removeEventListener("change", on) : m.removeListener(on); };
+  }, []);
+  return v;
+}
+window.useIsPhone = useIsPhone;
 function Block({
   variant,
   icon,
@@ -3126,23 +3187,58 @@ function Block({
   count,
   tag,
   id,
+  lead,
+  collapsible,
   children
 }) {
+  const [open, setOpen] = React.useState(false);
+  const inner = [React.createElement("span", {
+    key: "i",
+    className: "bh-ico"
+  }, React.createElement(Icon, {
+    name: icon,
+    size: 19
+  })), collapsible ? React.createElement("span", {
+    key: "t",
+    className: "bh-title"
+  }, title) : React.createElement("h2", {
+    key: "t",
+    className: "bh-title"
+  }, title), tag && React.createElement("span", {
+    key: "g",
+    className: "bh-tag"
+  }, tag)];
+  if (collapsible) {
+    /* folded on a phone: the heading is a button; the body always prints */
+    const bid = (id || "blk-" + variant) + "-body";
+    return React.createElement("section", {
+      className: "block bh-" + variant + " is-collapsible" + (open ? " is-open" : ""),
+      id: id || undefined
+    }, React.createElement("h2", {
+      className: "bh-fold"
+    }, React.createElement("button", {
+      className: "block-head block-toggle",
+      "aria-expanded": open,
+      "aria-controls": bid,
+      onClick: () => setOpen(o => !o)
+    }, inner, React.createElement("span", {
+      className: "bh-chev",
+      "aria-hidden": "true"
+    }, React.createElement(Icon, {
+      name: "chevron-down",
+      size: 18
+    })))), React.createElement("div", {
+      className: "block-body",
+      id: bid,
+      hidden: !open
+    }, lead, children));
+  }
   return React.createElement("section", {
     className: "block bh-" + variant,
     id: id || undefined
   }, React.createElement("div", {
     className: "block-head"
-  }, React.createElement("span", {
-    className: "bh-ico"
-  }, React.createElement(Icon, {
-    name: icon,
-    size: 19
-  })), React.createElement("h2", {
-    className: "bh-title"
-  }, title), tag && React.createElement("span", {
-    className: "bh-tag"
-  }, tag)), children);
+  }, inner), lead, children);
 }
 
 /* smooth-scroll helper (avoids scrollIntoView) */
@@ -3158,6 +3254,8 @@ function StrategyDetail({
 }) {
   const ctx = useCtx();
   const C = ctx.content;
+  const isPhone = window.useIsPhone() && !ctx.editMode;   /* Edit mode always uses the full layout */
+  const [moreOpen, setMoreOpen] = React.useState(false);
   const idx = C.strategies.findIndex(s => s.id === id);
   const s = C.strategies[idx];
   useEffect(() => {
@@ -3175,11 +3273,10 @@ function StrategyDetail({
   const evidence = (s.research || []).map(rid => C.research.find(r => r.id === rid)).filter(Boolean);
   const P = ["strategies", idx];
   const hasList = k => Array.isArray(s[k]) && (s[k].length > 0 || ctx.editMode);
-  return React.createElement("div", {
-    className: "detail view-enter",
-    style: phaseVars(s.phase)
-  }, React.createElement("div", null, /* main column */
-  React.createElement("div", {
+  /* The page is assembled from named parts so that a phone can show them in a different order
+     from a desktop: steps straight after the purpose, the photograph and reflection lower down,
+     and two sections folded. The parts themselves are the same at every width. */
+  const pPrintHead = React.createElement("div", {
     className: "print-only print-header"
   }, React.createElement("div", {
     className: "ph-left"
@@ -3198,7 +3295,8 @@ function StrategyDetail({
     className: "ph-meta"
   }, phase.label + " \u00b7 " + phase.name), React.createElement("div", {
     className: "ph-date"
-  }, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated))), React.createElement("a", {
+  }, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated)));
+  const pBack = React.createElement("a", {
     className: "dt-back no-print",
     href: "#/",
     onClick: e => {
@@ -3208,7 +3306,8 @@ function StrategyDetail({
   }, React.createElement(Icon, {
     name: "arrow-left",
     size: 16
-  }), "Back to journey"), React.createElement("div", {
+  }), "Back to journey");
+  const pHead = React.createElement("div", {
     className: "dt-head"
   }, React.createElement("span", {
     className: "dt-phase"
@@ -3241,7 +3340,8 @@ function StrategyDetail({
     name: s.icon,
     size: 40,
     stroke: 1.6
-  }))), (s.photo || ctx.editMode) && React.createElement("figure", {
+  })));
+  const pPhoto = (s.photo || ctx.editMode) && React.createElement("figure", {
     className: "dt-photo"
   }, React.createElement(window.PhotoSlot, {
     src: s.photo,
@@ -3251,7 +3351,8 @@ function StrategyDetail({
   }), s.photo && React.createElement("figcaption", null, React.createElement(Icon, {
     name: s.icon,
     size: 14
-  }), phase.label + " in our classrooms")), React.createElement("div", {
+  }), phase.label + " in our classrooms"));
+  const pActionsWide = React.createElement("div", {
     className: "dt-actions no-print"
   }, React.createElement("button", {
     className: "act-btn " + (tried ? "tried" : "primary"),
@@ -3287,17 +3388,67 @@ function StrategyDetail({
   }, React.createElement(Icon, {
     name: "print",
     size: 18
-  }), "Print / PDF")), window.ReflectionJournal && React.createElement(window.ReflectionJournal, {
+  }), "Print / PDF"));
+  const pActionsPhone = React.createElement("div", {
+    className: "dt-actions dt-actions-phone no-print"
+  }, React.createElement("button", {
+    className: "act-btn " + (tried ? "tried" : "primary"),
+    "aria-pressed": !!tried,
+    onClick: () => {
+      ctx.toggleTried(s.id);
+      window.pbAnnounce && window.pbAnnounce(tried ? "Removed from your tried strategies" : "Marked as tried \u2014 added to your action plan");
+    }
+  }, React.createElement(Icon, {
+    name: tried ? "check-circle" : "plus-circle",
+    size: 18
+  }), tried ? "You've tried this" : "Mark as tried"), React.createElement("button", {
+    className: "act-btn act-more",
+    "aria-expanded": moreOpen,
+    "aria-controls": "dt-more",
+    onClick: () => setMoreOpen(o => !o)
+  }, "More", React.createElement(Icon, {
+    name: "chevron-down",
+    size: 16
+  })), moreOpen && React.createElement("div", {
+    className: "dt-more",
+    id: "dt-more"
+  }, React.createElement("button", {
+    className: "act-btn",
+    onClick: () => ctx.go({
+      view: "card",
+      id: s.id
+    })
+  }, React.createElement(Icon, {
+    name: "list",
+    size: 18
+  }), "Quick-reference card"), ctx.content.coaching && React.createElement("button", {
+    className: "act-btn",
+    onClick: () => ctx.go({
+      view: "coachvisit",
+      id: s.id
+    })
+  }, React.createElement(Icon, {
+    name: "check-circle",
+    size: 18
+  }), "Coaching visit sheet"), React.createElement("button", {
+    className: "act-btn",
+    onClick: () => window.print()
+  }, React.createElement(Icon, {
+    name: "print",
+    size: 18
+  }), "Print / PDF")));
+  const pJournal = window.ReflectionJournal && React.createElement(window.ReflectionJournal, {
     id: s.id
-  }), s.draft && React.createElement("div", {
+  });
+  const pDraft = s.draft && React.createElement("div", {
     className: "draft-note"
   }, React.createElement("span", {
     className: "dn-ico"
   }, React.createElement(Icon, {
     name: "warn",
     size: 20
-  })), React.createElement("div", null, React.createElement("b", null, "Guidance in development. "), "The full teacher steps, routines and execution notes for this strategy are still being written and will follow in a later version.")), /* purpose */
-  React.createElement("div", {
+  })), React.createElement("div", null, React.createElement("b", null, "Guidance in development. "), "The full teacher steps, routines and execution notes for this strategy are still being written and will follow in a later version."));
+  const pPurpose = React.createElement("div", {
     className: "purpose",
     id: "sec-purpose"
   }, React.createElement("span", {
@@ -3312,7 +3463,9 @@ function StrategyDetail({
     tag: "p",
     value: s.purpose,
     path: [...P, "purpose"]
-  }))), hasList("useWhen") && React.createElement(Block, {
+  })));
+  const pUse = hasList("useWhen") && React.createElement(Block, {
+    collapsible: isPhone,
     variant: "use",
     icon: "eye",
     title: "You could use this when…",
@@ -3322,7 +3475,9 @@ function StrategyDetail({
     items: s.useWhen,
     path: [...P, "useWhen"],
     variant: "use"
-  })), hasList("steps") && React.createElement(Block, {
+  }));
+  const pSteps = hasList("steps") && React.createElement(Block, {
+    lead: C.meta.firstStepLabel && !s.draft ? React.createElement("span", { className: "first-step-label no-print" }, C.meta.firstStepLabel) : null,
     variant: "steps",
     icon: "steps",
     title: "Teacher steps",
@@ -3343,10 +3498,9 @@ function StrategyDetail({
       path: [...P, "steps", i],
       tag: "span"
     }), tools))
-  })), /* two-col: routines + excellent */
-  (hasList("routines") || hasList("excellent")) && React.createElement("div", {
-    className: "block-grid"
-  }, hasList("routines") && React.createElement(Block, {
+  }));
+  const pRoutines = hasList("routines") && React.createElement(Block, {
+    collapsible: isPhone,
     variant: "routine",
     icon: "active-listening",
     title: "Visible routines for children",
@@ -3356,7 +3510,8 @@ function StrategyDetail({
     items: s.routines,
     path: [...P, "routines"],
     variant: ""
-  })), hasList("excellent") && React.createElement(Block, {
+  }));
+  const pExcellent = hasList("excellent") && React.createElement(Block, {
     variant: "excellent",
     icon: "praise",
     title: "What excellent execution looks like",
@@ -3366,7 +3521,11 @@ function StrategyDetail({
     items: s.excellent,
     path: [...P, "excellent"],
     variant: "excellent"
-  }))), hasList("errors") && React.createElement(Block, {
+  }));
+  const pGrid = (hasList("routines") || hasList("excellent")) && React.createElement("div", {
+    className: "block-grid"
+  }, pRoutines, pExcellent);
+  const pErrors = hasList("errors") && React.createElement(Block, {
     variant: "error",
     icon: "warn",
     title: "Common errors that weaken impact",
@@ -3388,7 +3547,8 @@ function StrategyDetail({
       path: [...P, "errors", i],
       tag: "span"
     }), tools)
-  })), hasList("leaders") && React.createElement(Block, {
+  }));
+  const pLeaders = hasList("leaders") && React.createElement(Block, {
     variant: "leaders",
     icon: "check-circle",
     title: "How leaders know it's working",
@@ -3397,7 +3557,8 @@ function StrategyDetail({
     items: s.leaders,
     path: [...P, "leaders"],
     variant: "use"
-  })), hasList("inclusion") && React.createElement(Block, {
+  }));
+  const pInclusion = hasList("inclusion") && React.createElement(Block, {
     variant: "inclusion",
     icon: "inclusion",
     title: "Inclusion — adapting for every child",
@@ -3419,8 +3580,8 @@ function StrategyDetail({
     tag: "p",
     path: ["meta", "inclusionNote"],
     value: C.meta.inclusionNote
-  })), /* prev / next */
-  React.createElement("div", {
+  }));
+  const pNav = React.createElement("div", {
     className: "dt-nav no-print"
   }, prev ? React.createElement("a", {
     className: "prev",
@@ -3456,9 +3617,30 @@ function StrategyDetail({
     size: 13
   })), React.createElement("span", {
     className: "nv-t"
-  }, next.title)) : React.createElement("span")), React.createElement("div", {
+  }, next.title)) : React.createElement("span"));
+  const pPrintFoot = React.createElement("div", {
     className: "print-only print-footer"
-  }, React.createElement("span", null, C.meta.school + " \u00b7 " + C.meta.title), React.createElement("span", null, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated))), /* sidebar */
+  }, React.createElement("span", null, C.meta.school + " \u00b7 " + C.meta.title), React.createElement("span", null, "Version " + C.meta.version + " \u00b7 Updated " + C.meta.updated));
+  const jumps = [["sec-steps", "Steps", hasList("steps")], ["sec-excellent", "Excellent", hasList("excellent")], ["send-adaptations", "Inclusion", hasList("inclusion")]].filter(j => j[2]);
+  const pJump = jumps.length > 0 && React.createElement("nav", {
+    className: "dt-jump no-print",
+    "aria-label": "On this page"
+  }, jumps.map(([jid, label]) => React.createElement("button", {
+    key: jid,
+    className: "dt-jump-btn",
+    onClick: () => {
+      scrollToId(jid);
+      const t = document.getElementById(jid);
+      if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+    }
+  }, label)));
+  const mainParts = isPhone
+    ? [pPrintHead, pBack, pHead, pActionsPhone, pJump, pDraft, pPurpose, pSteps, pPhoto, pExcellent, pErrors, pInclusion, pLeaders, pUse, pRoutines, pNav, pJournal, pPrintFoot]
+    : [pPrintHead, pBack, pHead, pPhoto, pActionsWide, pJournal, pDraft, pPurpose, pUse, pSteps, pGrid, pErrors, pLeaders, pInclusion, pNav, pPrintFoot];
+  return React.createElement("div", {
+    className: "detail view-enter",
+    style: phaseVars(s.phase)
+  }, React.createElement("div", null, ...mainParts), /* sidebar */
   React.createElement("aside", {
     className: "dt-side no-print"
   }, hasList("inclusion") && React.createElement("div", {
@@ -3530,7 +3712,7 @@ function StrategyDetail({
   }, r.name), React.createElement("div", {
     className: "ec-who"
   }, r.who))))), React.createElement("div", {
-    className: "side-card"
+    className: "side-card side-nav-card"
   }, React.createElement("h3", {
     id: "side-nav-title"
   }, "On this page"), React.createElement("nav", {
@@ -3957,6 +4139,12 @@ window.CardsView = CardsView;
     const [msg, setMsg] = useState("");
     const [sent, setSent] = useState(false);
     const [busy, setBusy] = useState(false);
+    React.useEffect(() => {
+      /* the footer's "Leave a review" link opens the same panel (the edge tab is hidden on a phone) */
+      const on = () => setOpen(true);
+      window.addEventListener("pb-open-review", on);
+      return () => window.removeEventListener("pb-open-review", on);
+    }, []);
     const send = async () => {
       if (!stars && !msg.trim()) return;
       setBusy(true);

@@ -55,4 +55,4 @@ cd tools && npm install        # once: installs axe-core for the accessibility c
 python3 tools/functional.py    # needs Python 3 with Playwright (pip install playwright && playwright install chromium)
 ```
 
-144 checks: the access gate, every route, cards, plan, print, coaching, the published security headers, device-edit conversion and review, search, accessibility (axe-core, WCAG 2.0 to 2.2 A and AA, on every route at 390 and 1280px), privacy on shared devices, first-load weight, and that the text of all 15 strategies matches the baseline branch. Results are written to `tools/out/`.
+170 checks: the access gate, every route, cards, plan, print, coaching, the published security headers, device-edit conversion and review, search, accessibility (axe-core, WCAG 2.0 to 2.2 A and AA, on every route at 390 and 1280px), privacy on shared devices, first-load weight, the phone layout (positions on all 15 strategies, 44px targets, folded sections, print), that the desktop layout is unchanged, and that the text of all 15 strategies matches the baseline branch. Results are written to `tools/out/`.

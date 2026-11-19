@@ -41,6 +41,8 @@ window.PB = {
     /* shown under every strategy's inclusion list, so that general adaptations are not mistaken
        for guidance written for a named need */
     inclusionNote: "These are general adaptations for any child who needs support. They are not specific to a named need such as autism, dyslexia or ADHD.",
+    /* shown above step 1 of every strategy; leave empty ("") to hide it */
+    firstStepLabel: "Try this tomorrow",
     heroPhoto: "photos/hero-maths-lesson.jpg",
     heroPhotoAlt: "Children at St Anne's working at their desks during a maths lesson",
   },

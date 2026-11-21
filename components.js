@@ -1283,7 +1283,7 @@ window.Icon = Icon;
       className: "dlg-row-txt"
     }, h("span", {
       className: "dlg-kick"
-    }, "Professional dialogue"), h("span", {
+    }, "Professional dialogue \u00b7 for staff and phase meetings"), h("span", {
       className: "dlg-row-stage"
     }, "Stage " + s.stage + " \u2014 " + stage.title, " \u00b7 " + s.questions.length + " conversation prompts")), h("a", {
       className: "dlg-more",
@@ -1306,7 +1306,7 @@ window.Icon = Icon;
       size: 48
     }), h("div", null, h("div", {
       className: "dlg-kick"
-    }, "Professional dialogue"), h("div", {
+    }, "Professional dialogue \u00b7 for staff and phase meetings"), h("div", {
       className: "dlg-stage"
     }, "Conversation cycle · Stage " + s.stage + " — " + stage.title))), h(window.Editable, {
       className: "dlg-lead text-pretty",
@@ -2700,6 +2700,7 @@ function PhaseStation({
 /* ---- foundations band ---------------------------------------------------- */
 function FoundationsBand() {
   const ctx = useCtx();
+  const compact = window.useIsPhone() && !ctx.editMode;   /* on a phone or tablet this band follows the strategies */
   const ethosMode = ctx.content.meta.ethosMode || "faith";
   const cards = [ethosMode !== "none" && {
     icon: "ethos",
@@ -2740,7 +2741,7 @@ function FoundationsBand() {
   }, React.createElement(Icon, {
     name: "found",
     size: 15
-  }), "Foundations"), React.createElement("h3", null, "Before the journey begins"), React.createElement("p", {
+  }), "Foundations"), React.createElement("h3", null, compact ? "What the journey rests on" : "Before the journey begins"), React.createElement("p", {
     className: "text-pretty"
   }, "Great teaching rests on shared foundations: our faith, the right conditions for learning and a strong evidence base.")), React.createElement("div", {
     className: "fb-links"
@@ -2781,12 +2782,9 @@ function HomeView() {
     className: "hero-meta"
   }, React.createElement("div", {
     className: "prog-pill"
-  }, React.createElement(ProgressRing, {
-    value: triedCount,
-    total
-  }), React.createElement("div", {
+  }, React.createElement("div", {
     className: "pl-txt"
-  }, React.createElement("b", null, triedCount + " of " + total), " strategies you've tried")), React.createElement("div", {
+  }, triedCount ? [React.createElement("b", { key: "n" }, triedCount), triedCount === 1 ? " strategy" : " strategies", " marked as tried. Your own record, kept on this device."] : "Mark a strategy as tried to keep your own record. It stays on this device.")), React.createElement("div", {
     className: "hero-stats"
   }, React.createElement("div", {
     className: "hero-stat"
@@ -3685,7 +3683,9 @@ function StrategyDetail({
   }, React.createElement("h3", null, React.createElement(Icon, {
     name: "think-pair-share",
     size: 15
-  }), "Professional dialogue"), React.createElement("ul", {
+  }), "Professional dialogue"), React.createElement("p", {
+    className: "meet-for"
+  }, "For staff and phase meetings. Coaching steps come from “excellent execution”."), React.createElement("ul", {
     className: "meet-list"
   }, (C.dialogue && C.dialogue.sections && C.dialogue.sections[s.phase] ? C.dialogue.sections[s.phase].questions : ["Where has this landed well this week?", "What got in the way \u2014 and for which children?", "What will you try before we next meet?"]).map((q, i) => React.createElement("li", {
     key: i
@@ -3979,7 +3979,7 @@ window.CardsView = CardsView;
     }
   }
   function privacyText(meta) {
-    return "Your name and email are collected by " + (meta.school || "the school") + " so we can understand who is using the playbook and keep it useful. They are stored securely with our site host (Netlify), are not kept in this browser, are never sold, and are never shared for marketing. To have your details removed at any time, email " + (meta.contact || "the school office") + ".";
+    return "Your name and email, and your school and role if you give them, go to " + (meta.school || "the school") + " so we can see who is using the playbook. They are held for us by our website host, Netlify. They are not kept in this browser, are never sold and are never used for marketing. To see your details or have them removed, email " + (meta.contact || "the school office") + ".";
   }
   /* footer: "Clear my notes and details" */
   function clearMyData() {
@@ -4131,7 +4131,7 @@ window.CardsView = CardsView;
       size: 17
     }))), React.createElement("p", {
       className: "gate-note"
-    }, "We only use this to understand who\u2019s using the playbook. No marketing, nothing shared."), React.createElement("details", {
+    }, "We use this to see who is using the playbook. It is never sold or used for marketing."), React.createElement("details", {
       className: "gate-privacy"
     }, React.createElement("summary", null, "How we use your details"), React.createElement("p", null, privacyText(meta))), React.createElement("div", {
       className: "gate-foot"

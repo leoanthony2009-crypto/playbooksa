@@ -44,10 +44,12 @@ for (const c of commits) {
   if (E.stable(old) === E.stable(current)) continue;
   used++;
   E.strategyIds(old).forEach(id => ids.add(id));
-  const ou = E.units(old);
-  Object.keys(ou).forEach(k => {
-    if (E.stable(ou[k]) === E.stable(curUnits[k])) return;
-    const h = E.hashOf(ou[k]);
+  /* every way this earlier version differs from the current one, in the same units edits.js uses
+     (fields, and for lists with ids: items added, removed or re-ordered) */
+  const d = E.diff(old, current);
+  Object.keys(d).forEach(k => {
+    if (k.indexOf("strategies+/") === 0 || k.indexOf("strategies-/") === 0) return;   /* covered by `ids` */
+    const h = E.hashOf(d[k]);
     (units[k] = units[k] || []).includes(h) || units[k].push(h);
   });
 }

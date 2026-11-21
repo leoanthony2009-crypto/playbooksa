@@ -456,7 +456,7 @@ try:
     # card and strategy
     nav(page,"#/card/cold-calling",600); n=page.evaluate("()=>window.PB.strategies.find(s=>s.id==='cold-calling').excellent.length")
     ok("quick-reference card: excellent-execution points are numbered with a box each, and carry the general-adaptations note", page.locator(".qr-list.tick li .qr-tick").count()==n and "not specific to a named need" in page.locator(".qr-note").inner_text())
-    nav(page,"#/strategy/cold-calling",600); ok("strategy page: the coaching caption sits under 'excellent execution'", "choose one of these" in page.locator("#sec-excellent .coach-step-label").inner_text())
+    nav(page,"#/strategy/cold-calling",600); ok("strategy page: the coaching caption sits under 'excellent execution'", "the teacher picks one of these" in page.locator("#sec-excellent .coach-step-label").inner_text())
     ok("council desktop run: no console or page errors", not errs, errs[:3]); c1.close()
     # tablet now gets the compact layout
     c1,page,errs=fresh(768,1024); nav(page,"#/",700)
@@ -475,6 +475,57 @@ try:
             t=page.evaluate("()=>{const o=new Set();const tw=document.createTreeWalker(document.getElementById('root'),NodeFilter.SHOW_TEXT);while(tw.nextNode()){const n=tw.currentNode;if(!n.nodeValue.trim())continue;const p=n.parentElement;if(p.closest('svg'))continue;const r=p.getBoundingClientRect();const st=getComputedStyle(p);if(r.width>0&&r.height>0&&st.visibility!='hidden'&&parseFloat(st.fontSize)<12.5)o.add((p.className||p.tagName)+':'+st.fontSize)}return [...o]}")
             if t: tiny.append(r+": "+", ".join(t[:3]))
         ok(f"no on-screen text below 12.5px at {w}px (labels inside illustrations aside)", not tiny, tiny[:4]); c1.close()
+    # =====================================================================================
+    # School decisions and remaining defects, 21 November 2026
+    # =====================================================================================
+    c1,page,errs=fresh(); nav(page,"#/",600)
+    ok("term focus names one strategy, as the coaching page and guide say", page.locator(".tf-chip").count()==1 and "one strategy" in page.locator(".tf-band").inner_text())
+    ok("home: the tried mark is a personal record, not a score out of 15", "of 15" not in page.locator(".prog-pill").inner_text() and "own record" in page.locator(".prog-pill").inner_text() and page.locator(".prog-pill svg").count()==0)
+    ok("desktop home keeps 'Before the journey begins'", "Before the journey begins" in page.locator(".found-band, .fb-side").first.inner_text())
+    ok("home: dialogue prompts are labelled for staff and phase meetings", "for staff and phase meetings" in page.locator(".dlg-kick").first.inner_text().lower())
+    nav(page,"#/strategy/cold-calling",600)
+    ok("strategy page: dialogue prompts are told apart from coaching steps", "For staff and phase meetings" in page.locator(".meet-for").inner_text())
+    ok("strategy page: step 1 is labelled 'Start here'", page.locator(".first-step-label").inner_text().strip().lower()=="start here")
+    page.evaluate("()=>window.scrollTo(0,document.body.scrollHeight)"); page.click(".f-privacy summary"); t=page.locator(".f-privacy p").inner_text()
+    ok("privacy wording says who holds the details and makes no claim it cannot support", "held for us by our website host, Netlify" in t and "securely" not in t and "nothing shared" not in t and "see your details or have them removed" in t)
+    # lists with ids are tracked item by item
+    r=page.evaluate("""()=>{const E=window.PBEdits,P=window.PB,c=JSON.parse(JSON.stringify(P));
+      c.research[2].text='EDITED ON DEVICE';c.preconditions.groups[1].title='Device title';
+      const d=E.diff(c,P),u={};Object.keys(d).forEach(k=>u[k]={value:d[k],origin:'edit'});
+      const P2=JSON.parse(JSON.stringify(P));P2.research[5].text='CORRECTED BY SCHOOL';P2.preconditions.groups[3].title='Corrected group';
+      const a=E.apply(P2,u);
+      return {keys:Object.keys(d).sort(),other:a.research[5].text,mine:a.research[2].text,g:a.preconditions.groups[3].title,gm:a.preconditions.groups[1].title,same:E.stable(E.apply(P,u))===E.stable(c),none:Object.keys(E.diff(P,P)).length}}""")
+    ok("editing one research item or precondition group saves only that item", r["keys"]==sorted(["research#"+page.evaluate("()=>window.PB.research[2].id")+"/text","preconditions/groups#"+page.evaluate("()=>window.PB.preconditions.groups[1].id")+"/title"]) and r["same"] and r["none"]==0, r["keys"])
+    ok("a later published correction to another item of the same list still reaches that device", r["other"]=="CORRECTED BY SCHOOL" and r["mine"]=="EDITED ON DEVICE" and r["g"]=="Corrected group" and r["gm"]=="Device title")
+    # a list saved whole by the earlier version is converted to its changed items on load
+    page.evaluate("""()=>{const c=JSON.parse(JSON.stringify(window.PB.research));c[1].text='Old whole-list edit';
+      localStorage.setItem('pbpro-edits-v1',JSON.stringify({v:1,units:{research:{value:c,origin:'carried',at:'2026-11-01T00:00:00Z'}}}))}"""); page.reload(); page.wait_for_timeout(800)
+    rec=json.loads(LSJ(page,"pbpro-edits-v1")); k=list(rec["units"].keys())
+    ok("a research list saved whole by the earlier version becomes one changed item, still marked unconfirmed", len(k)==1 and k[0].startswith("research#") and k[0].endswith("/text") and rec["units"][k[0]]["origin"]=="carried", k)
+    nav(page,"#/research",600); ok("that item's edit is still shown on the research page", "Old whole-list edit" in page.locator("main").inner_text())
+    page.click(".edits-notice .en-btn"); page.wait_for_timeout(300)
+    ok("the review panel names the item and the field", "Research evidence" in page.locator(".er-item .er-head b").inner_text() and page.locator(".er-item .er-val.pub").count()==1)
+    page.keyboard.press("Escape"); page.evaluate("()=>localStorage.removeItem('pbpro-edits-v1')")
+    # a hidden strategy is not shown by its address
+    page.evaluate(SEEDREC({"strategies/modelling/hidden":U1(True)})); page.reload(); page.wait_for_timeout(700)
+    hid=[]
+    for r_ in ["#/strategy/modelling","#/card/modelling","#/coaching/visit/modelling"]:
+        nav(page,r_,500); hid.append("not in use at the moment" in page.locator("main, #root").first.inner_text() and page.locator(".qr-card, .cv-sheet, #sec-steps").count()==0)
+    ok("a hidden strategy is not shown at its page, card or visit-sheet address", all(hid), hid)
+    if axe_path:
+        page.add_script_tag(path=str(axe_path)); v=page.evaluate(AXE); ok("axe-core: no violations on the hidden-strategy page", not v, v[:3])
+    nav(page,"#/card/cold-calling",500); ok("other cards still open while one strategy is hidden", page.locator(".qr-list").count()>=3)
+    page.evaluate("()=>localStorage.removeItem('pbpro-edits-v1')"); page.reload(); page.wait_for_timeout(500)
+    # photographs are kept small enough for browser storage
+    n=page.evaluate("""()=>new Promise(res=>{const c=document.createElement('canvas');c.width=3000;c.height=2200;const x=c.getContext('2d');const d=x.createImageData(3000,2200);
+      for(let i=0;i<d.data.length;i++)d.data[i]=(i%4===3)?255:Math.floor(Math.random()*256);x.putImageData(d,0,0);
+      c.toBlob(b=>{window.readImageAsDataURL(new File([b],'big.jpg',{type:'image/jpeg'}),1600,u=>res(u.length))},'image/jpeg',.95)})""")
+    ok("a very large photograph is reduced to about 300 KB before it is saved", 1000<n<=400000, n)
+    ok("decisions desktop run: no console or page errors", not errs, errs[:3]); c1.close()
+    c1,page,errs=fresh(390,844); nav(page,"#/",700)
+    ok("phone home: the foundations band, which now follows the strategies, is headed 'What the journey rests on'", "What the journey rests on" in page.locator(".fb-side").inner_text() and "Before the journey begins" not in page.locator("main").inner_text())
+    ok("phone home: gate note and pill fit without sideways scroll", page.evaluate("()=>document.documentElement.scrollWidth")<=390)
+    c1.close()
     # reduced motion
     rm,rp,_,_,_=ctx_with(b,reduced_motion="reduce"); nav(rp,"#/",800); rp.evaluate(GATE); rp.reload(); rp.wait_for_timeout(800)
     ok("reduced motion honoured", float(rp.evaluate("()=>parseFloat(getComputedStyle(document.querySelector('.view-enter')||document.body).animationDuration)") or 0) <= 0.01)

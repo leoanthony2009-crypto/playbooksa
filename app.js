@@ -645,7 +645,18 @@ function App() {
     setNote
   };
   let view;
-  if (route.view === "strategy") view = React.createElement(StrategyDetail, {
+  /* a strategy the school has hidden is not shown by its address either (Edit mode still shows it) */
+  const hiddenNow = !editMode && ["strategy", "card", "coachvisit"].indexOf(route.view) >= 0 && (content.strategies.find(s => s.id === route.id) || {}).hidden;
+  if (hiddenNow) view = React.createElement("div", {
+    className: "page view-enter"
+  }, React.createElement("div", {
+    className: "page-head"
+  }, React.createElement("h1", null, "This strategy is not in use at the moment"), React.createElement("p", {
+    className: "ph-lead"
+  }, "The school has hidden it from the playbook. The other strategies are on the learning journey.")), React.createElement("a", {
+    className: "act-btn primary",
+    href: "#/"
+  }, "Back to the learning journey"));else if (route.view === "strategy") view = React.createElement(StrategyDetail, {
     id: route.id
   });else if (route.view === "card") view = React.createElement(CardView, {
     id: route.id
@@ -654,7 +665,7 @@ function App() {
   });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "coachvisit" && window.CoachVisitView) view = React.createElement(window.CoachVisitView, {
     id: route.id
   });else view = React.createElement(HomeView);
-  const showFooter = route.view !== "card" && route.view !== "cards" && route.view !== "print" && route.view !== "coachvisit";
+  const showFooter = hiddenNow || (route.view !== "card" && route.view !== "cards" && route.view !== "print" && route.view !== "coachvisit");
   if (!access) {
     return React.createElement(window.AccessGate, {
       meta: content.meta,

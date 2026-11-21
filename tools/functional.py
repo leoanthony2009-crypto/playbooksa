@@ -526,6 +526,30 @@ try:
     ok("phone home: the foundations band, which now follows the strategies, is headed 'What the journey rests on'", "What the journey rests on" in page.locator(".fb-side").inner_text() and "Before the journey begins" not in page.locator("main").inner_text())
     ok("phone home: gate note and pill fit without sideways scroll", page.evaluate("()=>document.documentElement.scrollWidth")<=390)
     c1.close()
+    # =====================================================================================
+    # Three editing and search fixes, 21 November 2026
+    # =====================================================================================
+    c1,page,errs=fresh(); nav(page,"#/strategy/cold-calling",600)
+    page.evaluate("()=>window.scrollTo(0,document.body.scrollHeight)"); page.click(".footer .f-edit"); page.wait_for_timeout(400)
+    h=page.locator("main h1 [contenteditable='true']").first
+    h.click(); page.keyboard.press("Control+End"); page.keyboard.type(" first"); page.keyboard.press("Enter"); page.wait_for_timeout(300)
+    t=page.evaluate("()=>window.PB&&JSON.parse(localStorage.getItem('pbpro-edits-v1')).units['strategies/cold-calling/title'].value")
+    ok("Enter in a title finishes the edit; no line break and no words run together", t.endswith(" first") and "\n" not in t and page.evaluate("()=>document.activeElement.isContentEditable")==False, t)
+    h.click(); page.keyboard.press("Control+End"); page.evaluate("()=>document.execCommand('insertHTML',false,'<br>second line')"); page.keyboard.press("Tab"); page.wait_for_timeout(300)
+    t=page.evaluate("()=>JSON.parse(localStorage.getItem('pbpro-edits-v1')).units['strategies/cold-calling/title'].value")
+    ok("a line break that does get into a title is saved as a space", t.endswith("first second line"), t)
+    # removing one list item keeps text being typed in a later one
+    li=page.locator("#sec-steps li [contenteditable='true']"); n=page.locator("#sec-steps li").count()
+    li.nth(n-1).click(); page.keyboard.press("Control+End"); page.keyboard.type(" KEEPME")
+    page.locator("#sec-steps li").nth(0).locator(".eli-btn").dispatch_event("mousedown"); page.wait_for_timeout(400)
+    steps=page.evaluate("()=>JSON.parse(localStorage.getItem('pbpro-edits-v1')).units['strategies/cold-calling/steps'].value")
+    ok("removing a list item keeps the text being typed in a later item", len(steps)==n-1 and steps[-1].endswith(" KEEPME") and page.locator("#sec-steps li").nth(n-2).inner_text().strip().endswith("KEEPME"), steps[-1:])
+    page.click(".edit-banner .eb-btn:has-text('Done')"); page.once("dialog", lambda dl: dl.accept()); page.click(".edits-notice button:has-text('Reset')"); page.wait_for_timeout(300)
+    for q in ["hearing","deafness","visually impaired"]:
+        page.keyboard.press("/"); page.wait_for_timeout(250); page.keyboard.type(q); page.wait_for_timeout(350)
+        ok(f"'{q}': search says there is no guidance specific to it", "No guidance specific to" in page.locator(".search-results").inner_text() and page.locator("#search-listbox [role=option]").count()==15)
+        page.keyboard.press("Escape"); page.wait_for_timeout(150)
+    ok("editing fixes run: no console or page errors", not errs, errs[:3]); c1.close()
     # reduced motion
     rm,rp,_,_,_=ctx_with(b,reduced_motion="reduce"); nav(rp,"#/",800); rp.evaluate(GATE); rp.reload(); rp.wait_for_timeout(800)
     ok("reduced motion honoured", float(rp.evaluate("()=>parseFloat(getComputedStyle(document.querySelector('.view-enter')||document.body).animationDuration)") or 0) <= 0.01)

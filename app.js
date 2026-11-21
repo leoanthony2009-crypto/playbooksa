@@ -370,8 +370,8 @@ const NAMED_NEEDS = [
   { label: "dyspraxia", terms: ["dyspraxia", "dyspraxic", "dcd"] },
   { label: "dyscalculia", terms: ["dyscalculia"] },
   { label: "speech, language and communication needs", terms: ["slcn", "speech and language", "speech language", "dld"] },
-  { label: "hearing impairment", terms: ["hearing impairment", "deaf", "hearing loss"] },
-  { label: "visual impairment", terms: ["visual impairment", "vision impairment", "blind"] },
+  { label: "hearing impairment", terms: ["hearing impairment", "hearing impaired", "hearing", "hard of hearing", "deaf", "deafness", "hearing loss"] },
+  { label: "visual impairment", terms: ["visual impairment", "visually impaired", "vision impairment", "sight loss", "blind", "blindness"] },
   { label: "Down syndrome", terms: ["down syndrome", "downs syndrome", "down s syndrome"] },
   { label: "Tourette syndrome", terms: ["tourette", "tourettes"] }
 ];

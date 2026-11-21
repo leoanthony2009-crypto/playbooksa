@@ -2254,8 +2254,24 @@ function Editable({
     contentEditable: true,
     suppressContentEditableWarning: true,
     spellCheck: false,
+    /* Enter finishes the edit. A browser would otherwise start a new line inside the text, and the
+       two lines were then saved run together with no space between them. */
+    onKeyDown: e => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        e.target.blur();
+      }
+    },
+    /* pasted text goes in as plain text on one line */
+    onPaste: e => {
+      const t = (e.clipboardData && e.clipboardData.getData("text/plain")) || "";
+      e.preventDefault();
+      document.execCommand("insertText", false, t.replace(/\s*[\r\n]+\s*/g, " "));
+    },
     onBlur: e => {
-      const t = e.target.textContent.replace(/\s+\n/g, "\n").trim();
+      /* innerText keeps line breaks that textContent drops; each becomes one space */
+      const raw = typeof e.target.innerText === "string" ? e.target.innerText : e.target.textContent;
+      const t = raw.replace(/\s*[\r\n]+\s*/g, " ").replace(/\u00a0/g, " ").replace(/ {2,}/g, " ").trim();
       if (t !== value) ctx.edit(path, t);
     },
     dangerouslySetInnerHTML: {
@@ -2289,6 +2305,9 @@ function EList({
     title: "Remove",
     onMouseDown: e => {
       e.preventDefault();
+      /* text still being typed in another item is saved first, so removing this one does not lose it */
+      const a = document.activeElement;
+      if (a && a.isContentEditable) a.blur();
       ctx.listOp(path, "remove", i);
     }
   }, React.createElement(Icon, {

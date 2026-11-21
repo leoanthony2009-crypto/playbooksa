@@ -42,9 +42,9 @@ window.PB = {
        for guidance written for a named need */
     inclusionNote: "These are general adaptations for any child who needs support. They are not specific to a named need such as autism, dyslexia or ADHD.",
     /* shown above step 1 of every strategy; leave empty ("") to hide it */
-    firstStepLabel: "Try this tomorrow",
+    firstStepLabel: "Start here",
     /* shown under "What excellent execution looks like" on every strategy; "" hides it */
-    coachingStepLabel: "In coaching, choose one of these as your next step.",
+    coachingStepLabel: "In coaching, the teacher picks one of these as the next step.",
     heroPhoto: "photos/hero-maths-lesson.jpg",
     heroPhotoAlt: "Children at St Anne's working at their desks during a maths lesson",
   },
@@ -178,8 +178,8 @@ window.PB = {
      Edit mode on the home page to add/remove focus strategies. */
   termFocus: {
     term: "Autumn 2 · 2026–27",
-    note: "Our whole-school CPD focus this half term. Try these in your classroom, note the impact on learning, and bring your reflections to phase meetings and your PD conversation.",
-    strategies: ["modelling", "targeted-questioning"],
+    note: "Our whole-school focus this half term: one strategy, worked on in coaching pairs. Try it in your classroom, note the impact on learning, and bring your reflections to your coaching conversation and phase meetings.",
+    strategies: ["modelling"],
   },
 
   /* ------------------------------------------------------ CLASSROOM MEDIA

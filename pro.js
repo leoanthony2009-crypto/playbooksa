@@ -141,7 +141,7 @@ function readImageAsDataURL(file, maxDim, cb) {
     const img = new Image();
     img.onload = () => {
       const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-      if (scale === 1 && file.size < 400_000) {
+      if (scale === 1 && file.size < 280_000) {
         cb(fr.result);
         return;
       }
@@ -150,7 +150,16 @@ function readImageAsDataURL(file, maxDim, cb) {
       c.height = Math.round(img.height * scale);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       const keepAlpha = file.type === "image/png" && maxDim <= 512;
-      cb(keepAlpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", .82));
+      if (keepAlpha) { cb(c.toDataURL("image/png")); return; }
+      /* Photographs are saved in this browser, which has room for only a few megabytes in all.
+         Keep each one under about 300 KB: lower the quality first, then the size. */
+      const LIMIT = 400000;                       /* characters of data URL, about 300 KB of picture */
+      let out = c.toDataURL("image/jpeg", .82), q = .82, w = c.width, h = c.height;
+      while (out.length > LIMIT && (q > .5 || Math.max(w, h) > 480)) {
+        if (q > .5) q -= .1; else { w = Math.round(w * .8); h = Math.round(h * .8); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); }
+        out = c.toDataURL("image/jpeg", q);
+      }
+      cb(out);
     };
     img.src = fr.result;
   };

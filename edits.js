@@ -14,6 +14,12 @@
      strategies-/<id>          a published strategy removed on this device
      <section>/<key>           one key of an object section (meta, termFocus, coaching ...)
      <section>                 a section that is a list or a single value
+     <list>#<id>/<field>       one field of one item in a list whose items have ids
+                               (research, phases, preconditions/groups)
+     <list>#+/<id>, <list>#-/<id>, <list>#order
+                               an item added or removed, or the order changed
+   Lists of that kind are tracked item by item so that a correction St Anne's publishes
+   to one item still reaches a device that has edited a different item.
 
    One-time conversion of an old full copy (`pbpro-content-v1`):
      * the old copy is left exactly where it is, as the backup;
@@ -55,9 +61,47 @@ function strategyIds(content) {
   return ((content && content.strategies) || []).filter(s => s && typeof s.id === "string").map(s => s.id);
 }
 
-/* every unit of a content object: key -> value */
-function units(content) {
+/* a list that can be tracked item by item: every item is an object with its own id */
+function isIdList(v) {
+  return Array.isArray(v) && v.length > 0 && v.every(x => isObj(x) && typeof x.id === "string") &&
+    new Set(v.map(x => x.id)).size === v.length;
+}
+/* where such lists live: "research", "phases", "preconditions/groups" */
+function listPaths(content) {
+  const out = [];
+  Object.keys(content || {}).forEach(k => {
+    if (k === "strategies") return;
+    const v = content[k];
+    if (isIdList(v)) out.push(k);
+    else if (isObj(v)) Object.keys(v).forEach(sub => { if (isIdList(v[sub])) out.push(k + "/" + sub); });
+  });
+  return out;
+}
+function getAt(c, lp) {
+  const i = lp.indexOf("/");
+  if (i < 0) return c ? c[lp] : undefined;
+  const sec = c ? c[lp.slice(0, i)] : undefined;
+  return isObj(sec) ? sec[lp.slice(i + 1)] : undefined;
+}
+function setAt(c, lp, v) {
+  const i = lp.indexOf("/");
+  if (i < 0) { c[lp] = v; return; }
+  const sec = lp.slice(0, i);
+  if (!isObj(c[sec])) c[sec] = {};
+  c[sec][lp.slice(i + 1)] = v;
+}
+const idsOf = list => (Array.isArray(list) ? list.filter(x => isObj(x) && typeof x.id === "string").map(x => x.id) : []);
+
+/* every unit of a content object: key -> value.
+   `lists` says which lists are tracked item by item (default: the content's own lists with ids). */
+function units(content, lists) {
   const U = {};
+  lists = lists || listPaths(content);
+  const put = (key, v) => {
+    if (lists.indexOf(key) >= 0 && isIdList(v)) {
+      v.forEach(it => Object.keys(it).forEach(f => { if (f !== "id") U[key + "#" + it.id + "/" + f] = it[f]; }));
+    } else U[key] = v;
+  };
   Object.keys(content || {}).forEach(k => {
     const v = content[k];
     if (k === "strategies" && Array.isArray(v)) {
@@ -66,8 +110,8 @@ function units(content) {
         Object.keys(s).forEach(f => { if (f !== "id") U["strategies/" + s.id + "/" + f] = s[f]; });
       });
     } else if (isObj(v)) {
-      Object.keys(v).forEach(sub => { U[k + "/" + sub] = v[sub]; });
-    } else U[k] = v;
+      Object.keys(v).forEach(sub => put(k + "/" + sub, v[sub]));
+    } else put(k, v);
   });
   return U;
 }
@@ -79,6 +123,15 @@ function parseKey(key) {
     const rest = key.slice(11), i = rest.lastIndexOf("/");
     return { kind: "field", id: rest.slice(0, i), field: rest.slice(i + 1) };
   }
+  const hsh = key.indexOf("#");
+  if (hsh > 0) {
+    const list = key.slice(0, hsh), rest = key.slice(hsh + 1), section = list.split("/")[0];
+    if (rest === "order") return { kind: "iorder", list, section };
+    if (rest.indexOf("+/") === 0) return { kind: "iadded", list, section, id: rest.slice(2) };
+    if (rest.indexOf("-/") === 0) return { kind: "iremoved", list, section, id: rest.slice(2) };
+    const j = rest.lastIndexOf("/");
+    return { kind: "ifield", list, section, id: rest.slice(0, j), field: rest.slice(j + 1) };
+  }
   const i = key.indexOf("/");
   return i < 0 ? { kind: "section", section: key } : { kind: "key", section: key.slice(0, i), sub: key.slice(i + 1) };
 }
@@ -86,16 +139,28 @@ function parseKey(key) {
 /* what differs in `current` from `published`: key -> value */
 function diff(current, published) {
   const out = {};
-  const cu = units(current), pu = units(published);
+  const lists = listPaths(published);
+  const cu = units(current, lists), pu = units(published, lists);
   const pIds = strategyIds(published), cIds = strategyIds(current);
   cIds.forEach(id => {
     if (pIds.indexOf(id) < 0) out["strategies+/" + id] = clone(current.strategies.find(s => s.id === id));
   });
   pIds.forEach(id => { if (cIds.indexOf(id) < 0) out["strategies-/" + id] = true; });
+  const pubIds = {};
+  lists.forEach(lp => {
+    const cl = getAt(current, lp), pi = idsOf(getAt(published, lp));
+    pubIds[lp] = pi;
+    if (!isIdList(cl)) return;                                     /* no longer a list of items: saved whole, below */
+    const ci = idsOf(cl);
+    ci.forEach(id => { if (pi.indexOf(id) < 0) out[lp + "#+/" + id] = clone(cl.find(x => x.id === id)); });
+    pi.forEach(id => { if (ci.indexOf(id) < 0) out[lp + "#-/" + id] = true; });
+    if (stable(ci.filter(id => pi.indexOf(id) >= 0)) !== stable(pi.filter(id => ci.indexOf(id) >= 0))) out[lp + "#order"] = ci;
+  });
   Object.keys(cu).forEach(key => {
     if (SKIP[key]) return;
     const p = parseKey(key);
     if (p.kind === "field" && pIds.indexOf(p.id) < 0) return;      /* covered by strategies+/ */
+    if (p.kind === "ifield" && (pubIds[p.list] || []).indexOf(p.id) < 0) return;   /* covered by <list>#+/ */
     if (stable(cu[key]) !== stable(pu[key])) out[key] = clone(cu[key]);
   });
   return out;
@@ -104,10 +169,22 @@ function diff(current, published) {
 /* published content with a set of units applied on top */
 function apply(published, unitMap) {
   const c = clone(published);
-  Object.keys(unitMap || {}).forEach(key => {
+  const keys = Object.keys(unitMap || {});
+  /* the order of a list is applied last, after its items have been added and removed */
+  keys.filter(k => !/#order$/.test(k)).concat(keys.filter(k => /#order$/.test(k))).forEach(key => {
     const entry = unitMap[key], value = clone(entry && entry.value);
     const p = parseKey(key);
-    if (p.kind === "added") {
+    if (p.list) {
+      const list = getAt(c, p.list);
+      if (!Array.isArray(list)) return;                             /* the list is no longer published in this form */
+      if (p.kind === "ifield") { const it = list.find(x => x && x.id === p.id); if (it) it[p.field] = value; }
+      else if (p.kind === "iadded") { if (value && typeof value.id === "string" && !list.some(x => x && x.id === value.id)) list.push(value); }
+      else if (p.kind === "iremoved") setAt(c, p.list, list.filter(x => !(x && x.id === p.id)));
+      else if (Array.isArray(value)) {
+        const first = value.map(id => list.find(x => x && x.id === id)).filter(Boolean);
+        setAt(c, p.list, first.concat(list.filter(x => first.indexOf(x) < 0)));     /* items published later go last */
+      }
+    } else if (p.kind === "added") {
       if (value && typeof value.id === "string" && !c.strategies.some(s => s.id === value.id)) c.strategies.push(value);
     } else if (p.kind === "removed") {
       c.strategies = c.strategies.filter(s => s.id !== p.id);
@@ -165,12 +242,28 @@ function classify(saved, published, history) {
    published, that device should go back to following the published playbook. Returns a new record
    when anything was dropped, otherwise the same one. */
 function prune(rec, published) {
-  const pu = units(published), pIds = strategyIds(published);
+  const pu = units(published), pIds = strategyIds(published), lists = listPaths(published);
   const keep = {}; let dropped = 0;
+  /* a list that an earlier version of this file saved whole is re-expressed item by item, so that
+     only the items this device really changed stay different from the published playbook */
+  const src = {};
   Object.keys(rec.units || {}).forEach(key => {
-    const u = rec.units[key], p = parseKey(key);
+    const u = rec.units[key];
+    if (lists.indexOf(key) >= 0 && isIdList(u.value)) {
+      const d = diff(apply(published, { [key]: u }), published);
+      Object.keys(d).forEach(k => { src[k] = { value: d[k], origin: u.origin, at: u.at, base: hashOf(pu[k]) }; });
+      dropped++;
+    } else src[key] = u;
+  });
+  Object.keys(src).forEach(key => {
+    const u = src[key], p = parseKey(key);
+    const pl = p.list ? getAt(published, p.list) : null, pli = idsOf(pl);
     let same;
     if (p.kind === "added") same = pIds.indexOf(p.id) >= 0 && stable(published.strategies.find(s => s.id === p.id)) === stable(u.value);
+    else if (p.kind === "iadded") same = pli.indexOf(p.id) >= 0 && stable(pl.find(x => x.id === p.id)) === stable(u.value);
+    else if (p.kind === "iremoved") same = pli.indexOf(p.id) < 0;
+    else if (p.kind === "iorder") same = !Array.isArray(u.value) || stable(u.value.filter(id => pli.indexOf(id) >= 0)) === stable(pli.filter(id => u.value.indexOf(id) >= 0));
+    else if (p.kind === "ifield" && pli.indexOf(p.id) < 0) same = false;       /* item not published now: keep */
     else if (p.kind === "removed") same = pIds.indexOf(p.id) < 0;
     else if (p.kind === "field" && pIds.indexOf(p.id) < 0) same = false;      /* strategy not published now: keep */
     else same = stable(pu[key]) === stable(u.value);
@@ -236,6 +329,16 @@ function label(key, published, unitMap) {
   if (p.kind === "field") { const s = find(p.id); return (s ? s.title : p.id) + " · " + (FIELD[p.field] || p.field); }
   if (p.kind === "added") { const v = unitMap && unitMap[key] && unitMap[key].value; return "Strategy added on this device · " + ((v && v.title) || p.id); }
   if (p.kind === "removed") { const s = find(p.id); return "Strategy removed on this device · " + (s ? s.title : p.id); }
+  if (p.list) {
+    const sec = SECTION[p.section] || p.section;
+    if (p.kind === "iorder") return sec + " · order of items";
+    const pubItem = (getAt(published, p.list) || []).find(x => x && x.id === p.id);
+    const v = unitMap && unitMap[key] && unitMap[key].value;
+    const name = (pubItem && (pubItem.name || pubItem.title || pubItem.label)) || (v && (v.name || v.title || v.label)) || p.id;
+    if (p.kind === "iadded") return sec + " · item added on this device · " + name;
+    if (p.kind === "iremoved") return sec + " · item removed on this device · " + name;
+    return sec + " · " + name + " · " + (FIELD[p.field] || p.field);
+  }
   if (p.kind === "key") return (SECTION[p.section] || p.section) + " · " + p.sub;
   return SECTION[p.section] || p.section;
 }
@@ -250,7 +353,7 @@ function preview(value) {
   return t.length > 160 ? t.slice(0, 157) + "…" : t;
 }
 
-const API = { EDITS_KEY, OLD_KEY, stable, hash, hashOf, units, diff, apply, record, classify, prune, load, readRecord, writeRecord, hasBackup, backupText, deleteBackup, label, preview, parseKey, strategyIds };
+const API = { EDITS_KEY, OLD_KEY, stable, hash, hashOf, units, listPaths, diff, apply, record, classify, prune, load, readRecord, writeRecord, hasBackup, backupText, deleteBackup, label, preview, parseKey, strategyIds };
 if (typeof module !== "undefined" && module.exports) module.exports = API;
 root.PBEdits = API;
 
@@ -316,13 +419,13 @@ function EditsReview() {
   const pubUnits = units(E.published);
   const row = key => {
     const u = U[key];
-    const moved = u.base && u.base !== hashOf(pubUnits[key]) && parseKey(key).kind !== "added" && parseKey(key).kind !== "removed";
+    const moved = u.base && u.base !== hashOf(pubUnits[key]) && ["added", "removed", "iadded", "iremoved", "iorder"].indexOf(parseKey(key).kind) < 0;
     return h("li", { key, className: "er-item" },
       h("div", { className: "er-head" },
         h("b", null, label(key, E.published, U)),
         h("span", { className: "er-tag" + (u.origin === "carried" ? " warn" : "") }, u.origin === "carried" ? "Carried over, not confirmed" : "Edited on this device")),
       h("div", { className: "er-val" }, h("span", { className: "er-k" }, "This device: "), preview(u.value) || "(empty)"),
-      parseKey(key).kind !== "added" && parseKey(key).kind !== "removed" && h("div", { className: "er-val pub" }, h("span", { className: "er-k" }, "Published: "), preview(pubUnits[key]) || "(empty)"),
+      ["added", "removed", "iadded", "iremoved", "iorder"].indexOf(parseKey(key).kind) < 0 && h("div", { className: "er-val pub" }, h("span", { className: "er-k" }, "Published: "), preview(pubUnits[key]) || "(empty)"),
       moved && h("div", { className: "er-note" }, "The published version of this item has changed since this device's change was made."),
       h("div", { className: "er-acts" },
         u.origin === "carried" && h("button", { className: "en-btn", onClick: () => E.confirm(key) }, "Keep this device's version"),

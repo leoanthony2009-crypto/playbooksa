@@ -2058,3 +2058,9 @@ button.sf-esc{cursor:pointer; font:inherit}
   .edits-notice.en-error{background:var(--danger-soft); border-bottom-color:#e6b9a9; color:var(--ink-900); font-weight:600}
   .edits-notice.en-error svg{color:var(--danger)}
 }
+
+/* ---- School decisions, 21 November 2026 ---- */
+@media screen{
+  .prog-pill{padding:10px 18px}
+  .meet-for{margin:0 0 10px; font-size:12.5px; line-height:1.45; color:var(--ink-500)}
+}

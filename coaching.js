@@ -50,13 +50,27 @@ function CoachingView() {
     h("div", { className: "dt-actions no-print" },
       K.pdf && h("a", { className: "act-btn primary", href: K.pdf, download: "" },
         h(window.Icon, { name: "download", size: 18 }), "Download the pack (PDF)"),
-      h("a", { className: "act-btn", href: "#coach-sheets" },
+      h("button", { className: "act-btn", onClick: () => window.scrollToId("coach-sheets") },
         h(window.Icon, { name: "print", size: 18 }), "Print a visit sheet")),
+
+    h("nav", { className: "dt-jump coach-jump no-print", "aria-label": "On this page" },
+      [["coach-half-term", "Half term"], ["coach-conversation", "Conversation"], ["coach-sheets", "Visit sheets"], ["coach-agreement", "Agreement"], ["coach-lead", "For the lead"]].map(([jid, label]) => h("button", {
+        key: jid,
+        className: "dt-jump-btn",
+        onClick: () => {
+          window.scrollToId(jid);
+          const t = document.getElementById(jid);
+          if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+        }
+      }, label))),
 
     h("p", { className: "coach-start" }, h("b", null, "Where to start. "), E({ tag: "span", value: K.start, path: ["coaching", "start"] })),
 
+    h("p", { className: "coach-plan no-print" }, "Your own goals and reflections are kept in ",
+      h("a", goLink(ctx, { view: "plan" }, "#/plan"), "My action plan"), ". It is separate from coaching."),
+
     /* the half term */
-    h("section", { className: "coach-sec" },
+    h("section", { id: "coach-half-term", className: "coach-sec" },
       h("h2", null, "The half term"),
       h("ol", { className: "coach-weeks" }, (K.weeks || []).map((w, i) =>
         h("li", { key: i, className: "coach-week" },
@@ -71,7 +85,7 @@ function CoachingView() {
       E({ className: "coach-again", tag: "p", value: K.again, path: ["coaching", "again"] })),
 
     /* what it is, who does what */
-    h("section", { className: "coach-sec" },
+    h("section", { id: "coach-what", className: "coach-sec" },
       h("h2", null, "What instructional coaching is"),
       E({ className: "coach-p", tag: "p", value: K.what, path: ["coaching", "what"] }),
       h("div", { className: "coach-two" },
@@ -83,7 +97,7 @@ function CoachingView() {
           h(window.Bullets, { items: K.time || [], path: ["coaching", "time"] })))),
 
     /* the conversation */
-    h("section", { className: "coach-sec" },
+    h("section", { id: "coach-conversation", className: "coach-sec" },
       h("h2", null, "The conversation: 15 minutes"),
       h("ol", { className: "coach-lines" }, (K.conversation || []).map((c, i) =>
         h("li", { key: i },
@@ -104,7 +118,7 @@ function CoachingView() {
               h("a", goLink(ctx, { view: "coachvisit", id: s.id }, "#/coaching/visit/" + s.id), s.title)))))))),
 
     /* agreement */
-    h("section", { className: "coach-sec" },
+    h("section", { id: "coach-agreement", className: "coach-sec" },
       h("h2", null, "The coaching agreement"),
       E({ className: "coach-p", tag: "p", value: K.agreementLead, path: ["coaching", "agreementLead"] }),
       h("ol", { className: "coach-terms" }, (K.agreement || []).map((t, i) =>
@@ -112,7 +126,7 @@ function CoachingView() {
       E({ className: "coach-note", tag: "p", value: K.agreementNote, path: ["coaching", "agreementNote"] })),
 
     /* research */
-    h("section", { className: "coach-sec" },
+    h("section", { id: "coach-research", className: "coach-sec" },
       h("h2", null, "What the research supports"),
       h(window.Bullets, { items: K.research || [], path: ["coaching", "research"] }),
       h("div", { className: "coach-two" },
@@ -125,7 +139,7 @@ function CoachingView() {
       E({ className: "coach-note", tag: "p", value: K.researchNote, path: ["coaching", "researchNote"] })),
 
     /* the lead */
-    h("section", { className: "coach-sec" },
+    h("section", { id: "coach-lead", className: "coach-sec" },
       h("h2", null, "For the playbook lead"),
       E({ className: "coach-p", tag: "p", value: K.leadIntro, path: ["coaching", "leadIntro"] }),
       h("dl", { className: "coach-dl" }, (K.leadWeeks || []).map((w, i) => [

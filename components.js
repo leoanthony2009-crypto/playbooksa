@@ -1477,7 +1477,11 @@ window.Icon = Icon;
     }), "Open my action plan", h(window.Icon, {
       name: "arrow-right",
       size: 14
-    }))), h("div", {
+    })), C.coaching && C.coaching.title && h("a", {
+      className: "tf-how no-print",
+      href: "#/coaching",
+      onClick: e => { e.preventDefault(); ctx.go({ view: "coaching" }); }
+    }, "How we work on this: coaching in pairs")), h("div", {
       className: "tf-strats"
     }, chosen.map(s => h("div", {
       key: s.id,
@@ -1713,12 +1717,6 @@ window.Icon = Icon;
       className: "qr-share"
     }, h("button", {
       className: "act-btn",
-      onClick: reset
-    }, h(window.Icon, {
-      name: "close",
-      size: 16
-    }), "Start a new plan"), h("button", {
-      className: "act-btn",
       onClick: emailPlan,
       title: "Opens an email with your plan as text \u2014 attach the saved PDF for the designed version"
     }, h(window.Icon, {
@@ -1732,7 +1730,12 @@ window.Icon = Icon;
       size: 18
     }), "Print / PDF"))), h("p", {
       className: "pb-hint no-print"
-    }, "To share as a PDF: press Print / PDF, choose \u2018Save as PDF\u2019 as the destination, then attach the saved file to an email. \u2018Email my plan\u2019 drafts the email for you with your plan as text."), h("div", {
+    }, "To share as a PDF: press Print / PDF, choose \u2018Save as PDF\u2019 as the destination, then attach the saved file to an email.", h("span", { className: "hint-more" }, " \u2018Email my plan\u2019 drafts the email for you with your plan as text.")), h("p", {
+      className: "ap-coach no-print"
+    }, "Working with a coaching partner this half term? ", h("a", {
+      href: "#/coaching",
+      onClick: e => { e.preventDefault(); ctx.go({ view: "coaching" }); }
+    }, (C.coaching && C.coaching.title) || "Instructional Coaching"), " sets out the visits and the conversation. This plan is for your own goals."), h("div", {
       className: "print-only print-header"
     }, h("div", {
       className: "ph-left"
@@ -1800,7 +1803,14 @@ window.Icon = Icon;
       value: (plan.rows[row.id] || {})[f] || "",
       onSave: saveField(row.id, f),
       small: f === "date"
-    }))))), evid.length > 0 && h("section", {
+    }))))), evid.length === 0 && h("section", {
+      className: "ap-evid ap-evid-empty no-print"
+    }, h("h3", null, h(window.Icon, {
+      name: "check-circle",
+      size: 18
+    }), "My classroom evidence"), h("p", {
+      className: "ap-evid-lead"
+    }, "Mark a strategy as tried, or add a reflection on its page, and it appears here.")), evid.length > 0 && h("section", {
       className: "ap-evid"
     }, h("h3", null, h(window.Icon, {
       name: "check-circle",
@@ -1810,6 +1820,11 @@ window.Icon = Icon;
     }, "Strategies you've tried, with your reflections \u2014 ready to bring to the conversation."), h("ul", null, evid.map(s => h("li", {
       key: s.id
     }, h("b", null, s.title), notes[s.id] ? h("span", null, " \u2014 " + notes[s.id]) : h("em", null, " \u2014 tried; add a reflection on the strategy page."))))), D.sourceNote && h("p", {
+      className: "ap-reset no-print"
+    }, h("button", {
+      className: "ap-reset-btn",
+      onClick: reset
+    }, "Start a new plan"), " This clears every box on this page."), h("p", {
       className: "ap-cite"
     }, "Template adapted from the ", h("a", {
       href: D.sourceUrl,
@@ -2392,7 +2407,6 @@ function TopBar() {
     onClick: () => ctx.go({
       view: "plan"
     }),
-    "aria-label": "My action plan",
     title: "My professional development action plan"
   }, React.createElement(Icon, {
     name: "list",
@@ -2400,9 +2414,8 @@ function TopBar() {
   }), React.createElement("span", {
     className: "lbl"
   }, "My action plan"), React.createElement("span", {
-    className: "lbl-short",
-    "aria-hidden": "true"
-  }, "Plan")), React.createElement("button", {
+    className: "lbl-short"
+  }, "My plan")), React.createElement("button", {
     className: "tb-search",
     onClick: () => ctx.setSearch(true),
     title: "Search (press /)",
@@ -2493,6 +2506,11 @@ function Footer() {
           "aria-pressed": !!ctx.editMode
         }, ctx.editMode ? "Finish editing" : "Edit this playbook"),
         h("button", { className: "f-link f-setup", onClick: ctx.openSetup }, "School setup"),
+        C.coaching && C.coaching.title && h("a", {
+          className: "f-link f-coach",
+          href: "#/coaching",
+          onClick: e => { e.preventDefault(); ctx.go({ view: "coaching" }); }
+        }, "Running the coaching half term"),
         h("div", { className: "f-line f-small" }, "Edits stay on this device until the content file is exported and published.")),
       h("div", { className: "f-col f-data" },
         h("div", { className: "f-h" }, "Your data on this device"),
@@ -2956,7 +2974,7 @@ window.FoundationsView = FoundationsView;
 function ResearchView() {
   const ctx = useCtx();
   const C = ctx.content;
-  const stratsUsing = rid => C.strategies.filter(s => (s.research || []).includes(rid));
+  const stratsUsing = rid => C.strategies.filter(s => !s.hidden && (s.research || []).includes(rid));
   return React.createElement("div", {
     className: "page view-enter"
   }, React.createElement("a", {
@@ -3144,7 +3162,7 @@ const {
   useEffect
 } = React;
 function useIsPhone() {
-  const q = "(max-width: 560px)";
+  const q = "(max-width: 880px)";   /* phones and tablets held upright */
   const get = () => !!(window.matchMedia && window.matchMedia(q).matches);
   const [v, setV] = React.useState(get);
   useEffect(() => {
@@ -3279,6 +3297,9 @@ function StrategyDetail({
     onClick: e => {
       e.preventDefault();
       ctx.go({ view: "home" });
+      /* return to the phase this strategy belongs to, not the top of the home page */
+      const pid = s.phase;
+      setTimeout(() => { try { scrollToId("phase-" + pid); } catch (err) {} }, 120);
     }
   }, React.createElement(Icon, {
     name: "arrow-left",
@@ -3489,6 +3510,7 @@ function StrategyDetail({
     variant: ""
   }));
   const pExcellent = hasList("excellent") && React.createElement(Block, {
+    lead: C.meta.coachingStepLabel && !s.draft ? React.createElement("p", { className: "coach-step-label no-print" }, C.meta.coachingStepLabel) : null,
     variant: "excellent",
     icon: "praise",
     title: "What excellent execution looks like",
@@ -3611,13 +3633,16 @@ function StrategyDetail({
       if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
     }
   }, label)));
-  const mainParts = isPhone
-    ? [pPrintHead, pBack, pHead, pActionsPhone, pJump, pDraft, pPurpose, pSteps, pPhoto, pExcellent, pErrors, pInclusion, pLeaders, pUse, pRoutines, pNav, pJournal, pPrintFoot]
-    : [pPrintHead, pBack, pHead, pPhoto, pActionsWide, pJournal, pDraft, pPurpose, pUse, pSteps, pGrid, pErrors, pLeaders, pInclusion, pNav, pPrintFoot];
+  /* Every part has a key, so that when the layout changes (a phone is turned on its side) React
+     moves the parts and keeps what is in them, such as a reflection being typed. */
+  const order = isPhone
+    ? [["ph", pPrintHead], ["back", pBack], ["head", pHead], ["acts-p", pActionsPhone], ["jump", pJump], ["draft", pDraft], ["purpose", pPurpose], ["steps", pSteps], ["photo", pPhoto], ["exc", pExcellent], ["err", pErrors], ["inc", pInclusion], ["lead", pLeaders], ["use", pUse], ["rout", pRoutines], ["nav", pNav], ["journal", pJournal], ["pf", pPrintFoot]]
+    : [["ph", pPrintHead], ["back", pBack], ["head", pHead], ["photo", pPhoto], ["acts-w", pActionsWide], ["journal", pJournal], ["draft", pDraft], ["purpose", pPurpose], ["use", pUse], ["steps", pSteps], ["grid", pGrid], ["err", pErrors], ["lead", pLeaders], ["inc", pInclusion], ["nav", pNav], ["pf", pPrintFoot]];
+  const mainParts = order.filter(([, el]) => el).map(([k, el]) => React.cloneElement(el, { key: k }));
   return React.createElement("div", {
     className: "detail view-enter",
     style: phaseVars(s.phase)
-  }, React.createElement("div", null, ...mainParts), /* sidebar */
+  }, React.createElement("div", null, mainParts), /* sidebar */
   React.createElement("aside", {
     className: "dt-side no-print"
   }, hasList("inclusion") && React.createElement("div", {
@@ -3754,7 +3779,9 @@ function QRCard({
   const C = ctx.content;
   const phase = C.phases.find(p => p.id === s.phase);
   const evidence = (s.research || []).map(rid => C.research.find(r => r.id === rid)).filter(Boolean);
-  const Col = (title, icon, items, ord) => items && items.length ? React.createElement("div", {
+  /* ord: numbered. tick: numbered to match the coaching visit sheet, with a box to mark the chosen step.
+     note: a line of small print under the list. */
+  const Col = (title, icon, items, ord, opts) => items && items.length ? React.createElement("div", {
     className: "qr-col"
   }, React.createElement("div", {
     className: "qr-col-h"
@@ -3762,10 +3789,15 @@ function QRCard({
     name: icon,
     size: 16
   }), title), React.createElement(ord ? "ol" : "ul", {
-    className: "qr-list" + (ord ? " ord" : "")
+    className: "qr-list" + (ord ? " ord" : "") + (opts && opts.tick ? " tick" : "")
   }, items.map((it, i) => React.createElement("li", {
     key: i
-  }, it)))) : null;
+  }, it, opts && opts.tick && React.createElement("span", {
+    className: "qr-tick",
+    "aria-hidden": "true"
+  })))), opts && opts.note && React.createElement("p", {
+    className: "qr-note"
+  }, opts.note)) : null;
   return React.createElement("article", {
     className: "qr-card"
   }, React.createElement("header", {
@@ -3787,7 +3819,7 @@ function QRCard({
     className: "qr-purpose text-pretty"
   }, s.purpose), React.createElement("div", {
     className: "qr-grid"
-  }, Col("When to use it", "eye", s.useWhen), Col("Teacher steps", "steps", s.steps, true), Col("Routines for children", "active-listening", s.routines), Col("Excellent execution", "praise", s.excellent), Col("Common errors", "warn", s.errors), Col("Inclusion \u00b7 SEND", "inclusion", s.inclusion)), C.dialogue && C.dialogue.sections && C.dialogue.sections[s.phase] && React.createElement("div", {
+  }, Col("When to use it", "eye", s.useWhen), Col("Teacher steps", "steps", s.steps, true), Col("Routines for children", "active-listening", s.routines), Col("Excellent execution", "praise", s.excellent, true, { tick: true }), Col("Common errors", "warn", s.errors), Col("Inclusion \u00b7 SEND", "inclusion", s.inclusion, false, { note: C.meta.inclusionNote })), C.dialogue && C.dialogue.sections && C.dialogue.sections[s.phase] && React.createElement("div", {
     className: "qr-dialogue"
   }, React.createElement("div", {
     className: "qr-dlg-h"

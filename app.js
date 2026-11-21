@@ -20,7 +20,7 @@ const LS = {
 function validContent(c) {
   return !!(c && typeof c === "object" && c.meta && typeof c.meta === "object" && Array.isArray(c.strategies) && c.strategies.length && Array.isArray(c.phases) && c.phases.length && c.strategies.every(s => s && typeof s.id === "string" && typeof s.title === "string") && (!c.research || Array.isArray(c.research)) && (!c.preconditions || Array.isArray(c.preconditions.groups)));
 }
-function ensurePro(c) {
+function ensurePro(c, legacy) {
   const m = c.meta || {};
   m.logo = m.logo || "icons/shield.png";
   m.brand = m.brand || "#16633b";
@@ -31,7 +31,7 @@ function ensurePro(c) {
   if (!c.dialogue && window.PB && window.PB.dialogue) c.dialogue = JSON.parse(JSON.stringify(window.PB.dialogue));
   if (!c.termFocus && window.PB && window.PB.termFocus) c.termFocus = JSON.parse(JSON.stringify(window.PB.termFocus));
   /* Roll forward the old Autumn 1 default focus (saved on devices before the Autumn 2 update) */
-  if (c.termFocus && window.PB && window.PB.termFocus && /^Autumn 1\b/.test(c.termFocus.term || "") && (c.termFocus.strategies || []).join(",") === "cold-calling,mini-whiteboards") c.termFocus = JSON.parse(JSON.stringify(window.PB.termFocus));
+  if (legacy && c.termFocus && window.PB && window.PB.termFocus && /^Autumn 1\b/.test(c.termFocus.term || "") && (c.termFocus.strategies || []).join(",") === "cold-calling,mini-whiteboards") c.termFocus = JSON.parse(JSON.stringify(window.PB.termFocus));
   if (!c.researchMedia && window.PB && window.PB.researchMedia) c.researchMedia = JSON.parse(JSON.stringify(window.PB.researchMedia));
   /* coaching section added after 3.0 shipped: give it to devices holding saved 3.0 content */
   if (!c.coaching && window.PB && window.PB.coaching) c.coaching = JSON.parse(JSON.stringify(window.PB.coaching));
@@ -381,9 +381,14 @@ function App() {
   /* The published playbook (content.js) is always the base. This device's own changes, if any,
      are applied on top of it (edits.js). An old full saved copy is converted once and kept as a backup. */
   const published = useMemo(() => ensurePro(deepClone(window.PB)), []);
+  const [saveError, setSaveError] = useState(false);
   const [editsRec, setEditsRec] = useState(() => {
     try {
-      return window.PBEdits.load({ published, history: window.PB_HISTORY, valid: validContent, prepare: c => ensurePro(c) });
+      let rec = window.PBEdits.load({ published, history: window.PB_HISTORY, valid: validContent, prepare: c => ensurePro(c, true) });
+      /* a change that now equals the published playbook is no longer a change */
+      const pruned = window.PBEdits.prune(rec, published);
+      if (pruned !== rec) { rec = pruned; window.PBEdits.writeRecord(rec); }
+      return rec;
     } catch (e) {
       return { v: 1, units: {} };
     }
@@ -468,19 +473,46 @@ function App() {
     if (location.hash !== hash) location.hash = hash;else setRoute(r);
     window.scrollTo(0, 0);
   };
+  /* Latest values, readable from handlers that were created on an earlier render (a photograph
+     that finishes loading after another edit must build on that edit, not overwrite it). */
+  const contentRef = useRef(content);
+  const recRef = useRef(editsRec);
   const saveRec = rec => {
+    recRef.current = rec;
     setEditsRec(rec);
-    window.PBEdits.writeRecord(rec);
+    /* tell the user if the browser refused to store it (storage full, or blocked) */
+    setSaveError(!window.PBEdits.writeRecord(rec));
   };
   const persist = c => {
     if (viewPublished) return;
+    contentRef.current = c;
     setContent(c);
     try {
-      saveRec(window.PBEdits.record(c, published, editsRec));
-    } catch (e) {}
+      saveRec(window.PBEdits.record(c, published, recRef.current));
+    } catch (e) {
+      setSaveError(true);
+    }
   };
-  const edit = (path, value) => persist(setByPath(content, path, value));
-  const listOp = (path, op, index) => persist(listChange(content, path, op, index));
+  useEffect(() => {
+    /* a conversion that could not be stored (very large old copy) must say so, not pretend */
+    const m = editsRec.migration;
+    if ((m || Object.keys(editsRec.units).length) && !window.PBEdits.readRecord()) setSaveError(true);
+    /* another tab edited: follow it, so that two tabs do not overwrite each other */
+    const onStorage = e => {
+      if (e.key !== window.PBEdits.EDITS_KEY) return;
+      const rec = window.PBEdits.readRecord() || { v: 1, units: {} };
+      recRef.current = rec;
+      setEditsRec(rec);
+      try {
+        const c = ensurePro(window.PBEdits.apply(published, rec.units));
+        if (validContent(c)) { contentRef.current = c; setContent(c); }
+      } catch (err) {}
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+  const edit = (path, value) => persist(setByPath(contentRef.current, path, value));
+  const listOp = (path, op, index) => persist(listChange(contentRef.current, path, op, index));
   const toggleTried = id => {
     const n = {
       ...tried
@@ -504,24 +536,26 @@ function App() {
   const toggleEdit = () => { setViewPublished(false); setEditMode(m => !m); };
   const resetContent = () => {
     if (confirm("Discard every change made on this device and show the published playbook?" + (hasBackup ? "\n\nThe backup of the earlier saved copy is kept." : ""))) {
-      saveRec(Object.assign({}, editsRec, { v: 1, units: {} }));
-      setContent(deepClone(published));
+      saveRec(Object.assign({}, recRef.current, { v: 1, units: {} }));
+      contentRef.current = deepClone(published);
+      setContent(contentRef.current);
       setViewPublished(false);
       setReviewOpen(false);
     }
   };
   const changeUnits = fn => {
-    const u = Object.assign({}, editsRec.units);
+    const u = Object.assign({}, recRef.current.units);
     fn(u);
-    const rec = Object.assign({}, editsRec, { units: u });
+    const rec = Object.assign({}, recRef.current, { units: u });
     saveRec(rec);
     try {
       const c = ensurePro(window.PBEdits.apply(published, u));
-      if (validContent(c)) setContent(c);
+      if (validContent(c)) { contentRef.current = c; setContent(c); }
     } catch (e) {}
   };
   const edits = {
     record: editsRec,
+    saveError,
     published,
     viewPublished,
     reviewOpen,
@@ -562,7 +596,7 @@ function App() {
   };
   const openSetup = () => setSetupOpen(true);
   const applySetup = (d, opts) => {
-    const c = deepClone(content);
+    const c = deepClone(contentRef.current);
     c.meta.school = d.school;
     c.meta.motto = d.motto;
     c.meta.logo = d.logo;
@@ -579,7 +613,7 @@ function App() {
     persist(c);
   };
   const addStrategy = phase => {
-    const c = deepClone(content);
+    const c = deepClone(contentRef.current);
     const s = window.newStrategyTemplate(phase);
     c.strategies.push(s);
     persist(c);
@@ -645,7 +679,7 @@ function App() {
     style: {
       outline: "none"
     }
-  }, view), showFooter && React.createElement(Footer), React.createElement(window.ReviewTab), search && React.createElement(SearchOverlay), window.EditsReview && React.createElement(window.EditsReview), React.createElement("div", {
+  }, view), showFooter && React.createElement(Footer), React.createElement(window.ReviewTab), search && React.createElement(SearchOverlay), window.EditsReview && React.createElement(window.EditsReview), setupOpen && window.SetupSheet && React.createElement(window.SetupSheet, { onClose: () => setSetupOpen(false) }), React.createElement("div", {
     id: "pb-live",
     className: "sr-only",
     "aria-live": "polite",

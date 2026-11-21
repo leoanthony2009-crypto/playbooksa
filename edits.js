@@ -161,13 +161,34 @@ function classify(saved, published, history) {
   return { carried, refreshed };
 }
 
+/* Drop changes that now equal the published content: once a device's edit has been exported and
+   published, that device should go back to following the published playbook. Returns a new record
+   when anything was dropped, otherwise the same one. */
+function prune(rec, published) {
+  const pu = units(published), pIds = strategyIds(published);
+  const keep = {}; let dropped = 0;
+  Object.keys(rec.units || {}).forEach(key => {
+    const u = rec.units[key], p = parseKey(key);
+    let same;
+    if (p.kind === "added") same = pIds.indexOf(p.id) >= 0 && stable(published.strategies.find(s => s.id === p.id)) === stable(u.value);
+    else if (p.kind === "removed") same = pIds.indexOf(p.id) < 0;
+    else if (p.kind === "field" && pIds.indexOf(p.id) < 0) same = false;      /* strategy not published now: keep */
+    else same = stable(pu[key]) === stable(u.value);
+    if (same) dropped++; else keep[key] = u;
+  });
+  return dropped ? Object.assign({}, rec, { units: keep }) : rec;
+}
+
 /* ---- storage ---------------------------------------------------------------------------- */
 function storage() { try { return root.localStorage || null; } catch (e) { return null; } }
 function readRecord() {
   const ls = storage(); if (!ls) return null;
   try {
     const r = JSON.parse(ls.getItem(EDITS_KEY) || "null");
-    return r && isObj(r) && isObj(r.units) ? r : null;
+    if (!r || !isObj(r) || !isObj(r.units)) return null;
+    /* drop anything that is not a well-formed change, so a damaged record cannot break the page */
+    Object.keys(r.units).forEach(k => { const u = r.units[k]; if (!isObj(u) || !("value" in u) || u.value === undefined) delete r.units[k]; });
+    return r;
   } catch (e) { return null; }
 }
 function writeRecord(rec) {
@@ -229,7 +250,7 @@ function preview(value) {
   return t.length > 160 ? t.slice(0, 157) + "…" : t;
 }
 
-const API = { EDITS_KEY, OLD_KEY, stable, hash, hashOf, units, diff, apply, record, classify, load, readRecord, writeRecord, hasBackup, backupText, deleteBackup, label, preview, parseKey, strategyIds };
+const API = { EDITS_KEY, OLD_KEY, stable, hash, hashOf, units, diff, apply, record, classify, prune, load, readRecord, writeRecord, hasBackup, backupText, deleteBackup, label, preview, parseKey, strategyIds };
 if (typeof module !== "undefined" && module.exports) module.exports = API;
 root.PBEdits = API;
 
@@ -250,15 +271,16 @@ function EditsNotice() {
   const carried = Object.keys(E.record.units).filter(k => E.record.units[k].origin === "carried").length;
   const m = E.record.migration;
   const setAside = !!(m && m.setAside && E.hasBackup);
-  if (!n && !setAside && !E.viewPublished) return null;
+  if (!n && !setAside && !E.viewPublished && !E.saveError) return null;
   let text;
   if (E.viewPublished) text = "You are viewing the published playbook. This device's " + (n === 1 ? "change is" : n + " changes are") + " not shown.";
   else if (setAside && !n) text = "Edits saved on this device by an earlier version could not be carried over. They are kept as a backup.";
   else if (carried) text = "This device shows " + (n === 1 ? "1 change" : n + " changes") + " that only this device has. " + (carried === 1 ? "1 was" : carried + " were") + " carried over from before an update and " + (carried === 1 ? "has" : "have") + " not been confirmed.";
   else text = "This device shows " + (n === 1 ? "1 edited item" : n + " edited items") + ". Other devices show the published playbook.";
-  return h("div", { className: "edits-notice no-print", role: "status" },
+  if (E.saveError) text = "Changes on this device could not be saved: the browser's storage is full or switched off. They will be lost when this page closes. Large photographs are the usual cause. Export the content file now to keep your work.";
+  return h("div", { className: "edits-notice no-print" + (E.saveError ? " en-error" : ""), role: E.saveError ? "alert" : "status" },
     h("div", { className: "wrap2" },
-      h(root.Icon, { name: "edit", size: 16 }),
+      h(root.Icon, { name: E.saveError ? "warn" : "edit", size: 16 }),
       h("span", { className: "en-text" }, text),
       h("button", { className: "en-btn", onClick: E.openReview }, carried ? "Review changes" : "Details"),
       n > 0 && h("button", { className: "en-btn ghost", onClick: E.togglePublished, "aria-pressed": !!E.viewPublished },

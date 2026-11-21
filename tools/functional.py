@@ -401,6 +401,80 @@ try:
     d=page.evaluate("()=>{const t=s=>{const e=document.querySelector(s);return e?Math.round(e.getBoundingClientRect().top+scrollY):null};return {photo:t('.dt-photo'),acts:document.querySelectorAll('.dt-actions .act-btn').length,journal:t('.journal'),purpose:t('#sec-purpose'),use:t('#sec-use'),steps:t('#sec-steps'),grid:document.querySelectorAll('.block-grid > section').length,sidenav:document.querySelectorAll('.side-nav a').length,send:document.querySelectorAll('.send-card').length,jump:document.querySelectorAll('.dt-jump').length,fold:document.querySelectorAll('.block-toggle').length,label:document.querySelectorAll('.first-step-label').length}}")
     ok("desktop strategy page keeps its order and columns; only the step-1 label is new", d["photo"]<d["purpose"] and d["acts"]==4 and d["journal"]<d["purpose"]<d["use"]<d["steps"] and d["grid"]==2 and d["sidenav"]>=5 and d["send"]==1 and d["jump"]==0 and d["fold"]==0 and d["label"]==1, d)
     ok("Batch 2 desktop run: no console or page errors", not errs, errs[:3]); c1.close()
+    # =====================================================================================
+    # Council review, 21 November 2026
+    # =====================================================================================
+    SEEDREC=lambda units: "()=>localStorage.setItem('pbpro-edits-v1',JSON.stringify({v:1,units:"+json.dumps(units)+"}))"
+    U1=lambda v: {"value":v,"origin":"edit","at":"2026-11-21T00:00:00Z"}
+    # a failed save is reported, not hidden
+    c1,page,errs,fails,hosts=ctx_with(b); page.add_init_script("(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='pbpro-edits-v1')throw new DOMException('full','QuotaExceededError');return o.call(this,k,v)}})()")
+    nav(page,"#/",700); page.evaluate(GATE); page.reload(); page.wait_for_timeout(700); nav(page,"#/strategy/mini-whiteboards",600)
+    page.evaluate("()=>window.scrollTo(0,document.body.scrollHeight)"); page.click(".footer .f-edit"); page.wait_for_timeout(400)
+    el=page.locator("main [contenteditable='true']").first; el.click(); page.keyboard.press("End"); page.keyboard.type(" QQ"); page.keyboard.press("Tab"); page.wait_for_timeout(400)
+    ok("when the browser cannot store an edit, the page says so", page.locator(".edits-notice.en-error[role='alert']").count()==1 and "could not be saved" in page.locator(".edits-notice").inner_text()); c1.close()
+    # an edit that has since been published stops counting as a device change
+    c1,page,errs=fresh(); pubsum=page.evaluate("()=>window.PB.strategies[0].summary")
+    page.evaluate(SEEDREC({"strategies/modelling/summary":U1(pubsum),"strategies/modelling/title":U1("Device title")})); page.reload(); page.wait_for_timeout(800)
+    rec=json.loads(LSJ(page,"pbpro-edits-v1"))
+    ok("a device change that now equals the published text is dropped; a real one is kept", list(rec["units"].keys())==["strategies/modelling/title"] and "1 edited item" in page.locator(".edits-notice").inner_text(), list(rec["units"].keys()))
+    # a damaged record cannot break the page
+    page.evaluate("()=>localStorage.setItem('pbpro-edits-v1',JSON.stringify({v:1,units:{research:null,'strategies/modelling/title':{origin:'edit'},'meta/school':'x'}}))"); page.reload(); page.wait_for_timeout(800)
+    ok("a damaged change record is ignored and the playbook still opens", page.locator("main h1").count()>=1 and page.locator(".boot-card").count()==0 and not errs, errs[:2])
+    # a term-focus edit is not replaced by the old roll-forward rule
+    page.evaluate(SEEDREC({"termFocus/term":U1("Autumn 1 · 2027–28"),"termFocus/strategies":U1(["cold-calling","mini-whiteboards"])})); page.reload(); page.wait_for_timeout(800)
+    ok("a device's term-focus edit is shown as edited", "Autumn 1" in page.locator(".tf-term").inner_text() and page.locator(".tf-chip").count()==2 and "Cold Calling" in page.locator(".tf-strats").inner_text())
+    # a hidden strategy is not linked from the research page
+    page.evaluate(SEEDREC({"strategies/modelling/hidden":U1(True)})); page.reload(); page.wait_for_timeout(700); nav(page,"#/research",600)
+    ok("a hidden strategy is not linked from the research page", page.locator(".rc-tag:has-text('Modelling')").count()==0 and page.locator(".rc-tag").count()>10)
+    page.evaluate("()=>localStorage.removeItem('pbpro-edits-v1')"); page.reload(); page.wait_for_timeout(600)
+    # two tabs stay in step
+    page2=c1.new_page(); page2.goto(U+"#/"); page2.wait_for_timeout(900)
+    nav(page,"#/strategy/mini-whiteboards",600); page.evaluate("()=>window.scrollTo(0,document.body.scrollHeight)"); page.click(".footer .f-edit"); page.wait_for_timeout(400)
+    el=page.locator("main [contenteditable='true']").first; el.click(); page.keyboard.press("End"); page.keyboard.type(" TABA"); page.keyboard.press("Tab"); page.wait_for_timeout(500)
+    ok("an edit in one tab reaches another open tab", page2.locator(".edits-notice").count()==1 and "1 edited item" in page2.locator(".edits-notice").inner_text())
+    page2.close(); page.click(".edit-banner .eb-btn:has-text('Done')")
+    page.once("dialog", lambda dl: dl.accept()); page.click(".edits-notice button:has-text('Reset')"); page.wait_for_timeout(300)
+    # School setup opens from the footer
+    page.evaluate("()=>window.scrollTo(0,document.body.scrollHeight)"); page.click(".footer .f-setup"); page.wait_for_timeout(400)
+    ok("'School setup' in the footer opens the setup panel", page.locator(".setup-ov").count()==1 and page.locator(".setup-ov input").count()>=2)
+    if axe_path:
+        page.add_script_tag(path=str(axe_path)); v=page.evaluate(AXE); ok("axe-core: no violations with the setup panel open", not v, v[:3])
+    page.keyboard.press("Escape"); page.wait_for_timeout(200); ok("the setup panel closes on Escape", page.locator(".setup-ov").count()==0)
+    # back to journey returns to the strategy's phase
+    nav(page,"#/strategy/low-stakes-quizzes",600); page.click(".dt-back"); page.wait_for_timeout(700)
+    ok("'Back to journey' returns to the strategy's phase, not the top of the page", page.url.endswith("#/") and page.evaluate("()=>{const r=document.getElementById('phase-you-do').getBoundingClientRect();return r.top>-10&&r.top<200}"))
+    # action plan
+    nav(page,"#/plan",600)
+    ok("action plan: 'Start a new plan' has moved from the toolbar to the foot of the page", page.locator(".qr-toolbar button:has-text('Start a new plan')").count()==0 and page.locator(".ap-reset-btn").count()==1 and page.evaluate(TOP,".ap-reset")>page.evaluate(TOP,".ap-row"))
+    ok("action plan: an empty plan explains where classroom evidence comes from", "appears here" in page.locator(".ap-evid-empty").inner_text())
+    ok("action plan: typing boxes are 16px, so phones do not zoom", page.evaluate("()=>getComputedStyle(document.querySelector('.ap-box')).fontSize")=="16px")
+    page.click(".ap-coach a"); page.wait_for_timeout(500); ok("action plan links to the coaching page", page.url.endswith("#/coaching"))
+    ok("coaching page: jump row, a green main button and a link back to the plan", page.locator(".coach-jump .dt-jump-btn").count()==5 and page.evaluate("()=>getComputedStyle(document.querySelector('.coach .act-btn.primary')).backgroundColor")=="rgb(22, 99, 59)" and page.locator(".coach-plan a").count()==1)
+    page.click(".coach-jump .dt-jump-btn:has-text('For the lead')"); page.wait_for_timeout(400)
+    ok("coaching page: the jump row reaches 'For the playbook lead'", page.evaluate("()=>{const r=document.getElementById('coach-lead').getBoundingClientRect();return r.top>-10&&r.top<200}"))
+    nav(page,"#/",500); ok("term focus links to how the school works on it", page.locator(".tf-how").count()==1); page.click(".tf-how"); page.wait_for_timeout(500); ok("the term-focus link opens the coaching page", page.url.endswith("#/coaching"))
+    # card and strategy
+    nav(page,"#/card/cold-calling",600); n=page.evaluate("()=>window.PB.strategies.find(s=>s.id==='cold-calling').excellent.length")
+    ok("quick-reference card: excellent-execution points are numbered with a box each, and carry the general-adaptations note", page.locator(".qr-list.tick li .qr-tick").count()==n and "not specific to a named need" in page.locator(".qr-note").inner_text())
+    nav(page,"#/strategy/cold-calling",600); ok("strategy page: the coaching caption sits under 'excellent execution'", "choose one of these" in page.locator("#sec-excellent .coach-step-label").inner_text())
+    ok("council desktop run: no console or page errors", not errs, errs[:3]); c1.close()
+    # tablet now gets the compact layout
+    c1,page,errs=fresh(768,1024); nav(page,"#/",700)
+    ok("tablet (768px): phase buttons within the first screen and the first strategy at or above 1,400px", page.locator(".phase-jump-btn").count()==3 and page.evaluate("()=>document.querySelector('.phase-jump').getBoundingClientRect().bottom")<=1024 and page.evaluate(TOP,".strat-chip")<=1400 and page.evaluate("()=>document.documentElement.scrollWidth")<=768, page.evaluate(TOP,".strat-chip"))
+    nav(page,"#/strategy/modelling",600); ok("tablet (768px): Teacher steps follow Purpose, at or above 950px", page.evaluate(TOP,"#sec-steps")<=950 and page.locator(".dt-jump-btn").count()==3, page.evaluate(TOP,"#sec-steps"))
+    ok("council tablet run: no console or page errors", not errs, errs[:3]); c1.close()
+    # rotating a phone keeps a reflection that is being typed
+    c1,page,errs=fresh(390,844); nav(page,"#/strategy/modelling",600)
+    page.locator(".jr-box").click(); page.keyboard.type("Half the class answered first time"); page.set_viewport_size({"width":900,"height":420}); page.wait_for_timeout(500)
+    ok("turning a phone on its side keeps a reflection that is being typed", "Half the class answered first time" in page.locator(".jr-box").inner_text()); c1.close()
+    # nothing on screen is set smaller than 12.5px
+    for w,h in [(390,844),(1280,800)]:
+        c1,page,errs=fresh(w,h); tiny=[]
+        for r in ROUTES[:10]:
+            nav(page,r,450)
+            t=page.evaluate("()=>{const o=new Set();const tw=document.createTreeWalker(document.getElementById('root'),NodeFilter.SHOW_TEXT);while(tw.nextNode()){const n=tw.currentNode;if(!n.nodeValue.trim())continue;const p=n.parentElement;if(p.closest('svg'))continue;const r=p.getBoundingClientRect();const st=getComputedStyle(p);if(r.width>0&&r.height>0&&st.visibility!='hidden'&&parseFloat(st.fontSize)<12.5)o.add((p.className||p.tagName)+':'+st.fontSize)}return [...o]}")
+            if t: tiny.append(r+": "+", ".join(t[:3]))
+        ok(f"no on-screen text below 12.5px at {w}px (labels inside illustrations aside)", not tiny, tiny[:4]); c1.close()
     # reduced motion
     rm,rp,_,_,_=ctx_with(b,reduced_motion="reduce"); nav(rp,"#/",800); rp.evaluate(GATE); rp.reload(); rp.wait_for_timeout(800)
     ok("reduced motion honoured", float(rp.evaluate("()=>parseFloat(getComputedStyle(document.querySelector('.view-enter')||document.body).animationDuration)") or 0) <= 0.01)

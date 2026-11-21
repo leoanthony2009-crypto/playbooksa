@@ -43,6 +43,8 @@ window.PB = {
     inclusionNote: "These are general adaptations for any child who needs support. They are not specific to a named need such as autism, dyslexia or ADHD.",
     /* shown above step 1 of every strategy; leave empty ("") to hide it */
     firstStepLabel: "Try this tomorrow",
+    /* shown under "What excellent execution looks like" on every strategy; "" hides it */
+    coachingStepLabel: "In coaching, choose one of these as your next step.",
     heroPhoto: "photos/hero-maths-lesson.jpg",
     heroPhotoAlt: "Children at St Anne's working at their desks during a maths lesson",
   },
@@ -1062,7 +1064,7 @@ window.PB = {
         "when": "Week 5",
         "teachers": "A second visit and conversation. The new step carries into next half term.",
         "school": "Cover and staff-meeting time as in week 2.",
-        "playbook": "The common errors and SEND notes, to choose and adapt the step."
+        "playbook": "The common errors and inclusion notes, to choose and adapt the step."
       },
       {
         "name": "Review",
@@ -1073,7 +1075,7 @@ window.PB = {
       }
     ],
     "again": "Next half term, start again with a new strategy and new pairs. One half term on its own is too little to change practice.",
-    "what": "A colleague watches a short piece of your teaching, you agree one small thing to work on, you see what it looks like done well, you practise it, and they come back to see it in use. Nobody judges the lesson, and it is separate from appraisal. The playbook is meant to stand in for a trained coach by supplying the strategy, the points to look for, the common errors and the SEND notes. That is untested.",
+    "what": "A colleague watches a short piece of your teaching, you agree one small thing to work on, you see what it looks like done well, you practise it, and they come back to see it in use. Nobody judges the lesson, and it is separate from appraisal. The playbook is meant to stand in for a trained coach by supplying the strategy, the points to look for, the common errors and the inclusion notes. That is untested.",
     "roles": [
       "Teachers coach each other in pairs, or a trio where numbers are odd. Both partners visit and are visited.",
       "The playbook lead, a member of your own staff, sets the pairs so that one partner is confident in the half term's strategy, and keeps the calendar and the tally.",

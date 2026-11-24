@@ -4157,6 +4157,78 @@ window.CardsView = CardsView;
     }, React.createElement("span", null, meta.title || "Teaching & Learning Playbook"), React.createElement("span", null, "Version " + (meta.version || 1)))));
   }
   window.AccessGate = AccessGate;
+
+  /* ---- enquiry form: for another school asking about the playbook or peer coaching.
+          Open without the access gate. Sends to the Netlify form "playbook-enquiry". ---- */
+  function EnquiryView({ meta }) {
+    const [f, setF] = useState({ name: "", email: "", school: "", role: "", interest: "", message: "" });
+    const [err, setErr] = useState("");
+    const [errField, setErrField] = useState("");
+    const [busy, setBusy] = useState(false);
+    const [state, setState] = useState("");      /* "" | "sent" | "failed" */
+    const set = k => e => setF(Object.assign({}, f, { [k]: e.target.value }));
+    const fail = (field, msg) => {
+      setErr(msg); setErrField(field);
+      const el = document.getElementById("enq-" + field);
+      if (el) el.focus();
+    };
+    const submit = async e => {
+      e.preventDefault();
+      if (busy) return;
+      if (!f.name.trim()) return fail("name", "Please enter your name.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return fail("email", "Please enter a valid email address.");
+      if (!f.school.trim()) return fail("school", "Please enter your school or trust.");
+      setErr(""); setErrField(""); setBusy(true);
+      let ok = false;
+      try {
+        const r = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            "form-name": "playbook-enquiry", "bot-field": "",
+            name: f.name.trim(), email: f.email.trim(), school: f.school.trim(), role: f.role,
+            interest: f.interest, message: f.message.trim(), ts: new Date().toISOString()
+          }).toString()
+        });
+        ok = !!(r && r.ok);
+      } catch (_e) {}
+      setBusy(false);
+      setState(ok ? "sent" : "failed");
+    };
+    const field = (id, label, input, optional) => React.createElement("div", { className: "gate-field" },
+      React.createElement("label", { htmlFor: "enq-" + id }, label, optional && React.createElement("span", { className: "opt" }, " (optional)")), input);
+    const attrs = (id, required) => ({
+      id: "enq-" + id, value: f[id], onChange: set(id), required: required || undefined,
+      "aria-required": required ? "true" : undefined,
+      "aria-invalid": errField === id ? "true" : undefined,
+      "aria-describedby": errField === id ? "enq-err" : undefined
+    });
+    const contact = meta.contact || "the school office";
+    return React.createElement("main", { className: "gate enquiry", id: "main-content" }, React.createElement("div", { className: "gate-card" },
+      React.createElement("img", { className: "gate-logo", src: !meta.logo || meta.logo === "icons/shield.png" ? "icons/shield-sm.png" : meta.logo, alt: "" }),
+      React.createElement("div", { className: "kicker" }, meta.school),
+      React.createElement("h1", null, "Ask about the playbook"),
+      state === "sent" ? React.createElement("div", { className: "enq-done", role: "status" },
+        React.createElement("p", { className: "gate-lead" }, "Thank you. Your enquiry has been sent to " + meta.school + ". We reply by email, usually within a school week."),
+        React.createElement("a", { className: "gate-btn", href: "#/" }, "Open the playbook")) :
+      React.createElement(React.Fragment, null,
+        React.createElement("p", { className: "gate-lead text-pretty" }, "For schools that want to know more, arrange a 45-minute introduction or be sent our case studies when they are written."),
+        React.createElement("form", { className: "gate-form", onSubmit: submit, noValidate: true },
+          field("name", "Name", React.createElement("input", Object.assign({ type: "text", autoComplete: "name" }, attrs("name", true)))),
+          field("email", "Email", React.createElement("input", Object.assign({ type: "email", autoComplete: "email" }, attrs("email", true)))),
+          field("school", "School or trust", React.createElement("input", Object.assign({ type: "text", autoComplete: "organization" }, attrs("school", true)))),
+          field("role", "Role", React.createElement("select", Object.assign({ autoComplete: "organization-title" }, attrs("role")),
+            ["", "Headteacher", "Senior leader", "Teacher", "Governor or trustee", "Other"].map(r => React.createElement("option", { key: r, value: r }, r === "" ? "Choose a role" : r))), true),
+          field("interest", "What would you like?", React.createElement("select", attrs("interest"),
+            ["", "A 45-minute introduction", "The case studies when they are written", "To ask a question"].map(r => React.createElement("option", { key: r, value: r }, r === "" ? "Choose one" : r))), true),
+          field("message", "Message", React.createElement("textarea", Object.assign({ rows: 4, maxLength: 2000 }, attrs("message"))), true),
+          err && React.createElement("div", { id: "enq-err", className: "gate-err", role: "alert" }, err),
+          state === "failed" && React.createElement("div", { className: "gate-err", role: "alert" }, "Your enquiry could not be sent. Please try again, or email " + contact + "."),
+          React.createElement("button", { className: "gate-btn", type: "submit", disabled: busy }, busy ? "Sending\u2026" : "Send enquiry")),
+        React.createElement("p", { className: "gate-note" }, "Your details go to " + meta.school + " so we can reply. They are held for us by our website host, Netlify, and are never sold or used for marketing. To see them or have them removed, email " + contact + "."),
+        React.createElement("p", { className: "gate-note" }, React.createElement("a", { href: "#/" }, "Go to the playbook")))));
+  }
+  window.EnquiryView = EnquiryView;
   window.readAccess = readAccess;
   window.GATE_KEY = GATE_KEY;
 

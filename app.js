@@ -67,6 +67,9 @@ function parseHash() {
   if (view === "coaching") return {
     view: "coaching"
   };
+  if (view === "enquiry") return {
+    view: "enquiry"
+  };
   if (view === "strategy" && id) return {
     view: "strategy",
     id
@@ -461,6 +464,7 @@ function App() {
     const names = { foundations: "Preconditions of learning", research: "Research evidence", ethos: "Why this matters", plan: "My action plan", print: "Whole playbook", coaching: (shown.coaching && shown.coaching.title) || "Instructional Coaching", cards: "Quick-reference cards" };
     const st = route.id && shown.strategies.find(x => x.id === route.id);
     let page = names[route.view] || "";
+    if (route.view === "enquiry") page = "Enquiry";
     if (route.view === "strategy") page = st ? st.title : "Strategy not found";
     else if (route.view === "card") page = st ? st.title + " \u00b7 quick-reference card" : "Quick-reference card";
     else if (route.view === "coachvisit") page = st ? st.title + " \u00b7 coaching visit sheet" : "Coaching visit sheet";
@@ -666,6 +670,10 @@ function App() {
     id: route.id
   });else view = React.createElement(HomeView);
   const showFooter = hiddenNow || (route.view !== "card" && route.view !== "cards" && route.view !== "print" && route.view !== "coachvisit");
+  /* the enquiry form is open to anyone, with or without access to the playbook */
+  if (route.view === "enquiry" && window.EnquiryView) return React.createElement(window.EnquiryView, {
+    meta: content.meta
+  });
   if (!access) {
     return React.createElement(window.AccessGate, {
       meta: content.meta,

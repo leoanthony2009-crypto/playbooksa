@@ -181,6 +181,20 @@ try:
     ok("strategy page links to its coaching card", page.url.endswith("#/coaching/visit/modelling"), page.url)
     page.evaluate("()=>{const c=JSON.parse(JSON.stringify(window.PB)); delete c.coaching; localStorage.setItem('pbpro-content-v1',JSON.stringify(c))}"); nav(page,"#/coaching",500); page.reload(); page.wait_for_timeout(900)
     ok("saved 3.0 content without a coaching section still gets the coaching page", page.locator(".coach-week").count()==5)
+    # coaching page rebuild (December 2026 handover): diagrams, terminology, follow-up status, disclosure, narrow screens
+    nav(page,"#/coaching",700)
+    ok("coaching page: four diagrams (model, half term, conversation, theory of change)", page.locator(".coach .cd-fig").count()==4 and page.locator("#coach-model .cd-step").count()==6 and page.locator("#coach-research .cd-step").count()==5, page.locator(".coach .cd-fig").count())
+    ok("coaching page: diagrams that repeat the text below them are hidden from screen readers; the model and theory of change are not", page.locator("#coach-half-term .cd-flow[aria-hidden='true']").count()==1 and page.locator("#coach-conversation .cd-flow[aria-hidden='true']").count()==1 and page.locator("#coach-model .cd-flow[aria-hidden]").count()==0 and page.locator("#coach-research .cd-flow[aria-hidden]").count()==0)
+    txt=page.locator("main").inner_text()
+    ok("coaching page: ECT, never NQT; the pilot is not claimed to raise attainment", "NQT" not in txt and "ECT" in txt and "unvalidated pilot" in txt and not any(w in txt for w in ["NEU","NASUWT","union guidance","research report"]))
+    ok("coaching page: 'no opportunity' is a follow-up outcome, not a failure", "no opportunity" in txt.lower() and "not that the teacher failed" in txt)
+    ok("coaching page: research detail sits in a native disclosure that opens for printing", page.locator("#coach-research details.coach-more summary").count()==1 and page.evaluate("()=>{const d=document.querySelector('#coach-research details');const was=d.open;window.dispatchEvent(new Event('beforeprint'));const o=d.open;window.dispatchEvent(new Event('afterprint'));return !was&&o&&!d.open}"))
+    nav(page,"#/coaching/visit/cold-calling",600); ct=page.locator(".cc-s2").inner_text()
+    ok("coaching card: model used, rehearsal feedback, next opportunity and a 'No opportunity' follow-up status", all(k in ct for k in ["Model used","Rehearsal feedback","Next opportunity","No opportunity"]) and "Intended pupil learning" in page.locator(".cc-s1").inner_text())
+    for w_ in (320,375,768):
+        page.set_viewport_size({"width":w_,"height":800}); nav(page,"#/coaching",600)
+        ok(f"coaching page: no sideways scrolling at {w_}px, diagrams stacked", page.evaluate("()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth") and (w_>760 or page.evaluate("()=>{const s=[...document.querySelectorAll('#coach-half-term .cd-step')];return s[1].getBoundingClientRect().top>s[0].getBoundingClientRect().bottom}")))
+    page.set_viewport_size({"width":1280,"height":900})
     ok("coaching pages: no console or page errors, no CSP violations", not errs, errs[:3])
     ctx.close()
     m,mp,merrs,mfails,mh=ctx_with(b,390,844); nav(mp,"#/",800); mp.evaluate(GATE); mp.reload(); mp.wait_for_timeout(900)
@@ -336,8 +350,9 @@ try:
     page.goto(U+"#/"); page.wait_for_timeout(1800); total=sum(x[1] for x in sizes)
     # Budget is for uncompressed file sizes (the host compresses them). Batch 1 landed at 697 KB; Batch 2 adds about
     # 10 KB of layout code, so the budget was 750 KB. The coaching cards (December 2026) add about 18 KB of code and
-    # styles (about 4 KB compressed), so it is now 770 KB. It was 1.37 MB before the crest was fixed.
-    ok("first load is under 770 KB uncompressed and does not fetch the large crest", total<770000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # styles (about 4 KB compressed), so it was 770 KB. The coaching page rebuild (December 2026, handover) adds
+    # about 14 KB of copy, diagram code and styles, so it is now 790 KB. It was 1.37 MB before the crest was fixed.
+    ok("first load is under 790 KB uncompressed and does not fetch the large crest", total<790000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout
@@ -460,7 +475,7 @@ try:
     ok("action plan: an empty plan explains where classroom evidence comes from", "appears here" in page.locator(".ap-evid-empty").inner_text())
     ok("action plan: typing boxes are 16px, so phones do not zoom", page.evaluate("()=>getComputedStyle(document.querySelector('.ap-box')).fontSize")=="16px")
     page.click(".ap-coach a"); page.wait_for_timeout(500); ok("action plan links to the coaching page", page.url.endswith("#/coaching"))
-    ok("coaching page: jump row, a green main button and a link back to the plan", page.locator(".coach-jump .dt-jump-btn").count()==5 and page.evaluate("()=>getComputedStyle(document.querySelector('.coach .act-btn.primary')).backgroundColor")=="rgb(22, 99, 59)" and page.locator(".coach-plan a").count()==1)
+    ok("coaching page: jump row, a green main button and a link back to the plan", page.locator(".coach-jump .dt-jump-btn").count()==7 and page.evaluate("()=>getComputedStyle(document.querySelector('.coach .act-btn.primary')).backgroundColor")=="rgb(22, 99, 59)" and page.locator(".coach-plan a").count()==1)
     page.click(".coach-jump .dt-jump-btn:has-text('For the lead')"); page.wait_for_timeout(400)
     ok("coaching page: the jump row reaches 'For the playbook lead'", page.evaluate("()=>{const r=document.getElementById('coach-lead').getBoundingClientRect();return r.top>-10&&r.top<200}"))
     nav(page,"#/",500); ok("term focus links to how the school works on it", page.locator(".tf-how").count()==1); page.click(".tf-how"); page.wait_for_timeout(500); ok("the term-focus link opens the coaching page", page.url.endswith("#/coaching"))

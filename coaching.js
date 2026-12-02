@@ -29,12 +29,55 @@ function E(props) {
   return h(window.Editable, props);
 }
 
-/* ---- entry point on the home page ---------------------------------------- */
+/* ---- the four diagrams ------------------------------------------------------
+   Built in HTML with the site's tokens (not images), so they stack on a phone,
+   print cleanly and need no separate text alternative. The half-term and
+   conversation diagrams summarise the full text that follows them, so they are
+   hidden from screen readers (aria-hidden) to avoid reading the same thing twice;
+   the model and the theory of change are read as ordered lists. */
+function Flow({ items, cls, hidden, numbered }) {
+  return h("ol", Object.assign({ className: "cd-flow " + (cls || "") }, hidden ? { "aria-hidden": "true" } : {}),
+    items.map((it, i) => h("li", { key: i, className: "cd-step" + (it.open ? " cd-open" : "") },
+      numbered && h("span", { className: "cd-n" }, i + 1),
+      it.k && h("span", { className: "cd-k" }, it.k),
+      h("b", { className: "cd-t" }, it.t),
+      it.d && h("span", { className: "cd-d" }, it.d))));
+}
+function Figure({ id, caption, children, hidden }) {
+  return h("figure", { className: "cd-fig", id },
+    children,
+    h("figcaption", Object.assign({ className: "cd-cap" }, hidden ? { "aria-hidden": "true" } : {}), caption));
+}
+function ModelDiagram({ M }) {
+  return h(Figure, { caption: M.caption },
+    h(Flow, { items: M.stages || [], cls: "cd-row6", numbered: true }),
+    M.loop && h("p", { className: "cd-loop" }, h(window.Icon, { name: "arrow-left", size: 15 }), M.loop),
+    h("ul", { className: "cd-base", "aria-label": "Supported by" }, (M.base || []).map(b => h("li", { key: b }, b))));
+}
+
 /* ---- the reading page ----------------------------------------------------- */
+const JUMPS = [
+  ["coach-model", "Our model"],
+  ["coach-half-term", "Half term"],
+  ["coach-conversation", "Conversation"],
+  ["coach-sheets", "Coaching cards"],
+  ["coach-agreement", "Agreement"],
+  ["coach-research", "Research"],
+  ["coach-lead", "For the lead"]
+];
 function CoachingView() {
   const { ctx, C, K } = useParts();
+  /* research and lead detail sit in native disclosures; open them all for printing */
+  useEffect(() => {
+    const before = () => document.querySelectorAll(".coach details").forEach(d => { if (!d.open) { d.dataset.printOpened = "1"; d.open = true; } });
+    const after = () => document.querySelectorAll(".coach details[data-print-opened]").forEach(d => { d.open = false; delete d.dataset.printOpened; });
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => { window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); };
+  }, []);
   if (!K.title) return h("div", { className: "page" }, "Not found.");
   const phases = C.phases || [];
+  const M = K.model || {};
   const part = (label, value, path) => h("div", { className: "cw-part" },
     h("div", { className: "cw-label" }, label),
     E({ tag: "p", value, path }));
@@ -45,7 +88,8 @@ function CoachingView() {
     h("div", { className: "page-head" },
       h("div", { className: "kicker" }, K.kicker),
       h("h1", { className: "text-pretty" }, K.title),
-      E({ className: "ph-lead text-pretty", tag: "p", path: ["coaching", "lead"], value: K.lead })),
+      E({ className: "ph-lead text-pretty", tag: "p", path: ["coaching", "lead"], value: K.lead }),
+      K.purpose && E({ className: "coach-p coach-purpose", tag: "p", path: ["coaching", "purpose"], value: K.purpose })),
 
     h("div", { className: "dt-actions no-print" },
       K.pdf && h("a", { className: "act-btn primary", href: K.pdf, download: "" },
@@ -54,7 +98,7 @@ function CoachingView() {
         h(window.Icon, { name: "print", size: 18 }), "Coaching cards")),
 
     h("nav", { className: "dt-jump coach-jump no-print", "aria-label": "On this page" },
-      [["coach-half-term", "Half term"], ["coach-conversation", "Conversation"], ["coach-sheets", "Coaching cards"], ["coach-agreement", "Agreement"], ["coach-lead", "For the lead"]].map(([jid, label]) => h("button", {
+      JUMPS.map(([jid, label]) => h("button", {
         key: jid,
         className: "dt-jump-btn",
         onClick: () => {
@@ -69,9 +113,19 @@ function CoachingView() {
     h("p", { className: "coach-plan no-print" }, "Your own goals and reflections are kept in ",
       h("a", goLink(ctx, { view: "plan" }, "#/plan"), "My action plan"), ". It is separate from coaching."),
 
+    /* our model */
+    h("section", { id: "coach-model", className: "coach-sec" },
+      h("h2", null, "Our model"),
+      M.motto && E({ className: "coach-motto", tag: "p", value: M.motto, path: ["coaching", "model", "motto"] }),
+      (M.text || []).map((t, i) => E({ key: i, className: "coach-p", tag: "p", value: t, path: ["coaching", "model", "text", i] })),
+      h(ModelDiagram, { M }),
+      M.support && E({ className: "coach-p", tag: "p", value: M.support, path: ["coaching", "model", "support"] })),
+
     /* the half term */
     h("section", { id: "coach-half-term", className: "coach-sec" },
       h("h2", null, "The half term"),
+      h(Figure, { caption: K.halfTermCaption, hidden: true },
+        h(Flow, { items: (K.weeks || []).map((w, i) => ({ k: w.when, t: w.name, d: w.short, open: i === (K.weeks.length - 1) })), cls: "cd-row5", hidden: true })),
       h("ol", { className: "coach-weeks" }, (K.weeks || []).map((w, i) =>
         h("li", { key: i, className: "coach-week" },
           h("div", { className: "cw-head" },
@@ -80,31 +134,37 @@ function CoachingView() {
             h("span", { className: "cw-when" }, w.when)),
           h("div", { className: "cw-body" },
             part("Teachers, in pairs", w.teachers, ["coaching", "weeks", i, "teachers"]),
-            part("Playbook lead and head", w.school, ["coaching", "weeks", i, "school"]),
+            part("Playbook lead and headteacher", w.school, ["coaching", "weeks", i, "school"]),
             part("From the playbook", w.playbook, ["coaching", "weeks", i, "playbook"]))))),
       E({ className: "coach-again", tag: "p", value: K.again, path: ["coaching", "again"] })),
 
-    /* what it is, who does what */
+    /* who does what, and time */
     h("section", { id: "coach-what", className: "coach-sec" },
-      h("h2", null, "What instructional coaching is"),
-      E({ className: "coach-p", tag: "p", value: K.what, path: ["coaching", "what"] }),
-      h("div", { className: "coach-two" },
-        h("div", { className: "coach-box" },
-          h("h3", null, "Who does what"),
-          h(window.Bullets, { items: K.roles || [], path: ["coaching", "roles"] })),
-        h("div", { className: "coach-box plain" },
-          h("h3", null, "What it costs in time (estimates)"),
-          h(window.Bullets, { items: K.time || [], path: ["coaching", "time"] })))),
+      h("h2", null, "Who does what"),
+      h(window.Bullets, { items: K.roles || [], path: ["coaching", "roles"] }),
+      h("div", { className: "coach-box plain coach-time" },
+        h("h3", null, "What it costs in time (planning estimates)"),
+        h(window.Bullets, { items: K.time || [], path: ["coaching", "time"] }),
+        K.timeNote && E({ className: "coach-note", tag: "p", value: K.timeNote, path: ["coaching", "timeNote"] }))),
 
     /* the conversation */
     h("section", { id: "coach-conversation", className: "coach-sec" },
       h("h2", null, "The conversation: 15 minutes"),
+      h(Figure, { caption: K.conversationCaption, hidden: true },
+        h(Flow, { items: (K.conversation || []).map((c, i, a) => ({ k: c.min, t: c.t.replace(/\.$/, ""), open: i === a.length - 1 })), cls: "cd-row5 cd-conv", hidden: true })),
       h("ol", { className: "coach-lines" }, (K.conversation || []).map((c, i) =>
         h("li", { key: i },
           h("span", { className: "cl-n", "aria-hidden": "true" }, i + 1),
           h("div", null,
             E({ tag: "b", value: c.t, path: ["coaching", "conversation", i, "t"] }), " ",
-            E({ tag: "span", value: c.d, path: ["coaching", "conversation", i, "d"] })))))),
+            c.min && h("span", { className: "cl-min" }, "(" + c.min + ") "),
+            E({ tag: "span", value: c.d, path: ["coaching", "conversation", i, "d"] }))))),
+      K.conversationNote && E({ className: "coach-note", tag: "p", value: K.conversationNote, path: ["coaching", "conversationNote"] }),
+      K.stepTitle && h("div", { className: "coach-box coach-step" },
+        h("h3", null, K.stepTitle),
+        E({ className: "coach-p", tag: "p", value: K.stepLead, path: ["coaching", "stepLead"] }),
+        h(window.Bullets, { items: K.stepExamples || [], path: ["coaching", "stepExamples"] }),
+        E({ className: "coach-note", tag: "p", value: K.stepNote, path: ["coaching", "stepNote"] }))),
 
     /* coaching cards */
     h("section", { className: "coach-sec", id: "coach-sheets" },
@@ -120,7 +180,8 @@ function CoachingView() {
           h("h3", null, p.label + " · " + p.name),
           h("ul", null, C.strategies.filter(s => s.phase === p.id && !s.hidden).map(s =>
             h("li", { key: s.id },
-              h("a", goLink(ctx, { view: "coachvisit", id: s.id }, "#/coaching/visit/" + s.id), s.title)))))))),
+              h("a", goLink(ctx, { view: "coachvisit", id: s.id }, "#/coaching/visit/" + s.id), s.title))))))),
+      K.sheetNote && E({ className: "coach-note", tag: "p", value: K.sheetNote, path: ["coaching", "sheetNote"] })),
 
     /* agreement */
     h("section", { id: "coach-agreement", className: "coach-sec" },
@@ -133,14 +194,22 @@ function CoachingView() {
     /* research */
     h("section", { id: "coach-research", className: "coach-sec" },
       h("h2", null, "What the research supports"),
-      h(window.Bullets, { items: K.research || [], path: ["coaching", "research"] }),
+      K.researchLead && E({ className: "coach-p", tag: "p", value: K.researchLead, path: ["coaching", "researchLead"] }),
+      h("figure", { className: "cd-fig" },
+        h("ol", { className: "cd-flow cd-col cd-toc" }, (K.toc || []).map((s, i, a) =>
+          h("li", { key: i, className: "cd-step" + (i === a.length - 1 ? " cd-open" : "") },
+            h("b", { className: "cd-t" }, s.t), h("span", { className: "cd-d" }, s.d)))),
+        h("figcaption", { className: "cd-cap" }, K.tocCaption)),
       h("div", { className: "coach-two" },
         h("div", { className: "coach-box" },
-          h("h3", null, "What you can tell from this"),
+          h("h3", null, "What we can tell"),
           h(window.Bullets, { items: K.canTell || [], path: ["coaching", "canTell"] })),
         h("div", { className: "coach-box plain" },
-          h("h3", null, "What you cannot tell"),
+          h("h3", null, "What we cannot tell"),
           h(window.Bullets, { items: K.cannotTell || [], path: ["coaching", "cannotTell"] }))),
+      h("details", { className: "coach-more" },
+        h("summary", null, K.researchMore || "The studies behind this"),
+        h(window.Bullets, { items: K.research || [], path: ["coaching", "research"] })),
       E({ className: "coach-note", tag: "p", value: K.researchNote, path: ["coaching", "researchNote"] })),
 
     /* the lead */
@@ -241,7 +310,7 @@ function CoachCard({ s, C, K, level }) {
         h("p", { className: "cc-note cc-strong" }, D.evidence),
         h("table", { className: "cc-ev" },
           h("thead", null, h("tr", null, h("th", { scope: "col", className: "cc-t" }, "Time"), h("th", { scope: "col" }, D.teacher), h("th", { scope: "col" }, D.pupils))),
-          h("tbody", null, [0, 1, 2, 3].map(i => h("tr", { key: i }, h("td", null), h("td", null), h("td", null))))),
+          h("tbody", null, [0, 1, 2].map(i => h("tr", { key: i }, h("td", null), h("td", null), h("td", null))))),
         h("div", { className: "cc-count" }, h("span", null, D.count), h("i", { "aria-hidden": "true" }), h("span", null, D.of), h("i", { "aria-hidden": "true" }))),
       h("section", { key: "a", className: "cc-stage cc-after" },
         h(StageHead, { n: 3, title: A.title, who: A.who }),
@@ -250,12 +319,16 @@ function CoachCard({ s, C, K, level }) {
           lines[0] && h("li", null, h("b", null, lines[0].t), h(Write, { label: A.praise, cls: "inline" })),
           lines[1] && h("li", null, h("b", null, lines[1].t),
             h("div", { className: "cc-numrow" }, h("span", null, A.step), h("i", { className: "cc-num", "aria-hidden": "true" }), h("span", null, A.stepWords), h("i", { className: "cc-fill", "aria-hidden": "true" }))),
-          lines[2] && h("li", null, h("b", null, lines[2].t), h(Ticks, { items: A.model || [] })),
-          lines[3] && h("li", null, h("b", null, lines[3].t), h("span", { className: "cc-inl" }, A.rehearsed), h(Ticks, { items: ["1", "2", "3"] })),
+          lines[2] && h("li", null, h("b", null, lines[2].t), h("span", { className: "cc-inl" }, A.modelLabel), h(Ticks, { items: A.model || [] })),
+          lines[3] && h("li", null, h("b", null, lines[3].t),
+            h("div", { className: "cc-rowflex" },
+              h("span", { className: "cc-inl" }, A.rehearsed), h(Ticks, { items: ["1", "2", "3"] }),
+              h(Write, { label: A.feedback, cls: "inline cc-grow" }))),
           lines[4] && h("li", null, h("b", null, lines[4].t),
+            h(Write, { label: A.next, cls: "inline" }),
             h("div", { className: "cc-second" },
               h("div", { className: "cc-numrow" }, h("span", null, A.second), h("i", { className: "cc-fill", "aria-hidden": "true" })),
-              h("div", { className: "cc-numrow" }, h("span", null, A.secondResult), h(Ticks, { items: ["Seen", "Partly", "Not yet"] }))),
+              h("div", { className: "cc-numrow cc-status" }, h("span", null, A.secondResult), h(Ticks, { items: A.status || ["Seen", "Partly seen", "Not yet seen", "No opportunity"] }))),
             h("p", { className: "cc-carry" }, A.carry))),
         h(Write, { label: A.reflect, cls: "cc-reflect" })),
       h(React.Fragment, { key: "ft" }, foot)

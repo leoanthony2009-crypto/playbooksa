@@ -1030,111 +1030,161 @@ window.PB = {
   ],
   /* ------------------------------------------------- INSTRUCTIONAL COACHING WITH THE PLAYBOOK
      Instructional coaching: how the playbook gets used. Shown at #/coaching, and the
-     conversation lines print on each strategy's coaching card (#/coaching/visit/:id). */
+     conversation stages print on each strategy's coaching card (#/coaching/visit/:id).
+     Rebuilt December 2026 from the implementation handover: an evidence-informed,
+     school-designed, unvalidated pilot. Editorial checks still open are listed in
+     docs/coaching-editorial-checks.md (not shown on the site). */
   coaching: {
     "kicker": "Instructional coaching",
     "title": "Instructional Coaching with the playbook",
-    "lead": "Instructional coaching is how the playbook gets used. Each half term, teachers work in pairs on one strategy: one small step, a model, a rehearsal and a second look.",
-    "start": "Class teachers: read the half term below, then the conversation and the coaching agreement. Playbook lead: read the last section. Headteacher and governors: read who does what, the agreement and what the research supports.",
+    "lead": "Instructional coaching is how we bring the Teaching Playbook to life. Each half term, teachers work in pairs on one shared strategy: one small step, a model, a rehearsal and a second look.",
+    "purpose": "We develop knowledge of effective teaching, professional judgement about when and how to use it, and the skill to put it into practice. Coaching is developmental, not evaluative. It is separate from appraisal.",
+    "start": "Class teachers: read Our model, The half term, The conversation and The coaching agreement. Playbook lead: read For the lead. Headteacher and governors: read Who does what, The agreement and What the research supports.",
     "pdf": "downloads/coaching-with-the-playbook.pdf",
+    "model": {
+      "motto": "Learn. Observe. Choose. Model. Rehearse. Look again.",
+      "text": [
+        "The St Anne’s Playbook Coaching Model uses our shared teaching curriculum to support reciprocal professional learning. Teachers learn why a strategy works, see it modelled and practise it. A colleague observes a short episode of teaching. Together they explore what happened, agree one precise action step, examine a model and rehearse the step. The teacher applies it in class and the colleague returns to look again.",
+        "The playbook provides the strategy, excellent execution criteria, common errors and inclusion notes. These are prompts for professional judgement, not a checklist for grading teachers. The playbook scaffolds coaching; it does not replace coaching expertise. Teachers receive preparation and support in coaching.",
+        "The purpose is to improve classroom practice in ways that support pupils’ learning, participation and independence. We do not assume that observing a technique proves that pupils have learnt more."
+      ],
+      "stages": [
+        { "t": "Learn", "d": "Understand why and see a model" },
+        { "t": "Observe", "d": "Notice practice and pupil response" },
+        { "t": "Choose", "d": "Agree one precise step" },
+        { "t": "Model", "d": "Explore what success looks like" },
+        { "t": "Rehearse", "d": "Practise, refine and apply in class" },
+        { "t": "Look again", "d": "Review the step and consolidate" }
+      ],
+      "loop": "Then repeat with the next step.",
+      "base": ["Shared playbook", "Professional trust", "Protected time", "Coaching expertise"],
+      "caption": "The St Anne’s Playbook Coaching Model: six repeated stages, supported by shared strategy knowledge and professional trust.",
+      "support": "Support varies with familiarity with the strategy, not simply years of teaching. An ECT or experienced teacher may need a smaller step, more explicit modelling or additional rehearsal. A teacher who is secure may refine or adapt a strategy, or investigate how pupils respond. Nobody is required to invent a SEND adaptation simply because all criteria were seen: consolidate, refine or adapt where there is a genuine learning need."
+    },
+    "halfTermCaption": "The half-term coaching cycle: five stages across six weeks, then consolidate or introduce another strategy.",
     "weeks": [
       {
         "name": "Teach",
         "when": "Week 1",
-        "teachers": "All staff learn one strategy: read it, see it modelled, rehearse it and pick a first step.",
-        "school": "The lead runs the staff meeting and pairs teachers by strength in this strategy.",
+        "short": "Learn the strategy, see a model, rehearse and choose a step.",
+        "teachers": "Teachers learn one shared strategy: read it, explore its purpose, see it modelled, rehearse it and choose an initial step.",
+        "school": "The playbook lead runs the 45-minute staff meeting, prepares an agreed model and pairs teachers by relevant expertise. No appraiser coaches their appraisee.",
         "playbook": "The strategy page and its printed card."
       },
       {
         "name": "Coach",
         "when": "Week 2",
-        "teachers": "Partners visit for 10 minutes and talk for 15. The teacher picks and rehearses a next step.",
-        "school": "A leader covers each class for 10 minutes. The conversation uses staff-meeting time.",
-        "playbook": "The “excellent execution” checklist on the strategy page, and the coaching card."
+        "short": "10-minute visit and 15-minute conversation for each teacher.",
+        "teachers": "Partners visit each other for ten minutes and hold a private fifteen-minute conversation for each teacher. Explore evidence of practice and pupil response; agree, model and rehearse one next step.",
+        "school": "A leader arranges classroom cover. Conversations take place in directed staff-meeting time.",
+        "playbook": "The excellent execution criteria and the coaching card."
       },
       {
         "name": "Look again",
         "when": "Week 3 or 4",
-        "teachers": "A five-minute second look at the same step: seen, partly or not yet.",
-        "school": "The lead keeps the tally. A leader covers for five minutes.",
-        "playbook": "The card on the teacher's desk, with the step marked."
+        "short": "5-minute follow-up on the agreed action step.",
+        "teachers": "A five-minute follow-up on the agreed step: seen, partly seen, not yet seen or no opportunity. No opportunity means the episode did not provide a suitable opportunity, not that the teacher failed. Agree any further practice or revisit needed.",
+        "school": "The lead records completion and the limited outcome on the coded tally. A leader arranges cover.",
+        "playbook": "The coaching card, with the agreed step marked."
       },
       {
         "name": "Coach",
         "when": "Week 5",
-        "teachers": "A second visit and conversation. The new step carries into next half term.",
-        "school": "Cover and staff-meeting time as in week 2.",
-        "playbook": "The common errors and inclusion notes, to choose and adapt the step."
+        "short": "10-minute visit and 15-minute conversation; agree continuity.",
+        "teachers": "A second ten-minute visit and fifteen-minute conversation. Review the previous step and consolidate, refine or extend it. Agree an appropriate opportunity to revisit the step in the next cycle.",
+        "school": "Cover and directed time as in week 2.",
+        "playbook": "The common errors and inclusion notes."
       },
       {
         "name": "Review",
         "when": "Week 6",
-        "teachers": "Staff complete a two-minute survey and see the summary together.",
-        "school": "The head and the lead choose the next strategy and reset the pairs.",
+        "short": "Review aggregate findings; consolidate or introduce the next strategy.",
+        "teachers": "Staff complete an optional, unnamed two-minute survey and review the aggregate summary together in fifteen minutes of staff-meeting time.",
+        "school": "The headteacher and lead decide whether to consolidate the strategy or introduce another. Review pairings; retain them where continuity is useful.",
         "playbook": "The half-term tally and summary."
       }
     ],
-    "again": "Next half term, start again with a new strategy and new pairs. One half term on its own is too little to change practice.",
-    "what": "A colleague watches a short piece of your teaching, you agree one small thing to work on, you see what it looks like done well, you practise it, and they come back to see it in use. Nobody judges the lesson, and it is separate from appraisal. The playbook is meant to stand in for a trained coach by supplying the strategy, the points to look for, the common errors and the inclusion notes. That is untested.",
+    "again": "Across half terms: at the next week 2 visit, review the carried-forward week 5 action step first, where a suitable opportunity exists. If a new strategy or pairing makes this impractical, plan a suitable follow-up within the existing allocation, or consolidate the previous strategy. The teacher shares only the agreed step with the next partner, not their previous coaching card. At the end of the school year agree how an outstanding step will be revisited in the next available cycle. Do not silently drop it or add unbudgeted visits. A single half term is not enough to establish lasting change.",
     "roles": [
-      "Teachers coach each other in pairs, or a trio where numbers are odd. Both partners visit and are visited.",
-      "The playbook lead, a member of your own staff, sets the pairs so that one partner is confident in the half term's strategy, and keeps the calendar and the tally.",
-      "The headteacher covers classes and is coached like everyone else. The head does not coach, because the head appraises every teacher."
+      "Teachers coach each other in pairs. Both visit and are visited.",
+      "Where numbers are odd, a trio uses a directed ring (A visits B, B visits C, C visits A); each person receives and provides one visit per round. Arrange expertise and appraiser exclusions for every link.",
+      "The playbook lead is a member of staff who coordinates the strategy, prepares models, supports coaching skills, arranges partnerships and maintains the calendar and tally.",
+      "The headteacher protects time, arranges or provides cover and is coached where teaching. The headteacher does not coach, because they appraise teachers. A headteacher who does not teach is not assigned a classroom visit.",
+      "Arrange non-reciprocal cover for any headteacher coaching outside the normal pair pattern; do not give another teacher extra duties without agreement.",
+      "Governors receive aggregate information only. ECT mentoring and induction tutor responsibilities remain distinct."
     ],
     "time": [
-      "One 45-minute staff meeting in week 1",
-      "For each teacher: about 25 minutes out of class, visiting a partner",
-      "For each teacher: about an hour of conversation, inside two staff meetings",
-      "Fifteen minutes of a staff meeting in week 6"
+      "Staff-meeting time per half term: 45 minutes in week 1; 30 minutes in week 2 and week 5 (45 minutes if a trio requires sequential conversations); 15 minutes in week 6.",
+      "Per teacher, about 25 minutes out of class to visit a partner (10 + 5 + 10).",
+      "Per teacher, about 60 minutes of reciprocal conversation across the two coaching meetings (30 minutes as teacher, 30 as visitor).",
+      "Each teacher receives about 25 minutes of classroom visits per half term, or 150 minutes across six half terms (18 visits)."
     ],
+    "timeNote": "These are core estimates, not a cap or entitlement. Initial coaching preparation, cover logistics, trio scheduling, headteacher arrangements and any additional lead visits must be separately planned and agreed. Name what existing directed activity is replaced; do not assume additional unpaid time.",
+    "conversationCaption": "The 15-minute coaching conversation: five stages, with suggested timings.",
     "conversation": [
       {
-        "t": "Say what you saw.",
-        "d": "Start with the step marked on the card: “I saw you…” Then the other points seen. No verdict on the lesson."
+        "t": "Notice and explore.",
+        "min": "3 min",
+        "d": "Start with the agreed step: “I noticed you…” Describe what happened without grading. Ask: “What did you notice about the pupils’ responses?” Distinguish observation from inference."
       },
       {
-        "t": "The teacher picks the next step.",
-        "d": "One point not yet secure. If all are seen, pick one to adapt for a pupil with SEND."
+        "t": "Choose one step.",
+        "min": "3 min",
+        "d": "The teacher chooses a precise, achievable action step with their partner’s support. Relate it to the intended learning and use the excellent execution criteria as prompts. Keep the same step if it needs consolidation."
       },
       {
-        "t": "Look at the model.",
-        "d": "Read that point and its common error together. The visitor shows it if they can."
+        "t": "Model.",
+        "min": "3 min",
+        "d": "Explore an agreed example: live demonstration, written script or existing video if available. Identify the essential features and why they matter. If neither partner is confident, seek an agreed model from the lead rather than improvising."
       },
       {
-        "t": "Rehearse.",
-        "d": "The teacher says and does it two or three times, as in a lesson this week. The visitor plays the class."
+        "t": "Rehearse and refine.",
+        "min": "4 min",
+        "d": "The teacher practises the step as it will be used in an upcoming lesson. The partner plays the class, gives specific feedback and supports a repeat or adjustment."
       },
       {
-        "t": "Mark the card.",
-        "d": "Mark the step on the printed card. After the week 2 visit, agree the lesson for the second look."
+        "t": "Commit.",
+        "min": "2 min",
+        "d": "Mark the step on the teacher-owned card. Agree when it will be used and the focus and timing of the next look."
       }
     ],
-    "sheetLead": "Each strategy has its own two-sided A5 coaching card, with its “excellent execution” points and common errors already filled in. Side 1 is for before the visit; side 2 is for during and after it. Print one for each visit. The teacher visited keeps it.",
+    "conversationNote": "Timings are guides, not a script for judging conversation quality.",
+    "stepTitle": "What makes a good action step?",
+    "stepLead": "One action the teacher can realistically rehearse and the visitor can see within a suitable five-minute episode. For example:",
+    "stepExamples": [
+      "Cold Calling: ask the question, allow thinking time, then name the pupil.",
+      "Mini-whiteboards: use one shared signal to reveal answers together.",
+      "Modelling: verbalise one decision in the worked example and explain why.",
+      "Think–Pair–Share: give individual thinking time before paired discussion."
+    ],
+    "stepNote": "These are examples to check against the strategy pages, not replacement execution criteria.",
+    "sheetLead": "Each strategy has its own two-sided A5 coaching card, with its excellent execution points and common errors taken from the strategy page. Side 1 supports preparation; side 2 supports observation, conversation, rehearsal and follow-up. Print one for each visit. The teacher visited retains the card.",
+    "sheetNote": "Cards ask for no pupil names or other personal pupil information, and no rating of the teacher. There is no central store of cards. I Do, We Do and You Do are playbook categories, not a compulsory lesson sequence.",
     "cardsPdf": "downloads/coaching-cards.pdf",
     /* the two-sided A5 coaching card for each strategy (#/coaching/visit/:id, and all of them at #/coaching/cards) */
     "card": {
       "name": "Coaching card",
-      "intro": "One card for each visit. Side 1 before the visit, side 2 during and after it. The teacher visited keeps the card.",
+      "intro": "One card for each visit. Side 1 before the visit, side 2 during and after it. The teacher visited retains the card.",
       "observe": "What are we observing?",
-      "lookFor": "Look for: “excellent execution”",
+      "lookFor": "Look for: excellent execution",
       "watchFor": "Watch for: common errors",
       "before": {
         "title": "Before the visit",
         "who": "Teacher and partner · 5 minutes, a day or two before",
         "prompts": [
-          { "t": "The step we will watch", "d": "One point from the list above, chosen by the teacher.", "num": true },
-          { "t": "When to come in", "d": "The lesson, and the 10 minutes when the strategy will be in use." },
-          { "t": "What pupils will be doing then", "d": "" },
-          { "t": "What we would see or hear if it works", "d": "One thing a visitor could notice in 10 minutes." },
-          { "t": "Pupils to notice, and any adaptation", "d": "Seat or initials, not names. Use the inclusion notes on the strategy page." }
+          { "t": "Agreed step", "d": "One point from the list above, chosen by the teacher.", "num": true },
+          { "t": "Intended pupil learning", "d": "What pupils should learn in this part of the lesson." },
+          { "t": "When to come in", "d": "The lesson, and the ten minutes when the strategy will be in use." },
+          { "t": "What we would see or hear if it works", "d": "One thing a visitor could notice in ten minutes." },
+          { "t": "Any adaptation", "d": "From the inclusion notes on the strategy page. No pupil names." }
         ],
-        "ready": "Partner: I have read the strategy page and looked at its model."
+        "ready": "Partner: I have read the strategy page and looked at the agreed model."
       },
       "during": {
         "title": "During the visit",
         "who": "Partner · 10 minutes",
-        "tick": "Mark the points you saw. They are numbered as on side 1. Start with the agreed step.",
-        "evidence": "Write what you see and hear, not what you think of it.",
+        "tick": "Mark the points you saw, starting with the agreed step. These are prompts, not a grade.",
+        "evidence": "Observed evidence, briefly: what you see and hear, not what you think of it.",
         "teacher": "Teacher said or did",
         "pupils": "Pupils said or did",
         "count": "One count, if useful: pupils seen responding",
@@ -1143,83 +1193,105 @@ window.PB = {
       "after": {
         "title": "After the visit",
         "who": "Both · 15 minutes, the same day or the next, with the strategy page on the table",
-        "lines": "The five lines, in order. No verdict on the lesson.",
-        "praise": "I saw you…",
+        "lines": "The five stages, in order. No verdict on the lesson.",
+        "praise": "I noticed you…",
         "step": "Its number:",
-        "stepWords": "This week I will…",
-        "model": ["Read the point and its error together", "Partner showed it"],
+        "stepWords": "Agreed step:",
+        "modelLabel": "Model used:",
+        "model": ["Live", "Script", "Video", "Lead’s model"],
         "rehearsed": "Times:",
-        "second": "Second look (week 2 card): date",
-        "secondResult": "The step was",
-        "carry": "Week 5 card: this step carries into next half term.",
+        "feedback": "Rehearsal feedback:",
+        "next": "Next opportunity (lesson, date):",
+        "second": "Second look: date",
+        "secondResult": "Follow-up:",
+        "status": ["Seen", "Partly seen", "Not yet seen", "No opportunity"],
+        "carry": "Week 5 card: agree when the step will be revisited next half term. Only the step is shared with a new partner.",
         "reflect": "Teacher: what did pupils do differently?"
       },
-      "foot": "For coaching only. Never used in appraisal, pay or capability. The teacher keeps this card and need show no one.",
+      "foot": "For coaching only. Never used in appraisal, pay or capability. The teacher retains this card and need show no one.",
       "print": "Print double-sided on A5 card, flipping on the long edge. With only A4 paper, choose “Fit to page”: each side prints on its own sheet."
     },
-    "agreementLead": "For the headteacher to agree with staff and union representatives before the first half term. Change the wording to suit your school, but keep the separation from appraisal. A copy to sign is in the pack.",
+    "agreementLead": "For the headteacher to agree with staff and recognised union representatives before starting. Adapt the wording to the school context while retaining separation from appraisal. A copy to sign is in the pack.",
     "agreement": [
-      "Coaching visits are made by a colleague with QTS who is not the teacher's appraiser. The lead takes a second look only where they are not that teacher's appraiser.",
-      "The dates of every visit are published at the start of the half term.",
-      "A visit lasts about 10 minutes and a second look about five. Nothing is graded.",
-      "The visitor looks only for the “excellent execution” points of the half term's strategy.",
-      "The conversation happens in private, in directed staff-meeting time.",
-      "The coaching card is the only record of what was seen. The teacher keeps it and need show no one.",
-      "The lead keeps a coded tally of visits and second-look results. Only the lead sees it, and it is shredded each July.",
-      "Nothing from coaching is used in appraisal, pay or capability. A safeguarding or serious conduct concern is the one exception and is reported under the school's usual policies.",
-      "Formal observation for appraisal, early career teachers or concerns is separate and follows the school's existing policy.",
-      "An early career teacher's partner is not their induction tutor, and coaching does not use induction time.",
-      "Either partner can have a pairing changed, without giving a reason.",
-      "This agreement is reviewed with staff at the end of each term."
+      "Coaching visits are by a colleague with QTS who is not the teacher’s appraiser. The lead takes an additional second look only if not that teacher’s appraiser and agreed in advance.",
+      "Dates are published at the start of the half term. Visits last approximately ten minutes; second looks approximately five. Nothing is graded.",
+      "The visitor focuses only on the agreed strategy and step. Conversations are private and take place in protected directed time.",
+      "The teacher retains their card and need show no one. Only the agreed step is shared with a new partner where required.",
+      "The lead records only coded completion and second-look outcomes. The code key is kept securely and separately. No individual coaching information is shared with the headteacher or governors.",
+      "Nothing from coaching is used in appraisal, pay or capability. Safeguarding or serious conduct concerns are reported under existing school policies; this is not a promise of absolute confidentiality.",
+      "Formal observations for appraisal, statutory ECT induction or concerns remain separate.",
+      "An ECT’s partner is not their induction tutor. Where practicable keep the reciprocal coach distinct from the statutory mentor; ensure roles and records are separate in every case. Coaching does not use protected statutory induction time or substitute for required induction, mentoring or ITTECF-related training where applicable.",
+      "Either partner may request a change without giving a reason.",
+      "The optional staff survey is unnamed. Do not collect identifiable free text or report small groups where individuals could be inferred.",
+      "The coded tally and key are destroyed each July, subject to the school’s approved retention requirements. Only non-identifiable summaries remain. List the tally in the staff privacy notice. Coded records with a key are pseudonymised, not anonymous.",
+      "Review the agreement with staff each term."
     ],
-    "agreementNote": "The NEU and NASUWT each publish guidance that limits classroom observation. It is union policy, not law, and it changes, so read the current versions. In this model each teacher is visited about 18 times a year, for an estimated two and a half hours in total. Agree with staff and their representatives, in writing and before starting, how coaching visits are treated.",
+    "agreementNote": "Check the applicable employment arrangements before implementation, and agree in writing how the approximately 18 coaching visits per year are treated alongside other observations.",
+    "researchLead": "Research on instructional coaching is promising but does not establish the effectiveness of our specific model. The St Anne’s model is an evidence-informed, school-designed, unvalidated pilot.",
+    "researchMore": "The studies behind this",
     "research": [
-      "The review most often quoted pooled 60 studies and found coaching improved teaching and, less strongly, reading results. For general teaching strategies the gain in results was not significant. None was British, most combined coaching with other training, and effects were smaller in large programmes.",
-      "We know of no completed English trial that tests coaching on its own against pupil results.",
-      "One small US trial paired a teacher with a colleague strong in the same skill, with no formal training described. Pupils of the weaker partner gained, but only in well-matched pairs, so pairs here are set by strategy.",
-      "Watching each other teach is not enough. An English secondary trial of structured peer observation found no gain in results. This model adds a step, a model, a rehearsal and a second look. The combination has not been tested."
+      "The causal meta-analysis by Kraft, Blazar and Hogan (2018) pooled 60 studies and reported positive average effects on instruction and achievement. Effects varied, and were smaller in larger programmes. The evidence has important limitations concerning general teaching strategies, the US evidence base and bundled programmes.",
+      "Papay and colleagues’ field experiment suggests that pairing teachers with colleagues who have complementary strengths can help, but it does not validate all reciprocal coaching models.",
+      "An English secondary trial of structured peer observation (the EEF’s Teacher Observation trial) did not improve attainment. Observation alone is not sufficient evidence of improvement.",
+      "Our design combines shared strategy knowledge, precise goals, modelling, rehearsal, feedback and follow-up. Research on coaching at scale emphasises coaching expertise and the enabling conditions of vision, culture, systems and capacity, and acknowledges that its own model had not been empirically evaluated at the time of writing. These are design principles, not proof that our model works."
+    ],
+    "tocCaption": "Our theory of change: an intended pathway, not evidence that this model improves attainment.",
+    "toc": [
+      { "t": "Enabling conditions", "d": "Shared purpose, trust, protected time, models and coaching expertise" },
+      { "t": "Coaching activities", "d": "Learning, observation, precise steps, modelling, rehearsal and follow-up" },
+      { "t": "Teacher development", "d": "Knowledge, motivation, professional judgement and technical skill" },
+      { "t": "Classroom practice", "d": "More effective and responsive implementation of teaching strategies" },
+      { "t": "Intended pupil outcomes: not yet established", "d": "Improved learning, participation and independence" }
     ],
     "canTell": [
-      "Whether the planned visits and conversations happened",
-      "Whether the step was seen on the second look",
-      "Whether staff accept it and find it workable"
+      "Whether planned visits and conversations occurred",
+      "Whether a step was observed at follow-up",
+      "Whether staff find coaching useful, manageable and trustworthy"
     ],
     "cannotTell": [
-      "Whether pupil attainment has risen. Do not expect to see that in the first year.",
-      "Whether a change was caused by coaching and not by something else"
+      "Whether a change was caused by coaching",
+      "Whether a short visit demonstrates sustained practice",
+      "Whether attainment rose because of this model"
     ],
-    "researchNote": "The reasons are set out in St Anne's research report, Instructional coaching in primary schools (November 2026). It is an unproven pilot.",
-    "leadIntro": "The lead is a member of the school's own staff, usually a deputy head or the teaching and learning lead.",
+    "researchNote": "Review feasibility and acceptability before making claims about effects on pupils. Do not use short-term attainment as a coaching success target.",
+    "leadIntro": "The lead is a member of the school’s own staff who coordinates the strategy, prepares models, supports coaching skills, arranges partnerships and maintains the calendar and tally.",
     "leadWeeks": [
       {
+        "when": "Before the first cycle",
+        "what": "Establish the purpose and agreement. Model a complete 15-minute coaching conversation. Use a shared classroom scenario to practise noticing evidence, choosing a step, modelling, rehearsal and feedback. Check confidence and provide ongoing support. Plan this within agreed directed time; it is not accredited training."
+      },
+      {
         "when": "Before week 1",
-        "what": "Choose the strategy with the head and set the pairs. Ask a confident colleague to model it. Reserve the first 30 minutes of the week 2 and week 5 staff meetings for conversations (45 for a trio), and put every visit on that day or the day before. Name two people for cover, publish the dates and say what the coaching time replaces."
+        "what": "Choose the strategy with the headteacher. Set pairs by relevant expertise and compatibility, excluding appraisers. Prepare a credible model. Reserve 30 minutes in the week 2 and week 5 staff meetings (45 for sequential trio conversations). Arrange visits on that day or the day before, name cover staff, publish dates and state what activity coaching replaces."
       },
       {
         "when": "Week 1",
-        "what": "Run the staff meeting. In the first half term, hand out the survey."
+        "what": "Run the strategy session. In the first half term offer a baseline survey of confidence, workload expectations and trust (not a teacher-performance baseline)."
       },
       {
         "when": "Weeks 2 to 5",
-        "what": "Tick each visit and conversation on the tally as it happens. Rebook any that slip, the same week. If you appraise no one, take a second look yourself in two or three classrooms."
+        "what": "Tick visits and conversations on the tally; rebook missed visits in the same week where possible. Support coaching skills through shared examples and practice, without collecting private cards. Optional lead follow-up in two or three classrooms only where agreed and where the lead is not the appraiser; account for the extra time and observation load. If the lead appraises any teacher, do not grant them access to identifiable coaching outcomes for that teacher: assign tally custody to an agreed non-appraising colleague or use non-identifiable aggregation. If this cannot be achieved, redesign the data collection before starting."
       },
       {
         "when": "Week 6",
-        "what": "Hand out the survey. Complete the summary and take it to staff for 15 minutes. Agree the next strategy with the head and report to governors."
+        "what": "Offer the survey, complete the summary, discuss it for 15 minutes with staff and report aggregates to governors. Decide whether to consolidate or introduce a new strategy. Record barriers, actions and continuity arrangements."
       }
     ],
     "slips": [
-      "Visits are cancelled. Rebook them the same week. The head covers.",
-      "The conversation becomes a chat. Put the coaching card on the table and go through the five lines in order.",
-      "The step is too big. A step is one thing a visitor could see in five minutes.",
-      "Fewer than three-quarters of visits happened. Repeat the strategy next half term before starting a new one.",
-      "It feels like monitoring. Read the coaching agreement together again, and check the head is not visiting."
+      "Visits are cancelled: rebook them.",
+      "Conversations drift: return to the five stages.",
+      "Steps are too big: shrink them.",
+      "Modelling is uncertain: use the agreed model.",
+      "Rehearsal is weak: repeat it with precise feedback.",
+      "Coaching feels like monitoring: review the agreement.",
+      "Fewer than three-quarters of planned visits occurred: repeat the strategy next half term, as the original pilot rule. This is a local feasibility trigger, not a research-derived threshold. Address the cause rather than blaming teachers."
     ],
     "rules": [
-      "Nothing from coaching is used in appraisal, pay or capability, and teachers are not graded.",
-      "Teachers are recorded on the tally by code. The lead keeps the key locked away separately.",
-      "The staff survey is optional and unnamed.",
-      "The coded rows and the key are shredded each July. Only the summaries are kept, and the tally is listed in the staff privacy notice."
+      "No new central teacher-level coaching record.",
+      "Keep the coded tally and key separate and secure; limit custody to agreed non-appraising staff.",
+      "The survey is optional and unnamed.",
+      "Destroy rows and key each July in line with approved retention requirements; retain only aggregate summaries.",
+      "Check the privacy notice. Do not publish small-cell results."
     ],
     "packNote": "The pack also holds the run sheets for the introduction session and the week 1 staff meeting, the coaching agreement to sign, the staff survey and the half-term tally and summary."
   },

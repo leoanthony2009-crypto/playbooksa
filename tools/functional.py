@@ -335,8 +335,9 @@ try:
     page.on("response", lambda r: sizes.append((r.url.split("/")[-1], int(r.headers.get("content-length","0") or 0))))
     page.goto(U+"#/"); page.wait_for_timeout(1800); total=sum(x[1] for x in sizes)
     # Budget is for uncompressed file sizes (the host compresses them). Batch 1 landed at 697 KB; Batch 2 adds about
-    # 10 KB of layout code, so the budget is 750 KB. It was 1.37 MB before the crest was fixed.
-    ok("first load is under 750 KB uncompressed and does not fetch the large crest", total<750000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # 10 KB of layout code, so the budget was 750 KB. The coaching cards (December 2026) add about 18 KB of code and
+    # styles (about 4 KB compressed), so it is now 770 KB. It was 1.37 MB before the crest was fixed.
+    ok("first load is under 770 KB uncompressed and does not fetch the large crest", total<770000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout

@@ -3538,7 +3538,7 @@ function StrategyDetail({
   }, React.createElement(Icon, {
     name: "check-circle",
     size: 18
-  }), "Coaching visit sheet"), React.createElement("button", {
+  }), "Coaching card"), React.createElement("button", {
     className: "act-btn",
     onClick: () => window.print()
   }, React.createElement(Icon, {
@@ -3586,7 +3586,7 @@ function StrategyDetail({
   }, React.createElement(Icon, {
     name: "check-circle",
     size: 18
-  }), "Coaching visit sheet"), React.createElement("button", {
+  }), "Coaching card"), React.createElement("button", {
     className: "act-btn",
     onClick: () => window.print()
   }, React.createElement(Icon, {
@@ -3939,7 +3939,7 @@ function QRCard({
   const C = ctx.content;
   const phase = C.phases.find(p => p.id === s.phase);
   const evidence = (s.research || []).map(rid => C.research.find(r => r.id === rid)).filter(Boolean);
-  /* ord: numbered. tick: numbered to match the coaching visit sheet, with a box to mark the chosen step.
+  /* ord: numbered. tick: numbered to match the coaching card, with a box to mark the chosen step.
      note: a line of small print under the list. */
   const Col = (title, icon, items, ord, opts) => items && items.length ? React.createElement("div", {
     className: "qr-col"

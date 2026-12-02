@@ -1226,13 +1226,13 @@ window.PB = {
       "The coded tally and key are destroyed each July, subject to the school’s approved retention requirements. Only non-identifiable summaries remain. List the tally in the staff privacy notice. Coded records with a key are pseudonymised, not anonymous.",
       "Review the agreement with staff each term."
     ],
-    "agreementNote": "The NEU and NASUWT publish observation guidance. Check the current versions and the applicable employment arrangements before implementation. Agree in writing how the approximately 18 coaching visits per year are treated alongside other observations. Union guidance is not law, and coaching is not automatically exempt from observation limits.",
+    "agreementNote": "Check the applicable employment arrangements before implementation, and agree in writing how the approximately 18 coaching visits per year are treated alongside other observations.",
     "researchLead": "Research on instructional coaching is promising but does not establish the effectiveness of our specific model. The St Anne’s model is an evidence-informed, school-designed, unvalidated pilot.",
     "researchMore": "The studies behind this",
     "research": [
-      "The causal meta-analysis by Kraft, Blazar and Hogan (2018) pooled 60 studies and reported positive average effects on instruction and achievement. Effects varied, and were smaller in larger programmes. The St Anne’s research summary also reports important limitations concerning general teaching strategies, the US evidence base and bundled programmes.",
+      "The causal meta-analysis by Kraft, Blazar and Hogan (2018) pooled 60 studies and reported positive average effects on instruction and achievement. Effects varied, and were smaller in larger programmes. The evidence has important limitations concerning general teaching strategies, the US evidence base and bundled programmes.",
       "Papay and colleagues’ field experiment suggests that pairing teachers with colleagues who have complementary strengths can help, but it does not validate all reciprocal coaching models.",
-      "The St Anne’s summary also identifies an English secondary trial of structured peer observation (the EEF’s Teacher Observation trial) without improved attainment. Observation alone is not sufficient evidence of improvement.",
+      "An English secondary trial of structured peer observation (the EEF’s Teacher Observation trial) did not improve attainment. Observation alone is not sufficient evidence of improvement.",
       "Our design combines shared strategy knowledge, precise goals, modelling, rehearsal, feedback and follow-up. Research on coaching at scale emphasises coaching expertise and the enabling conditions of vision, culture, systems and capacity, and acknowledges that its own model had not been empirically evaluated at the time of writing. These are design principles, not proof that our model works."
     ],
     "tocCaption": "Our theory of change: an intended pathway, not evidence that this model improves attainment.",
@@ -1253,7 +1253,7 @@ window.PB = {
       "Whether a short visit demonstrates sustained practice",
       "Whether attainment rose because of this model"
     ],
-    "researchNote": "Review feasibility and acceptability before making claims about effects on pupils. Do not use short-term attainment as a coaching success target. The reasons are set out in St Anne’s research report, Instructional coaching in primary schools (November 2026).",
+    "researchNote": "Review feasibility and acceptability before making claims about effects on pupils. Do not use short-term attainment as a coaching success target.",
     "leadIntro": "The lead is a member of the school’s own staff who coordinates the strategy, prepares models, supports coaching skills, arranges partnerships and maintains the calendar and tally.",
     "leadWeeks": [
       {

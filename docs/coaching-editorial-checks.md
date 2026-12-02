@@ -4,18 +4,18 @@ Not shown on the site. The December 2026 rebuild of `#/coaching`, the coaching c
 
 ## Research
 
-- **Research report.** The page and pack name *Instructional coaching in primary schools* (St Anne's, November 2026). The report is not in this repository, so it is named but not linked. TODO: add the report (or a public link to it) and link it from `coaching.researchNote`, after checking its references.
+- **Research report.** At Wendell's request (2 December 2026) the page and pack do not name or link the St Anne's research report, and claims are no longer attributed to "the St Anne's summary".
 - **Kraft, Blazar & Hogan (2018)**, Review of Educational Research, 88(4), 547–588. https://doi.org/10.3102/0034654318759268 — check the wording "pooled 60 studies … positive average effects on instruction and achievement … smaller in larger programmes" against the paper.
 - **Papay, Taylor, Tyler & Laski (2020)**, American Economic Journal: Economic Policy, 12(1), 359–388. https://doi.org/10.1257/pol.20170709 — check "complementary strengths".
-- **English secondary peer-observation trial.** The page now names it as the EEF's Teacher Observation trial, taken from the project's research report (82 secondary schools, 0 months' progress). Verify against the EEF evaluation before publishing.
+- **English secondary peer-observation trial.** The page now names it as the EEF's Teacher Observation trial, (82 secondary schools, 0 months' progress). Verify against the EEF evaluation before publishing.
 - **Coaching at scale (Steplab, Part C).** The handover's source excerpt has no bibliographic details, so the page does not name Steplab; it says "research on coaching at scale". Confirm the source before any attribution.
 - EEF (2021) *Effective Professional Development*; Sims et al. (2021); Kennedy (2016), Review of Educational Research, 86(4), 945–980 (https://doi.org/10.3102/0034654315626800). Listed for checking; not cited on the page.
 - No reference links are published on the site. Do not add citations to claims they do not support.
 
-## Statutory and union
+## Statutory and employment
 
 - Current statutory ECT induction guidance and ITTECF requirements: check agreement term 8 and the pack's agreement page.
-- Current NEU and NASUWT observation guidance and the school's employment arrangements: agree in writing how the approximately 18 visits a year are treated. The page does not say union guidance is law or that coaching is exempt from observation limits.
+- At Wendell's request (2 December 2026) the page and pack do not include union observation guidance. They still ask the school to check its employment arrangements and agree in writing how the approximately 18 visits a year are treated. Recognised union representatives are still named as parties to the agreement.
 - Data protection: the coded tally is pseudonymised, not anonymous. Add it to the staff privacy notice and confirm the retention period before July destruction.
 
 ## Decisions requiring school sign-off (from the handover)

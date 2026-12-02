@@ -158,23 +158,33 @@ try:
     card.click(); page.wait_for_timeout(600)
     ok("coaching route", page.url.endswith("#/coaching") and page.locator(".coach-week").count()==5 and page.locator("main h1").inner_text().strip()=="Instructional Coaching with the playbook", page.url)
     ok("coaching page: 12 agreement terms and 5 conversation lines", page.locator(".coach-terms li").count()==12 and page.locator(".coach-lines li").count()==5)
-    ok("coaching page lists a visit sheet for all 15 strategies", page.locator(".coach-sheets a").count()==15, page.locator(".coach-sheets a").count())
+    ok("coaching page lists a coaching card for all 15 strategies", page.locator(".coach-sheets a").count()==15, page.locator(".coach-sheets a").count())
     ok("heading order has no skips on coaching page", page.evaluate("()=>{const hs=[...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h=>+h.tagName[1]);let ok=true;for(let i=1;i<hs.length;i++) if(hs[i]>hs[i-1]+1) ok=false;return ok}"))
-    pdf=page.locator(".coach a[download]").get_attribute("href"); r=page.request.get(U.rsplit("/",1)[0]+"/"+pdf)
+    pdf=page.locator(".coach a[download]").first.get_attribute("href"); r=page.request.get(U.rsplit("/",1)[0]+"/"+pdf)
     ok("coaching pack PDF is served", r.status==200 and r.body()[:4]==b"%PDF", r.status)
+    cpdf=page.locator("#coach-sheets a[download]").get_attribute("href"); r=page.request.get(U.rsplit("/",1)[0]+"/"+cpdf)
+    ok("coaching cards PDF is linked from the coaching page and served", cpdf.endswith("coaching-cards.pdf") and r.status==200 and r.body()[:4]==b"%PDF", (cpdf, r.status))
     page.click(".coach-sheets a:has-text('Mini-whiteboards')"); page.wait_for_timeout(600)
     n=page.evaluate("()=>window.PB.strategies.find(s=>s.id==='mini-whiteboards').excellent.length")
-    ok("visit sheet route pre-fills the strategy's excellent execution points", page.url.endswith("#/coaching/visit/mini-whiteboards") and page.locator(".cv-table tbody tr").count()==n and n>0, page.url)
-    ok("visit sheet hides the site footer", page.locator("footer.footer").count()==0)
-    nav(page,"#/coaching/visit/not-a-strategy",500); ok("unknown visit sheet shows Not found, no crash", "Not found" in page.locator("main").inner_text())
-    nav(page,"#/strategy/modelling",700); page.click(".act-btn:has-text('Coaching visit sheet')"); page.wait_for_timeout(500)
-    ok("strategy page links to its coaching visit sheet", page.url.endswith("#/coaching/visit/modelling"), page.url)
+    ne=page.evaluate("()=>window.PB.strategies.find(s=>s.id==='mini-whiteboards').errors.length")
+    ok("coaching card route pre-fills the strategy's excellent execution points and common errors", page.url.endswith("#/coaching/visit/mini-whiteboards") and page.locator(".cc-points li").count()==n and n>0 and page.locator(".cc-errors li").count()==ne and page.locator(".cc-grid thead th").count()==n+1, page.url)
+    ok("coaching card has two sides: before, then during and after", page.locator(".cc-side").count()==2 and page.locator(".cc-s1 .cc-before").count()==1 and page.locator(".cc-s2 .cc-during").count()==1 and page.locator(".cc-s2 .cc-after").count()==1 and page.locator(".cc-after .cc-lines > li").count()==5)
+    ok("coaching card hides the site footer", page.locator("footer.footer").count()==0)
+    page.emulate_media(media="print"); page.add_style_tag(content=".cc-page{width:132mm !important}"); page.wait_for_timeout(300)
+    fit=page.evaluate("()=>[...document.querySelectorAll('.cc-side')].map(e=>[e.scrollHeight<=e.clientHeight, getComputedStyle(e).page])")
+    ok("coaching card: each side fits one A5 page in print", all(f[0] and f[1]=="coachcard" for f in fit), fit)
+    page.emulate_media(media="screen")
+    nav(page,"#/coaching/visit/not-a-strategy",500); ok("unknown coaching card shows Not found, no crash", "Not found" in page.locator("main").inner_text())
+    nav(page,"#/coaching/cards",800)
+    ok("all coaching cards: 30 sides (15 strategies x 2), no site footer", page.locator(".cc-side").count()==30 and page.locator("footer.footer").count()==0, page.locator(".cc-side").count())
+    nav(page,"#/strategy/modelling",700); page.click(".act-btn:has-text('Coaching card')"); page.wait_for_timeout(500)
+    ok("strategy page links to its coaching card", page.url.endswith("#/coaching/visit/modelling"), page.url)
     page.evaluate("()=>{const c=JSON.parse(JSON.stringify(window.PB)); delete c.coaching; localStorage.setItem('pbpro-content-v1',JSON.stringify(c))}"); nav(page,"#/coaching",500); page.reload(); page.wait_for_timeout(900)
     ok("saved 3.0 content without a coaching section still gets the coaching page", page.locator(".coach-week").count()==5)
     ok("coaching pages: no console or page errors, no CSP violations", not errs, errs[:3])
     ctx.close()
     m,mp,merrs,mfails,mh=ctx_with(b,390,844); nav(mp,"#/",800); mp.evaluate(GATE); mp.reload(); mp.wait_for_timeout(900)
-    for r in ["#/coaching","#/coaching/visit/cold-calling"]:
+    for r in ["#/coaching","#/coaching/visit/cold-calling","#/coaching/cards"]:
         nav(mp,r); sw=mp.evaluate("()=>document.documentElement.scrollWidth"); ok("mobile no horizontal overflow "+r, sw<=390, sw)
     m.close()
     # =====================================================================================
@@ -292,7 +302,7 @@ try:
     ok("confirming clears notes, plan, tried marks and the gate flag, and leaves device edits alone", all(LSJ(page,k) is None for k in ["pbpro-notes-v1","pbpro-plan-v1","pbpro-tried-v1","pbpro-access-v1"]) and LSJ(page,"pbpro-edits-v1") is not None and page.locator(".gate").count()==1)
     c1.close()
     # ---------- P1-3: accessibility ----------
-    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/print"]
+    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/coaching/cards","#/print"]
     axe_path=next((q for q in [ROOT/"tools"/"node_modules"/"axe-core"/"axe.min.js", ROOT/"node_modules"/"axe-core"/"axe.min.js"] if q.exists()), None)
     AXE="async()=>{const r=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']});return r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].target.join(' '))}"
     titles=set()
@@ -309,7 +319,7 @@ try:
                 if v: bad.append(r+": "+"; ".join(v[:3]))
             s=page.evaluate("()=>[...document.querySelectorAll('a[href],button,input,select,summary,[role=button],[tabindex=\"0\"]')].filter(e=>{const r=e.getBoundingClientRect();const st=getComputedStyle(e);return r.width>0&&r.height>0&&st.visibility!='hidden'&&(r.width<24||r.height<24)&&!(e.tagName=='A'&&st.display=='inline'&&e.closest('p,li,span'))}).map(e=>(e.innerText||e.className).trim().slice(0,30)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height))")
             if s: small.append(r+": "+", ".join(s[:3]))
-        if axe_path: ok(f"axe-core: no WCAG A/AA violations on any of the 11 routes at {w}px", not bad, bad[:4])
+        if axe_path: ok(f"axe-core: no WCAG A/AA violations on any of the {len(ROUTES)} routes at {w}px", not bad, bad[:4])
         ok(f"no interactive target smaller than 24px at {w}px", not small, small[:4])
         if axe_path:
             nav(page,"#/",600); page.keyboard.press("/"); page.wait_for_timeout(250); page.fill(".search-field input","dyslexia"); page.wait_for_timeout(250); page.add_script_tag(path=str(axe_path)); v=page.evaluate(AXE)
@@ -325,8 +335,9 @@ try:
     page.on("response", lambda r: sizes.append((r.url.split("/")[-1], int(r.headers.get("content-length","0") or 0))))
     page.goto(U+"#/"); page.wait_for_timeout(1800); total=sum(x[1] for x in sizes)
     # Budget is for uncompressed file sizes (the host compresses them). Batch 1 landed at 697 KB; Batch 2 adds about
-    # 10 KB of layout code, so the budget is 750 KB. It was 1.37 MB before the crest was fixed.
-    ok("first load is under 750 KB uncompressed and does not fetch the large crest", total<750000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # 10 KB of layout code, so the budget was 750 KB. The coaching cards (December 2026) add about 18 KB of code and
+    # styles (about 4 KB compressed), so it is now 770 KB. It was 1.37 MB before the crest was fixed.
+    ok("first load is under 770 KB uncompressed and does not fetch the large crest", total<770000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout
@@ -374,10 +385,10 @@ try:
     ok("phone strategy: 'You could use this when' and routines are folded, with their headings showing", page.locator("#sec-use .block-toggle").get_attribute("aria-expanded")=="false" and not page.locator("#sec-use .block-body").is_visible() and page.locator("#sec-routines .block-toggle").is_visible())
     page.click("#sec-use .block-toggle"); page.wait_for_timeout(200)
     ok("phone strategy: a folded section opens from its heading", page.locator("#sec-use .block-toggle").get_attribute("aria-expanded")=="true" and page.locator("#sec-use .block-body li").count()>=3 and page.locator("#sec-use .block-body").is_visible())
-    ok("phone strategy: one action row; 'More' holds the card, the visit sheet and print", page.locator(".dt-actions-phone > .act-btn").count()==2 and page.locator(".dt-more").count()==0)
+    ok("phone strategy: one action row; 'More' holds the card, the coaching card and print", page.locator(".dt-actions-phone > .act-btn").count()==2 and page.locator(".dt-more").count()==0)
     page.click(".act-more"); page.wait_for_timeout(200)
     ok("phone strategy: 'More' opens the other three actions", page.locator(".act-more").get_attribute("aria-expanded")=="true" and page.locator(".dt-more .act-btn").count()==3)
-    page.click(".dt-more .act-btn:has-text('Coaching visit sheet')"); page.wait_for_timeout(600); ok("phone strategy: the visit sheet is still reachable", page.url.endswith("#/coaching/visit/modelling"))
+    page.click(".dt-more .act-btn:has-text('Coaching card')"); page.wait_for_timeout(600); ok("phone strategy: the coaching card is still reachable", page.url.endswith("#/coaching/visit/modelling"))
     nav(page,"#/strategy/modelling",600); page.click(".dt-jump-btn:has-text('Inclusion')"); page.wait_for_timeout(400)
     ok("phone strategy: the jump row goes to Inclusion and moves focus there", page.evaluate("()=>{const e=document.getElementById('send-adaptations');const r=e.getBoundingClientRect();return r.top>=0&&r.top<200&&document.activeElement===e}"))
     ok("phone strategy: reflection sits below the guidance and still saves", page.evaluate(TOP,".journal")>page.evaluate(TOP,"#send-adaptations"))
@@ -510,8 +521,9 @@ try:
     page.evaluate(SEEDREC({"strategies/modelling/hidden":U1(True)})); page.reload(); page.wait_for_timeout(700)
     hid=[]
     for r_ in ["#/strategy/modelling","#/card/modelling","#/coaching/visit/modelling"]:
-        nav(page,r_,500); hid.append("not in use at the moment" in page.locator("main, #root").first.inner_text() and page.locator(".qr-card, .cv-sheet, #sec-steps").count()==0)
-    ok("a hidden strategy is not shown at its page, card or visit-sheet address", all(hid), hid)
+        nav(page,r_,500); hid.append("not in use at the moment" in page.locator("main, #root").first.inner_text() and page.locator(".qr-card, .cc-side, #sec-steps").count()==0)
+    nav(page,"#/coaching/cards",600); hid.append(page.locator(".cc-side").count()==28)
+    ok("a hidden strategy is not shown at its page, card or coaching-card address, nor in all coaching cards", all(hid), hid)
     if axe_path:
         page.add_script_tag(path=str(axe_path)); v=page.evaluate(AXE); ok("axe-core: no violations on the hidden-strategy page", not v, v[:3])
     nav(page,"#/card/cold-calling",500); ok("other cards still open while one strategy is hidden", page.locator(".qr-list").count()>=3)

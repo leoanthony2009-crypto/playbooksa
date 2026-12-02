@@ -2145,6 +2145,16 @@ button.sf-esc{cursor:pointer; font:inherit}
   .meet-for{margin:0 0 10px; font-size:12.5px; line-height:1.45; color:var(--ink-500)}
 }
 
+/* ---- Enquiry form (#/enquiry): open without the access gate ---- */
+.gate.enquiry{position:static; min-height:100vh}
+.gate-field textarea{width:100%; padding:11px 13px; border:1.5px solid var(--line-strong); border-radius:var(--r-sm); background:var(--card);
+  font-family:var(--sans); font-size:16px; line-height:1.5; color:var(--ink-900); resize:vertical}
+.gate-field textarea:focus{outline:none; border-color:var(--green-600); box-shadow:0 0 0 3px rgba(22,99,59,.18)}
+.gate.enquiry .gate-note{color:var(--ink-500)}
+.gate.enquiry .gate-note a{color:var(--green-700); font-weight:700}
+.enq-done .gate-btn{margin-top:18px; text-decoration:none}
+@media print{.gate.enquiry{display:none}}
+
 /* ============================================================================
    Coaching card — print: each side is one A5 page (148 x 210 mm)
    ============================================================================ */

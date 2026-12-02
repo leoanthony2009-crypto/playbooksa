@@ -562,6 +562,30 @@ try:
         ok(f"'{q}': search says there is no guidance specific to it", "No guidance specific to" in page.locator(".search-results").inner_text() and page.locator("#search-listbox [role=option]").count()==15)
         page.keyboard.press("Escape"); page.wait_for_timeout(150)
     ok("editing fixes run: no console or page errors", not errs, errs[:3]); c1.close()
+    # =====================================================================================
+    # Enquiry form, 24 November 2026
+    # =====================================================================================
+    c1,page,errs,fails,hosts=ctx_with(b); posts=[]
+    page.route("**/", lambda route: (posts.append(route.request.post_data), route.fulfill(status=200, body="ok")) if route.request.method=="POST" else route.continue_())
+    page.goto(U+"#/enquiry"); page.wait_for_timeout(900)
+    ok("the enquiry form opens without the access gate", page.locator(".enquiry h1").inner_text()=="Ask about the playbook" and page.locator("#gate-name").count()==0 and "Enquiry" in page.title())
+    if axe_path:
+        page.add_script_tag(path=str(axe_path)); v=page.evaluate(AXE); ok("axe-core: no violations on the enquiry form", not v, v[:3])
+    page.click(".enquiry .gate-btn"); page.wait_for_timeout(200)
+    ok("enquiry: name is required and nothing is sent", page.evaluate("()=>document.activeElement.id")=="enq-name" and page.locator("#enq-err").count()==1 and not posts)
+    page.fill("#enq-name","QA Tester"); page.fill("#enq-email","bad"); page.click(".enquiry .gate-btn"); page.wait_for_timeout(200)
+    ok("enquiry: a bad email is refused and nothing is sent", page.locator("#enq-email[aria-invalid='true']").count()==1 and not posts)
+    page.fill("#enq-email","qa@example.org"); page.fill("#enq-school","Test Primary"); page.select_option("#enq-interest","A 45-minute introduction"); page.fill("#enq-message","Hello"); page.click(".enquiry .gate-btn"); page.wait_for_timeout(600)
+    hidden=set(re.findall(r'name="([^"]+)"', re.search(r'<form name="playbook-enquiry".*?</form>', open(site+"/index.html").read(), re.S).group(0)))-{"playbook-enquiry"}|{"form-name"}
+    sent=set(k.split("=")[0] for k in (posts[0] if posts else "").split("&"))
+    ok("enquiry: the fields sent match the hidden Netlify form, and the page says it was sent", len(posts)==1 and sent==hidden and "has been sent" in page.locator(".enq-done").inner_text(), f"sent={sorted(sent)} hidden={sorted(hidden)}")
+    ok("enquiry: sending does not open the playbook or store anything in the browser", page.evaluate("()=>localStorage.length")==0)
+    page.unroute("**/"); page.route("**/", lambda route: route.fulfill(status=500, body="no") if route.request.method=="POST" else route.continue_())
+    page.reload(); page.wait_for_timeout(700); page.fill("#enq-name","QA"); page.fill("#enq-email","qa@example.org"); page.fill("#enq-school","T"); page.click(".enquiry .gate-btn"); page.wait_for_timeout(600)
+    ok("enquiry: a failed send is reported and the form is kept", "could not be sent" in page.locator(".enquiry").inner_text() and page.input_value("#enq-name")=="QA")
+    page.set_viewport_size({"width":390,"height":844}); page.wait_for_timeout(200)
+    ok("enquiry: fits a phone without sideways scroll", page.evaluate("()=>document.documentElement.scrollWidth")<=390)
+    ok("enquiry run: no page errors", not [e for e in errs if "500" not in e], errs[:3]); c1.close()
     # reduced motion
     rm,rp,_,_,_=ctx_with(b,reduced_motion="reduce"); nav(rp,"#/",800); rp.evaluate(GATE); rp.reload(); rp.wait_for_timeout(800)
     ok("reduced motion honoured", float(rp.evaluate("()=>parseFloat(getComputedStyle(document.querySelector('.view-enter')||document.body).animationDuration)") or 0) <= 0.01)

@@ -2788,6 +2788,147 @@ function firstSentence(t) {
   const m = String(t || "").match(/^.*?[.!?](?=\s|$)/);
   return m ? m[0] : String(t || "");
 }
+/* ---- "I Do · We Do · You Do" heading --------------------------------------
+   Each phase word is a button. Pointing at it (mouse) or moving to it (keyboard) opens a
+   small panel naming the phase (Explicit Instruction, Active Practice, Independent Practice)
+   and listing its strategies as links. Clicking the word goes to that phase's section below.
+   On a touch screen the first tap opens the panel and a second tap goes to the section. */
+function PhaseWord({
+  phase
+}) {
+  const ctx = useCtx();
+  const [open, setOpen] = React.useState(false);
+  const wrapRef = React.useRef(null);
+  const btnRef = React.useRef(null);
+  const timer = React.useRef(0);
+  const ptr = React.useRef({ type: "", wasOpen: false });
+  const quiet = React.useRef(false);   /* focus returned by Escape must not reopen the panel */
+  const panelId = "pw-panel-" + phase.id;
+  const strats = ctx.content.strategies.filter(s => s.phase === phase.id && !s.hidden);
+  const show = () => { clearTimeout(timer.current); setOpen(true); };
+  const hideSoon = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 180); };
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  React.useEffect(() => {
+    if (!open) return;
+    const onDoc = e => { if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false); };
+    const onKey = e => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      if (wrapRef.current && wrapRef.current.contains(document.activeElement) && btnRef.current) {
+        quiet.current = true;
+        btnRef.current.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const jump = () => {
+    setOpen(false);
+    const toPhase = () => {
+      scrollToId("phase-" + phase.id);
+      const t = document.getElementById("phase-" + phase.id);
+      if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+    };
+    /* a filter showing another phase would hide the section, so show all first */
+    if (ctx.filter !== "all" && ctx.filter !== phase.id) { ctx.setFilter("all"); setTimeout(toPhase, 60); } else toPhase();
+  };
+  return React.createElement("span", {
+    className: "pw" + (open ? " open" : ""),
+    ref: wrapRef,
+    style: phaseVars(phase.id),
+    onPointerEnter: e => { if (e.pointerType === "mouse") show(); },
+    onPointerLeave: e => { if (e.pointerType === "mouse") hideSoon(); },
+    onBlur: e => { if (!wrapRef.current || !wrapRef.current.contains(e.relatedTarget)) setOpen(false); }
+  }, React.createElement("button", {
+    type: "button",
+    ref: btnRef,
+    className: "pw-btn",
+    "aria-expanded": open,
+    "aria-controls": panelId,
+    title: phase.name,
+    onPointerDown: e => { ptr.current = { type: e.pointerType, wasOpen: open }; },
+    onFocus: () => {
+      if (quiet.current) { quiet.current = false; return; }
+      if (ptr.current.type && ptr.current.type !== "mouse") return;   /* a tap: the click decides */
+      show();
+    },
+    onClick: () => {
+      const p = ptr.current;
+      ptr.current = { type: "", wasOpen: false };
+      if (p.type && p.type !== "mouse" && !p.wasOpen) {
+        show();
+        /* bring the panel on screen when the heading is near the bottom */
+        setTimeout(() => {
+          const el = document.getElementById(panelId);
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }, 30);
+        return;
+      }
+      jump();
+    }
+  }, phase.label, React.createElement("span", {
+    className: "pw-caret",
+    "aria-hidden": "true"
+  }, React.createElement(Icon, {
+    name: "chevron-down",
+    size: 16
+  }))), React.createElement("span", {
+    className: "pw-panel",
+    id: panelId,
+    hidden: !open,
+    onPointerEnter: e => { if (e.pointerType === "mouse") show(); }
+  }, React.createElement("span", {
+    className: "pw-kick"
+  }, phase.chapter + " · " + phase.label), React.createElement("span", {
+    className: "pw-name"
+  }, phase.name), phase.tagline && React.createElement("span", {
+    className: "pw-tag"
+  }, phase.tagline), React.createElement("span", {
+    className: "pw-count"
+  }, strats.length + (strats.length === 1 ? " strategy" : " strategies")), React.createElement("ul", {
+    className: "pw-list"
+  }, strats.map(s => React.createElement("li", {
+    key: s.id
+  }, React.createElement("a", {
+    className: "pw-strat",
+    href: "#/strategy/" + s.id,
+    onClick: e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   /* let "open in new tab" work */
+      e.preventDefault();
+      setOpen(false);
+      ctx.go({ view: "strategy", id: s.id });
+    }
+  }, React.createElement("span", {
+    className: "pw-ico",
+    "aria-hidden": "true"
+  }, React.createElement(Icon, {
+    name: s.icon,
+    size: 18
+  })), React.createElement("span", null, s.title))))), React.createElement("button", {
+    type: "button",
+    className: "pw-go",
+    onClick: jump
+  }, "Go to " + phase.name, React.createElement(Icon, {
+    name: "arrow-right",
+    size: 14
+  }))));
+}
+function JourneyHeading({
+  phases
+}) {
+  return React.createElement("h2", {
+    className: "text-pretty journey-h"
+  }, phases.map((p, i) => React.createElement(React.Fragment, {
+    key: p.id
+  }, i > 0 && " · ", React.createElement(PhaseWord, {
+    phase: p
+  }))));
+}
+window.JourneyHeading = JourneyHeading;
 function HomeView() {
   const ctx = useCtx();
   const C = ctx.content;
@@ -2873,11 +3014,11 @@ function HomeView() {
     className: "sec-head"
   }, React.createElement("div", null, React.createElement("div", {
     className: "kicker sh-kick"
-  }, "The learning journey"), React.createElement("h2", {
-    className: "text-pretty"
-  }, "I Do · We Do · You Do"), React.createElement("p", {
+  }, "The learning journey"), React.createElement(JourneyHeading, {
+    phases: C.phases
+  }), React.createElement("p", {
     className: "sec-sub text-pretty"
-  }, "The gradual release of responsibility — from teacher-led instruction to confident, independent practice. Tap any strategy to open it."))), /* filter */
+  }, "The gradual release of responsibility — from teacher-led instruction to confident, independent practice. Choose I Do, We Do or You Do to see its strategies, or tap any strategy below to open it."))), /* filter */
   !isPhone && React.createElement("div", {
     className: "filterbar no-print",
     role: "group",

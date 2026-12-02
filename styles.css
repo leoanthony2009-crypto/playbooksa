@@ -300,6 +300,44 @@ a,button{transition:color .16s ease,background-color .16s ease,border-color .16s
 .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:8px}
 .sec-head h2{font-size:clamp(26px,3.4vw,38px); letter-spacing:-.025em}
 .sec-head .sh-kick{margin-bottom:9px}
+
+/* "I Do · We Do · You Do": each word opens a panel of that phase's strategies */
+.journey-h{position:relative}
+.pw{position:relative; display:inline-block}
+.pw-btn{position:relative; display:inline-flex; align-items:baseline; gap:3px; background:none; border:0; padding:0; margin:0;
+  font:inherit; letter-spacing:inherit; line-height:inherit; color:var(--accent-ink); cursor:pointer;
+  text-decoration:underline dotted; text-decoration-thickness:2px; text-underline-offset:.16em;
+  text-decoration-color:var(--accent-200)}
+.pw-btn::after{content:""; position:absolute; inset:-8px -4px}   /* a larger target without moving the heading */
+.pw-btn:hover, .pw.open .pw-btn{color:var(--accent); text-decoration-color:var(--accent)}
+.pw-caret{display:inline-flex; align-self:center; color:var(--accent); transition:transform .15s}
+.pw.open .pw-caret{transform:rotate(180deg)}
+.pw-panel{position:absolute; z-index:40; top:calc(100% + 10px); left:0; width:min(340px, calc(100vw - 40px));
+  display:flex; flex-direction:column; gap:3px; padding:16px 16px 12px; background:var(--card);
+  border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:var(--r-md); box-shadow:var(--sh-xl);
+  font-family:var(--sans); letter-spacing:normal; text-align:left; line-height:1.4; animation:fade .15s ease}
+.pw-panel[hidden]{display:none}
+.pw-panel::before{content:""; position:absolute; left:0; right:0; top:-14px; height:14px}   /* keeps the pointer inside on the way down */
+.pw-kick{font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink)}
+.pw-name{font-family:var(--display); font-weight:800; font-size:20px; color:var(--ink-900); letter-spacing:-.01em}
+.pw-tag{font-size:14px; color:var(--ink-500)}
+.pw-count{margin-top:8px; font-size:13px; font-weight:700; color:var(--ink-700)}
+.pw-list{list-style:none; margin:4px 0 6px; padding:0; display:grid; gap:2px}
+.pw-strat{display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 8px; border-radius:var(--r-sm);
+  font-size:15px; font-weight:600; color:var(--ink-900); text-decoration:none}
+.pw-strat:hover{background:var(--accent-soft); color:var(--accent-ink)}
+.pw-ico{flex:none; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+  border-radius:var(--r-sm); background:var(--accent-soft); color:var(--accent-ink)}
+.pw-go{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; min-height:44px; padding:0 8px; margin-left:-8px;
+  background:none; border:0; font:inherit; font-size:14px; font-weight:700; color:var(--accent-ink); cursor:pointer;
+  border-radius:var(--r-sm)}
+.pw-go:hover{background:var(--accent-soft)}
+/* on narrow screens the panel sits under the whole heading so it never runs off the edge */
+@media (max-width:640px){
+  .pw{position:static}
+  .pw-panel{top:calc(100% + 8px); width:min(420px, calc(100vw - 32px))}
+}
+@media print{.pw-caret, .pw-panel{display:none !important} .pw-btn{text-decoration:none; color:inherit}}
 .sec-sub{color:var(--ink-500); max-width:60ch; font-size:16px; margin-top:6px}
 
 .journey-rail{margin-top:34px; position:relative; display:grid; gap:18px}

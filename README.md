@@ -13,8 +13,8 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `pro.js` | White-label engine: colour engine, school profile, photo slots, setup wizard, settings sheet |
 | `edits.js` | Device edits: saves only the fields changed in Edit mode and applies them over the published content on every load; converts an older full saved copy once, keeping it as a backup; the notice and review panel |
 | `content-history.js` | Generated. Short hashes of content published earlier in this release, so a device can tell an out-of-date saved copy from a real edit. Regenerate with `node tools/build-history.js` whenever `content.js` is published with a change |
-| `coaching.js` | Instructional Coaching with the playbook: the `#/coaching` page, the per-strategy visit and conversation sheet, opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `coaching` |
-| `downloads/` | The printable coaching pack (PDF), linked from `#/coaching` |
+| `coaching.js` | Instructional Coaching with the playbook: the `#/coaching` page and the two-sided A5 coaching card for each strategy (before, during and after the visit; `#/coaching/visit/:id`, all of them at `#/coaching/cards`), opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `coaching` (the card's wording under `coaching.card`) |
+| `downloads/` | The printable coaching pack and the 15 coaching cards (PDFs), linked from `#/coaching`. Rebuild `coaching-cards.pdf` after changing a strategy's points or errors: open `#/coaching/cards` and print to PDF at A5, or run `python3 tools/printpdf.py . downloads` |
 | `styles.css` | Design system, components, print stylesheets |
 | `vendor/` | React 18 + ReactDOM (pinned, self-hosted) |
 | `fonts/` | Fraunces + Public Sans (woff2, self-hosted) |
@@ -23,7 +23,7 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `manifest.webmanifest` | Installable web-app metadata |
 | `_headers` | Netlify security headers (CSP etc.) — regenerate the inline-script hash if the boot script in `index.html` changes |
 
-Routes: `#/` home · `#/foundations` · `#/research` · `#/ethos` · `#/plan` · `#/print` · `#/strategy/:id` · `#/card/:id` · `#/cards/:phase` · `#/coaching` · `#/coaching/visit/:id`
+Routes: `#/` home · `#/foundations` · `#/research` · `#/ethos` · `#/plan` · `#/print` · `#/strategy/:id` · `#/card/:id` · `#/cards/:phase` · `#/coaching` · `#/coaching/visit/:id` · `#/coaching/cards`
 
 Netlify Forms used: `playbook-access`, `playbook-review` (definitions in `index.html`).
 

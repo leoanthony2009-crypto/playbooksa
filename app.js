@@ -64,6 +64,9 @@ function parseHash() {
     view: "coachvisit",
     id: id2
   };
+  if (view === "coaching" && id === "cards") return {
+    view: "coachcards"
+  };
   if (view === "coaching") return {
     view: "coaching"
   };
@@ -91,6 +94,7 @@ function routeToHash(r) {
   if (r.view === "card") return "#/card/" + r.id;
   if (r.view === "cards") return "#/cards/" + r.id;
   if (r.view === "coachvisit") return "#/coaching/visit/" + r.id;
+  if (r.view === "coachcards") return "#/coaching/cards";
   if (r.view === "home") return "#/";
   return "#/" + r.view;
 }
@@ -147,7 +151,8 @@ function SearchOverlay() {
       const lines = [];
       const walk = v => { if (typeof v === "string") { if (v.length > 2 && !/\.pdf$/.test(v)) lines.push(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.keys(v).forEach(k => walk(v[k])); };
       walk(Object.assign({}, C.coaching, { title: "", lead: "", kicker: "" }));
-      lines.push("Printable visit sheet and conversation sheet for every strategy");
+      lines.push("Printable two-sided coaching card for every strategy: before, during and after the visit");
+      lines.push("Visit sheet, observation sheet and conversation sheet");
       mk({ kind: "coaching", ref: { id: "coaching" }, title: C.coaching.title, sub: C.coaching.lead, icon: "think-pair-share" }, [["Coaching", lines]]);
     }
     if (C.ethos && (C.meta.ethosMode || "faith") !== "none") {
@@ -463,7 +468,8 @@ function App() {
     let page = names[route.view] || "";
     if (route.view === "strategy") page = st ? st.title : "Strategy not found";
     else if (route.view === "card") page = st ? st.title + " \u00b7 quick-reference card" : "Quick-reference card";
-    else if (route.view === "coachvisit") page = st ? st.title + " \u00b7 coaching visit sheet" : "Coaching visit sheet";
+    else if (route.view === "coachvisit") page = st ? st.title + " \u00b7 coaching card" : "Coaching card";
+    else if (route.view === "coachcards") page = "All coaching cards";
     else if (route.view === "cards") { const ph = shown.phases.find(x => x.id === route.id); page = (ph ? ph.label + " \u00b7 " : "") + "quick-reference cards"; }
     const base = shown.meta.title + " \u00b7 " + shown.meta.school;
     document.title = page ? page + " \u00b7 " + base : base;
@@ -664,8 +670,8 @@ function App() {
     phase: route.id
   });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "coachvisit" && window.CoachVisitView) view = React.createElement(window.CoachVisitView, {
     id: route.id
-  });else view = React.createElement(HomeView);
-  const showFooter = hiddenNow || (route.view !== "card" && route.view !== "cards" && route.view !== "print" && route.view !== "coachvisit");
+  });else if (route.view === "coachcards" && window.CoachCardsView) view = React.createElement(window.CoachCardsView);else view = React.createElement(HomeView);
+  const showFooter = hiddenNow || (route.view !== "card" && route.view !== "cards" && route.view !== "print" && route.view !== "coachvisit" && route.view !== "coachcards");
   if (!access) {
     return React.createElement(window.AccessGate, {
       meta: content.meta,

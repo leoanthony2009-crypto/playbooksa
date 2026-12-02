@@ -1030,7 +1030,7 @@ window.PB = {
   ],
   /* ------------------------------------------------- INSTRUCTIONAL COACHING WITH THE PLAYBOOK
      Instructional coaching: how the playbook gets used. Shown at #/coaching, and the
-     conversation lines print on each strategy's visit sheet (#/coaching/visit/:id). */
+     conversation lines print on each strategy's coaching card (#/coaching/visit/:id). */
   coaching: {
     "kicker": "Instructional coaching",
     "title": "Instructional Coaching with the playbook",
@@ -1050,7 +1050,7 @@ window.PB = {
         "when": "Week 2",
         "teachers": "Partners visit for 10 minutes and talk for 15. The teacher picks and rehearses a next step.",
         "school": "A leader covers each class for 10 minutes. The conversation uses staff-meeting time.",
-        "playbook": "The “excellent execution” checklist on the strategy page, and the visit sheet."
+        "playbook": "The “excellent execution” checklist on the strategy page, and the coaching card."
       },
       {
         "name": "Look again",
@@ -1109,7 +1109,54 @@ window.PB = {
         "d": "Mark the step on the printed card. After the week 2 visit, agree the lesson for the second look."
       }
     ],
-    "sheetLead": "Each strategy has its own visit and conversation sheet, with its “excellent execution” points already filled in. Print one for each visit. The teacher visited keeps it.",
+    "sheetLead": "Each strategy has its own two-sided A5 coaching card, with its “excellent execution” points and common errors already filled in. Side 1 is for before the visit; side 2 is for during and after it. Print one for each visit. The teacher visited keeps it.",
+    "cardsPdf": "downloads/coaching-cards.pdf",
+    /* the two-sided A5 coaching card for each strategy (#/coaching/visit/:id, and all of them at #/coaching/cards) */
+    "card": {
+      "name": "Coaching card",
+      "intro": "One card for each visit. Side 1 before the visit, side 2 during and after it. The teacher visited keeps the card.",
+      "observe": "What are we observing?",
+      "lookFor": "Look for: “excellent execution”",
+      "watchFor": "Watch for: common errors",
+      "before": {
+        "title": "Before the visit",
+        "who": "Teacher and partner · 5 minutes, a day or two before",
+        "prompts": [
+          { "t": "The step we will watch", "d": "One point from the list above, chosen by the teacher.", "num": true },
+          { "t": "When to come in", "d": "The lesson, and the 10 minutes when the strategy will be in use." },
+          { "t": "What pupils will be doing then", "d": "" },
+          { "t": "What we would see or hear if it works", "d": "One thing a visitor could notice in 10 minutes." },
+          { "t": "Pupils to notice, and any adaptation", "d": "Seat or initials, not names. Use the inclusion notes on the strategy page." }
+        ],
+        "ready": "Partner: I have read the strategy page and looked at its model."
+      },
+      "during": {
+        "title": "During the visit",
+        "who": "Partner · 10 minutes",
+        "tick": "Mark the points you saw. They are numbered as on side 1. Start with the agreed step.",
+        "evidence": "Write what you see and hear, not what you think of it.",
+        "teacher": "Teacher said or did",
+        "pupils": "Pupils said or did",
+        "count": "One count, if useful: pupils seen responding",
+        "of": "of"
+      },
+      "after": {
+        "title": "After the visit",
+        "who": "Both · 15 minutes, the same day or the next, with the strategy page on the table",
+        "lines": "The five lines, in order. No verdict on the lesson.",
+        "praise": "I saw you…",
+        "step": "Its number:",
+        "stepWords": "This week I will…",
+        "model": ["Read the point and its error together", "Partner showed it"],
+        "rehearsed": "Times:",
+        "second": "Second look (week 2 card): date",
+        "secondResult": "The step was",
+        "carry": "Week 5 card: this step carries into next half term.",
+        "reflect": "Teacher: what did pupils do differently?"
+      },
+      "foot": "For coaching only. Never used in appraisal, pay or capability. The teacher keeps this card and need show no one.",
+      "print": "Print double-sided on A5 card, flipping on the long edge. With only A4 paper, choose “Fit to page”: each side prints on its own sheet."
+    },
     "agreementLead": "For the headteacher to agree with staff and union representatives before the first half term. Change the wording to suit your school, but keep the separation from appraisal. A copy to sign is in the pack.",
     "agreement": [
       "Coaching visits are made by a colleague with QTS who is not the teacher's appraiser. The lead takes a second look only where they are not that teacher's appraiser.",
@@ -1117,7 +1164,7 @@ window.PB = {
       "A visit lasts about 10 minutes and a second look about five. Nothing is graded.",
       "The visitor looks only for the “excellent execution” points of the half term's strategy.",
       "The conversation happens in private, in directed staff-meeting time.",
-      "The visit sheet is the only record of what was seen. The teacher keeps it and need show no one.",
+      "The coaching card is the only record of what was seen. The teacher keeps it and need show no one.",
       "The lead keeps a coded tally of visits and second-look results. Only the lead sees it, and it is shredded each July.",
       "Nothing from coaching is used in appraisal, pay or capability. A safeguarding or serious conduct concern is the one exception and is reported under the school's usual policies.",
       "Formal observation for appraisal, early career teachers or concerns is separate and follows the school's existing policy.",
@@ -1163,7 +1210,7 @@ window.PB = {
     ],
     "slips": [
       "Visits are cancelled. Rebook them the same week. The head covers.",
-      "The conversation becomes a chat. Put the sheet on the table and go through the five lines in order.",
+      "The conversation becomes a chat. Put the coaching card on the table and go through the five lines in order.",
       "The step is too big. A step is one thing a visitor could see in five minutes.",
       "Fewer than three-quarters of visits happened. Repeat the strategy next half term before starting a new one.",
       "It feels like monitoring. Read the coaching agreement together again, and check the head is not visiting."

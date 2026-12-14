@@ -1837,6 +1837,25 @@ button.sf-esc{cursor:pointer; font:inherit}
 .coach-time .coach-note, .coach-step .coach-note{margin-top:10px}
 .coach-step .coach-p{font-size:15.5px; margin-bottom:8px}
 .cl-min{color:var(--ink-500); font-weight:600; font-size:14.5px}
+/* accordions: from "The half term" on, each section folds behind its heading */
+.coach-fold{margin-top:14px}
+#coach-model + .coach-fold{margin-top:36px}
+.coach-acc{border:1px solid var(--line); border-radius:var(--r-lg); background:var(--card)}
+.coach-acc > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px;
+  padding:16px 20px; min-height:56px; box-sizing:border-box}
+.coach-acc > summary::-webkit-details-marker{display:none}
+.coach-acc > summary h2{flex:1; margin:0; font-size:clamp(20px,2.4vw,25px); letter-spacing:-.02em; color:var(--green-800)}
+.coach-acc > summary:hover h2{text-decoration:underline; text-underline-offset:4px}
+.coach-acc > summary:focus-visible{outline:3px solid var(--gold-500); outline-offset:2px; border-radius:var(--r-lg)}
+.coach-acc-icon{flex:none; width:30px; height:30px; border-radius:50%; background:var(--green-700); position:relative}
+.coach-acc-icon::before, .coach-acc-icon::after{content:""; position:absolute; left:50%; top:50%; width:12px; height:2px;
+  margin:-1px 0 0 -6px; background:#fff; border-radius:1px; transition:transform .2s}
+.coach-acc-icon::after{transform:rotate(90deg)}
+.coach-acc[open] .coach-acc-icon::after{transform:rotate(0)}
+.coach-acc[open] > summary{border-bottom:1px solid var(--line)}
+.coach-acc-body{padding:20px 20px 22px}
+@media (max-width:640px){ .coach-acc > summary{padding:14px 14px} .coach-acc-body{padding:16px 14px 18px} }
+@media (prefers-reduced-motion:reduce){ .coach-acc-icon::after{transition:none} }
 .coach-more{margin-top:16px; max-width:90ch; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--card)}
 .coach-more > summary{cursor:pointer; padding:12px 18px; min-height:44px; box-sizing:border-box; font-weight:700; color:var(--green-800); font-size:15.5px}
 .coach-more > summary:focus-visible{outline:3px solid var(--gold-500); outline-offset:2px; border-radius:var(--r-lg)}
@@ -1883,6 +1902,12 @@ button.sf-esc{cursor:pointer; font:inherit}
   .cd-fig{break-inside:avoid; background:#fff}
   .coach-more{border:none}
   .coach-more > summary{padding:0 0 6px; list-style:none}
+  .coach-acc{border:none; background:none}
+  .coach-acc > summary{padding:0; min-height:0; border-bottom:none}
+  .coach-acc[open] > summary{border-bottom:none}
+  .coach-acc-icon{display:none}
+  .coach-acc-body{padding:12pt 0 0}
+  .coach-fold{margin-top:18pt}
 }
 
 /* ---- coaching card: two-sided A5, before / during / after ---- */

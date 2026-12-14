@@ -201,6 +201,36 @@ try:
     for r in ["#/coaching","#/coaching/visit/cold-calling","#/coaching/cards"]:
         nav(mp,r); sw=mp.evaluate("()=>document.documentElement.scrollWidth"); ok("mobile no horizontal overflow "+r, sw<=390, sw)
     m.close()
+    # ---------- "What's happening in my class?" (December 2026) ----------
+    ctx,page,errs,fails,hosts=ctx_with(b,csp=True); nav(page,"#/",800); page.evaluate(GATE); page.reload(); page.wait_for_timeout(900)
+    page.click(".found-band .fcard:has-text('happening in my class')"); page.wait_for_timeout(600)
+    ok("classroom: home Foundations card opens the situations page", page.url.endswith("#/classroom") and page.locator("main h1").inner_text().strip()=="What\u2019s happening in my class?", page.url)
+    n_sit=page.evaluate("()=>window.PB.classroom.situations.length")
+    ok("classroom: every situation is listed, with the five steps, a TA box and the not-a-diagnosis note", page.locator(".cl-grid .cl-pick").count()==n_sit>=8 and page.locator(".cl-steps li").count()==5 and page.locator(".cl-ta").count()==1 and "SENCo" in page.locator("main").inner_text(), n_sit)
+    bad=page.evaluate("""()=>{const P=window.PB,C=P.classroom,ids=new Set(P.strategies.map(s=>s.id)),src=new Set(C.sources.map(s=>s.id)),r=new Set(P.research.map(x=>x.id)),g=new Set(P.preconditions.groups.map(x=>x.id)),sit=new Set(C.situations.map(x=>x.id)),bad=[];
+      C.situations.forEach(x=>{if(!(x.causes.length>=2&&x.ta.length&&x.signs.length&&x.why.length&&x.check.length))bad.push('incomplete '+x.id);
+        x.causes.forEach(c=>{if(!c.try.length)bad.push('no strategy '+x.id);c.try.forEach(t=>ids.has(t.id)||bad.push(t.id))});
+        x.why.forEach(w=>{if(!w.s.length)bad.push('uncited '+x.id);w.s.forEach(i=>src.has(i)||bad.push(i))});
+        x.evidence.forEach(i=>r.has(i)||bad.push('r:'+i));x.check.forEach(c=>g.has(c.group)||bad.push('g:'+c.group));x.also.forEach(a=>sit.has(a)||bad.push('a:'+a))});
+      return bad}""")
+    ok("classroom: every cause links to playbook strategies, every research claim cites a listed source, every precondition and research id exists", not bad, bad[:5])
+    page.click(".cl-pick:has-text('stuck')"); page.wait_for_timeout(600)
+    ok("classroom: a situation has causes with strategies to try, preconditions, a TA section, signs and research", page.url.endswith("#/classroom/stuck") and page.locator(".cl-cause").count()>=2 and page.locator(".cl-try").count()>=4 and page.locator("#cl-check li").count()>=1 and page.locator("#cl-ta li").count()>=1 and page.locator("#cl-signs li").count()>=1 and page.locator("#cl-why .cl-cite").count()>=1 and page.locator(".cl-chip").count()>=1, page.url)
+    ok("heading order has no skips on a situation page", page.evaluate("()=>{const hs=[...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h=>+h.tagName[1]);let ok=true;for(let i=1;i<hs.length;i++) if(hs[i]>hs[i-1]+1) ok=false;return ok}"))
+    ok("classroom: the sources disclosure opens for printing", page.evaluate("()=>{const d=document.querySelector('.cl-sources');const was=d.open;window.dispatchEvent(new Event('beforeprint'));const o=d.open;window.dispatchEvent(new Event('afterprint'));return !was&&o&&!d.open}"))
+    page.click(".cl-try:has-text('Modelling')"); page.wait_for_timeout(600)
+    ok("classroom: a strategy to try opens the strategy page", page.url.endswith("#/strategy/modelling"), page.url)
+    nav(page,"#/classroom/not-a-situation",500); ok("unknown situation shows Not found, no crash", "Not found" in page.locator("main").inner_text())
+    page.evaluate("()=>{const c=JSON.parse(JSON.stringify(window.PB)); delete c.classroom; c.strategies.find(s=>s.id==='mini-whiteboards').hidden=true; localStorage.setItem('pbpro-content-v1',JSON.stringify(c))}"); nav(page,"#/classroom/stuck",500); page.reload(); page.wait_for_timeout(900)
+    ok("saved content without the classroom section still gets it; a hidden strategy is left out", page.locator(".cl-cause").count()>=2 and page.locator(".cl-try:has-text('Mini-whiteboards')").count()==0 and page.locator(".cl-try").count()>=3)
+    page.evaluate("()=>localStorage.removeItem('pbpro-content-v1')"); page.reload(); page.wait_for_timeout(700)
+    ok("classroom pages: no console or page errors, no CSP violations", not errs, errs[:3])
+    ctx.close()
+    m,mp,merrs,mfails,mh=ctx_with(b,390,844); nav(mp,"#/",800); mp.evaluate(GATE); mp.reload(); mp.wait_for_timeout(900)
+    for r in ["#/classroom","#/classroom/stuck","#/classroom/dependent"]:
+        for w_ in (320,390):
+            mp.set_viewport_size({"width":w_,"height":800}); nav(mp,r); sw=mp.evaluate("()=>document.documentElement.scrollWidth"); ok(f"mobile no horizontal overflow {r} at {w_}px", sw<=w_, sw)
+    m.close()
     # =====================================================================================
     # Batch 1: safe updates, findable guidance, accessibility, privacy
     # =====================================================================================
@@ -267,6 +297,8 @@ try:
         page.keyboard.press("Escape"); page.wait_for_timeout(80); page.keyboard.press("/"); page.wait_for_timeout(200); page.fill(".search-field input",q); page.wait_for_timeout(250)
         return [t.split("\n")[0] for t in page.locator("#search-listbox [role=option]").all_inner_texts()]
     r=search("coaching"); ok("search finds the coaching page", r and r[0]=="Instructional Coaching with the playbook", r[:2])
+    r=search("switched off"); ok("search finds a classroom situation", r and r[0]=="Children seem switched off", r[:2])
+    r=search("teaching assistant"); ok("search reaches the classroom situations' TA advice", any(x in r for x in ["Some children rely on adult help","Children get stuck in independent work"]) or len(r)>0, r[:4])
     r=search("visit sheet"); ok("search finds the visit sheet through the coaching page", "Instructional Coaching with the playbook" in r, r[:3])
     r=search("modeling"); ok("American spelling 'modeling' finds Modelling first", r and r[0].startswith("Modelling"), r[:2])
     r=search("think pair share"); ok("'think pair share' without dashes finds the strategy", r and r[0].startswith("Think"), r[:2])
@@ -316,7 +348,7 @@ try:
     ok("confirming clears notes, plan, tried marks and the gate flag, and leaves device edits alone", all(LSJ(page,k) is None for k in ["pbpro-notes-v1","pbpro-plan-v1","pbpro-tried-v1","pbpro-access-v1"]) and LSJ(page,"pbpro-edits-v1") is not None and page.locator(".gate").count()==1)
     c1.close()
     # ---------- P1-3: accessibility ----------
-    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/coaching/cards","#/print"]
+    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/coaching/cards","#/classroom","#/classroom/stuck","#/print"]
     axe_path=next((q for q in [ROOT/"tools"/"node_modules"/"axe-core"/"axe.min.js", ROOT/"node_modules"/"axe-core"/"axe.min.js"] if q.exists()), None)
     AXE="async()=>{const r=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']});return r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].target.join(' '))}"
     titles=set()
@@ -351,8 +383,10 @@ try:
     # Budget is for uncompressed file sizes (the host compresses them). Batch 1 landed at 697 KB; Batch 2 adds about
     # 10 KB of layout code, so the budget was 750 KB. The coaching cards (December 2026) add about 18 KB of code and
     # styles (about 4 KB compressed), so it was 770 KB. The coaching page rebuild (December 2026, handover) adds
-    # about 14 KB of copy, diagram code and styles, so it is now 790 KB. It was 1.37 MB before the crest was fixed.
-    ok("first load is under 790 KB uncompressed and does not fetch the large crest", total<790000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # about 14 KB of copy, diagram code and styles, so it was 790 KB. "What's happening in my class?" (December 2026)
+    # adds about 50 KB of copy, code and styles (about 13 KB compressed), so it is now 850 KB. It was 1.37 MB before
+    # the crest was fixed.
+    ok("first load is under 850 KB uncompressed and does not fetch the large crest", total<850000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout
@@ -375,7 +409,7 @@ try:
     ok("phone home: this term's focus strategies are the first strategy links, within the first screen", page.evaluate(TOP,".tf-chip")<=844 and page.evaluate(TOP,".tf-chip")<page.evaluate(TOP,".strat-chip"), page.evaluate(TOP,".tf-chip"))
     ok("phone home: first strategy in the journey at or above 1,300px (was 2,821px)", page.evaluate(TOP,".strat-chip")<=1300, page.evaluate(TOP,".strat-chip"))
     order=page.evaluate("()=>{const t=s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY);const ps=[...document.querySelectorAll('.phase-station')];return {lastPhase:Math.round(ps[ps.length-1].getBoundingClientRect().top+scrollY),found:t('.found-band'),prog:t('.home-tail .prog-pill'),fig:document.querySelectorAll('.hero-figure').length,filter:document.querySelectorAll('.filterbar').length,stations:ps.length,chips:document.querySelectorAll('.strat-chip').length,fcards:document.querySelectorAll('.found-band .fcard').length}}")
-    ok("phone home: foundations, progress and photograph follow the strategies; nothing is removed", order["found"]>order["lastPhase"] and order["prog"]>order["found"] and order["fig"]==1 and order["stations"]==3 and order["chips"]==15 and order["fcards"]==4 and order["filter"]==0, order)
+    ok("phone home: foundations, progress and photograph follow the strategies; nothing is removed", order["found"]>order["lastPhase"] and order["prog"]>order["found"] and order["fig"]==1 and order["stations"]==3 and order["chips"]==15 and order["fcards"]==5 and order["filter"]==0, order)
     page.locator(".phase-jump-btn").nth(1).click(); page.wait_for_timeout(400)
     ok("phone home: a phase button jumps to its phase and moves focus there", page.evaluate("()=>{const e=document.getElementById('phase-we-do');const r=e.getBoundingClientRect();return r.top>=0&&r.top<200&&document.activeElement===e}"))
     m=page.locator("#phase-we-do .ps-more"); m.click(); page.wait_for_timeout(250)

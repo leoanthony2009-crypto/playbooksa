@@ -15,6 +15,7 @@
    • coaching ........ instructional coaching: the half-term rhythm, agreement and guidance
    • strategies ...... every teaching strategy, using one shared template
    • classroom ....... "What’s happening in my class?": situations mapped to strategies, for teachers and TAs
+   • writing ......... "Improving Writing": unit planning guidance, research and coaching for writing
 
    EACH STRATEGY USES THE SAME TEMPLATE so the playbook stays consistent:
      id, title, phase, icon, summary
@@ -1818,6 +1819,91 @@ window.PB = {
       { id: "fredricks", short: "Fredricks et al. 2004", cite: "Fredricks, J. A., Blumenfeld, P. C. and Paris, A. H. (2004). School engagement: potential of the concept, state of the evidence. Review of Educational Research, 74(1), 59–109." },
       { id: "blatchford", short: "Blatchford et al. 2012", cite: "Blatchford, P., Russell, A. and Webster, R. (2012). Reassessing the Impact of Teaching Assistants. Routledge." },
       { id: "bosanquet", short: "Bosanquet et al. 2016", cite: "Bosanquet, P., Radford, J. and Webster, R. (2016). The Teaching Assistant’s Guide to Effective Interaction. Routledge." }
+    ]
+  },
+  /* "Improving Writing" (Dec 2026): opened from the Foundations band; page in writing.js.
+     Planning for writing is the school's English unit guidance (Spring 1). Every research
+     sentence cites a listed source; strategies are linked by id. */
+  writing: {
+    kicker: "For teachers and TAs",
+    title: "Improving Writing",
+    lead: "How we plan a writing unit, what the research says about improving pupils' writing, and how to use coaching to get better at teaching it. Open a section to read it.",
+    planning: {
+      title: "Planning for writing",
+      term: "Spring 1 · Classic Texts",
+      intro: "Pupils will experience a range of classic texts and use them as a stimulus for writing. Throughout the half term, children write for a range of audiences and purposes based on the text.",
+      example: "For example, in Year 5 with The Lion, the Witch and the Wardrobe, children could write a setting description of Narnia from Lucy's point of view, a character description of Mr Tumnus and a diary entry as Edmund about his secret meeting with the White Witch.",
+      texts: [
+        { year: "Reception", text: "A variety of traditional tales and nursery rhymes" },
+        { year: "Year 1", text: "My Naughty Little Sister by Dorothy Edwards, and The Comet by Joe Todd-Stanton" },
+        { year: "Year 2", text: "The Twits by Roald Dahl" },
+        { year: "Year 3", text: "Charlotte's Web by E. B. White" },
+        { year: "Year 4", text: "The Borrowers by Mary Norton" },
+        { year: "Year 5", text: "The Lion, the Witch and the Wardrobe by C. S. Lewis" },
+        { year: "Year 6", text: "Tom's Midnight Garden by Philippa Pearce" }
+      ],
+      stagesNote: "These are stages of a writing unit, not individual days. The time spent on each stage depends on the purpose and outcome of the unit.",
+      stages: [
+        { t: "Hook / immersive experience", d: "Create an engaging experience to immerse children in the context for writing. Establish the audience and purpose and generate enthusiasm, ideas and vocabulary.", try: ["think-pair-share"] },
+        { t: "Reading as writers", d: "Read, explore and discuss high-quality model texts that reflect the intended form, purpose and audience of the writing. Explore how the writer has crafted the text and the impact of their choices.", try: ["targeted-questioning", "agree-challenge-build"] },
+        { t: "Develop a writing toolkit", d: "Draw on the model texts to identify and collect the key features, techniques and language choices that make the writing effective. Use these to create a shared writing toolkit that children can draw on in their own writing.", try: ["modelling"] },
+        { t: "Guided practice and explicit teaching", d: "Teach a sequence of focused lessons, each developing one element of the writing toolkit. Keep returning to the model texts to explore, imitate and practise effective writing choices.", try: ["modelling", "mini-whiteboards"],
+          release: [
+            { t: "Modelled writing (I do)", d: "The teacher takes the lead, thinking aloud to show the thought processes and decisions of an expert writer." },
+            { t: "Shared writing (We do)", d: "Teacher and pupils build a text together, discussing choices about language, vocabulary, grammar and structure." },
+            { t: "Guided writing", d: "The teacher works with a selected group to give targeted support, scaffolding or extra challenge." },
+            { t: "Independent application (You do)", d: "Pupils apply the skills and techniques they have practised in their own writing." }
+          ],
+          tip: "Keep modelled and shared writing on display so pupils can refer to it throughout the unit." },
+        { t: "Plan", d: "Children plan their independent writing, drawing on the model texts, the writing toolkit, vocabulary collections and learning from earlier lessons.", try: [] },
+        { t: "Write", d: "Children write independently, applying the skills, techniques and writerly choices taught and practised throughout the unit.", try: [] },
+        { t: "Edit and improve", d: "Give dedicated time to review, edit and improve writing, independently and together. Children reflect on how well their writing suits its audience and purpose. Use purple pens and editing flaps.", try: ["peer-self-assessment", "whole-class-feedback"] },
+        { t: "Publish", d: "Where appropriate, children produce a final published piece for an authentic audience and purpose.", try: [] }
+      ],
+      starters: "Each English lesson begins with a 10-minute grammar, punctuation and spelling (GPS) or handwriting starter. Refer to the year group objectives and progression documents.",
+      starterTry: ["low-stakes-quizzes", "mini-whiteboards"]
+    },
+    improving: {
+      title: "Improving writing",
+      intro: "Five things the research says make the biggest difference to primary pupils' writing, and where each one sits in our unit structure.",
+      points: [
+        { t: "Teach writing as a process.", d: "Writing can be broken into planning, drafting, sharing, evaluating, revising, editing and publishing. Teach pupils a strategy for each step, model it, then give supported practice and take the support away gradually.", s: ["eef-ks2", "eef-ks1"], where: "Stages 4 to 8", try: ["modelling"] },
+        { t: "Make handwriting and spelling automatic.", d: "Pupils need extensive, purposeful practice so that handwriting and spelling take little effort, leaving their attention free for what they want to say. Spelling should be taught explicitly, and can focus on words that belong to the topic or genre.", s: ["eef-ks1", "eef-ks2"], where: "Lesson starters", try: ["low-stakes-quizzes"] },
+        { t: "Practise building sentences.", d: "Sentence construction improves with plenty of practice, for example combining short sentences into longer ones and discussing which version works best.", s: ["eef-ks2"], where: "Stage 4", try: ["mini-whiteboards"] },
+        { t: "Think aloud as an expert writer.", d: "Showing pupils the decisions behind each sentence, and why one choice is better than another, makes an expert's thinking visible so pupils can copy it.", s: ["rosenshine", "eef-meta"], where: "Stage 4, modelled writing", try: ["modelling"] },
+        { t: "Give feedback that pupils use.", d: "Feedback works when it is focused on the goal, and when pupils have time to act on it. Plan editing time with one clear focus taken from the toolkit.", s: ["eef-feedback"], where: "Stage 7", try: ["whole-class-feedback", "peer-self-assessment"] }
+      ],
+      ta: "In guided and independent writing, prompt pupils to use the toolkit and the displayed model rather than writing for them. Ask a question or point to the model, then step back.",
+      taSources: ["eef-ta"]
+    },
+    coaching: {
+      title: "Coaching writing",
+      intro: "Use the playbook's instructional coaching cycle with writing as the focus. Choose one stage of the unit, usually modelled writing, shared writing or edit and improve, and work on one precise step at a time.",
+      steps: [
+        { t: "Learn", d: "Read the Planning for writing stage you have chosen together, and the playbook strategy that goes with it (often Modelling)." },
+        { t: "Observe", d: "Visit for ten minutes during that stage. Look at what pupils write, not only what the teacher says." },
+        { t: "Choose", d: "Agree one precise step. Pick from the examples below or write your own." },
+        { t: "Model", d: "The coach shows the step, for example thinking aloud through two sentences of a model text." },
+        { t: "Rehearse", d: "The teacher practises the step with the coach, then uses it in class." },
+        { t: "Look again", d: "Compare pupils' books before and after. Is the step showing up in their writing?" }
+      ],
+      examples: [
+        "When modelling, think aloud one decision per sentence and name the toolkit feature it uses.",
+        "In shared writing, collect two or three suggestions on mini-whiteboards before choosing one, and say why.",
+        "Keep the modelled paragraph on display and point back to it at least twice during independent writing.",
+        "Start editing time by naming one focus from the toolkit and showing one example of it being fixed.",
+        "In guided writing, ask the group to explain one choice in their own sentence before moving on."
+      ],
+      evidence: "Pupils' books are the main evidence. Bring two or three books to the coaching conversation and look at the step together."
+    },
+    sources: [
+      { id: "school", short: "St Anne's English guidance", cite: "St Anne's Catholic Primary School. Planning an English Unit: Spring 1, Classic Texts. Internal guidance." },
+      { id: "eef-ks1", short: "EEF 2020", cite: "Education Endowment Foundation (2020). Improving Literacy in Key Stage 1. Guidance report, second edition." },
+      { id: "eef-ks2", short: "EEF 2021", cite: "Education Endowment Foundation (2021). Improving Literacy in Key Stage 2. Guidance report, second edition." },
+      { id: "eef-meta", short: "EEF 2025", cite: "Education Endowment Foundation (2025). Metacognition and Self-Regulated Learning. Guidance report, updated edition." },
+      { id: "eef-feedback", short: "EEF 2021", cite: "Education Endowment Foundation (2021). Teacher Feedback to Improve Pupil Learning. Guidance report." },
+      { id: "eef-ta", short: "EEF 2018", cite: "Sharples, J., Webster, R. and Blatchford, P. (2015, updated 2018). Making Best Use of Teaching Assistants. Education Endowment Foundation guidance report." },
+      { id: "rosenshine", short: "Rosenshine 2012", cite: "Rosenshine, B. (2012). Principles of Instruction: research-based strategies that all teachers should know. American Educator, 36(1), 12–19 and 39." }
     ]
   },
 };

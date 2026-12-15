@@ -239,6 +239,36 @@ try:
         for w_ in (320,390):
             mp.set_viewport_size({"width":w_,"height":800}); nav(mp,r); sw=mp.evaluate("()=>document.documentElement.scrollWidth"); ok(f"mobile no horizontal overflow {r} at {w_}px", sw<=w_, sw)
     m.close()
+    # ---------- Improving Writing (#/writing) ----------
+    ctx,page,errs,fails,hosts=ctx_with(b,csp=True); nav(page,"#/",800); page.evaluate(GATE); page.reload(); page.wait_for_timeout(1000)
+    page.click(".found-band .fcard:has-text('Improving Writing')"); page.wait_for_timeout(600)
+    ok("writing: home Foundations box opens the Improving Writing page", page.url.endswith("#/writing") and page.locator("main h1").inner_text().strip()=="Improving Writing", page.url)
+    acc=page.evaluate("()=>[...document.querySelectorAll('.wr-fold > details')].map(d=>[d.querySelector('summary h2').innerText.trim(),d.open])")
+    ok("writing: three closed accordions, Planning for writing, Improving writing, Coaching writing", [x[0] for x in acc]==["Planning for writing","Improving writing","Coaching writing"] and not any(x[1] for x in acc), acc)
+    bad=page.evaluate("""()=>{const P=window.PB,W=P.writing,ids=new Set(P.strategies.map(s=>s.id)),src=new Set(W.sources.map(s=>s.id)),out=[];
+      const chk=(l,w)=>(l||[]).forEach(i=>{if(!ids.has(i))out.push(w+': '+i)});
+      W.planning.stages.forEach((s,i)=>chk(s.try,'stage '+i)); chk(W.planning.starterTry,'starters');
+      W.improving.points.forEach((x,i)=>{chk(x.try,'point '+i); if(!(x.s||[]).length) out.push('point '+i+' has no source'); (x.s||[]).forEach(z=>{if(!src.has(z))out.push('source '+z)})});
+      (W.improving.taSources||[]).forEach(z=>{if(!src.has(z))out.push('source '+z)}); return out}""")
+    ok("writing: every strategy link exists and every research point cites a listed source", not bad, bad[:5])
+    page.click(".wr-fold#wr-planning summary"); page.wait_for_timeout(300)
+    ok("writing: Planning for writing shows the classic texts and the eight unit stages", page.locator(".wr-table tbody tr").count()==7 and page.locator(".wr-stage").count()==8)
+    page.click(".wr-fold#wr-coaching summary"); page.wait_for_timeout(300)
+    ok("writing: Coaching writing shows the six coaching stages and links to the coaching page", page.locator(".wr-cycle li").count()==6 and page.locator("#wr-coaching a:has-text('Instructional Coaching')").count()==1)
+    ok("writing: accordions open for printing and close again", page.evaluate("()=>{const d=document.querySelector('#wr-improving details');window.dispatchEvent(new Event('beforeprint'));const o=d.open;window.dispatchEvent(new Event('afterprint'));return o&&!d.open}"))
+    ok("heading order has no skips on the writing page", page.evaluate("()=>{const hs=[...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h=>+h.tagName[1]);let ok=true;for(let i=1;i<hs.length;i++) if(hs[i]>hs[i-1]+1) ok=false;return ok}"))
+    page.click("#wr-planning .wr-chip:has-text('Modelling')"); page.wait_for_timeout(600)
+    ok("writing: a strategy link opens the strategy page", page.url.endswith("#/strategy/modelling"), page.url)
+    page.evaluate("()=>{const c=JSON.parse(JSON.stringify(window.PB)); delete c.writing; localStorage.setItem('pbpro-content-v1',JSON.stringify(c))}"); nav(page,"#/writing",500)
+    ok("saved content without the writing section still gets it", page.locator(".wr-fold").count()==3)
+    page.evaluate("()=>localStorage.removeItem('pbpro-content-v1')")
+    ok("writing page: no console or page errors, no CSP violations", not errs, errs[:3])
+    ctx.close()
+    m,mp,merrs,mfails,mh=ctx_with(b,390,844); nav(mp,"#/",800); mp.evaluate(GATE); mp.reload(); mp.wait_for_timeout(900)
+    for w_ in (320,390):
+        mp.set_viewport_size({"width":w_,"height":800}); nav(mp,"#/writing"); mp.evaluate("()=>document.querySelectorAll('.wr details').forEach(d=>d.open=true)"); mp.wait_for_timeout(200)
+        sw=mp.evaluate("()=>document.documentElement.scrollWidth"); ok(f"mobile no horizontal overflow #/writing at {w_}px", sw<=w_, sw)
+    m.close()
     # =====================================================================================
     # Batch 1: safe updates, findable guidance, accessibility, privacy
     # =====================================================================================
@@ -356,7 +386,7 @@ try:
     ok("confirming clears notes, plan, tried marks and the gate flag, and leaves device edits alone", all(LSJ(page,k) is None for k in ["pbpro-notes-v1","pbpro-plan-v1","pbpro-tried-v1","pbpro-access-v1"]) and LSJ(page,"pbpro-edits-v1") is not None and page.locator(".gate").count()==1)
     c1.close()
     # ---------- P1-3: accessibility ----------
-    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/coaching/cards","#/classroom","#/classroom/stuck","#/print"]
+    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/coaching/cards","#/classroom","#/classroom/stuck","#/writing","#/print"]
     axe_path=next((q for q in [ROOT/"tools"/"node_modules"/"axe-core"/"axe.min.js", ROOT/"node_modules"/"axe-core"/"axe.min.js"] if q.exists()), None)
     AXE="async()=>{const r=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']});return r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].target.join(' '))}"
     titles=set()
@@ -392,9 +422,10 @@ try:
     # 10 KB of layout code, so the budget was 750 KB. The coaching cards (December 2026) add about 18 KB of code and
     # styles (about 4 KB compressed), so it was 770 KB. The coaching page rebuild (December 2026, handover) adds
     # about 14 KB of copy, diagram code and styles, so it was 790 KB. "What's happening in my class?" (December 2026)
-    # adds about 50 KB of copy, code and styles (about 13 KB compressed), so it is now 850 KB. It was 1.37 MB before
+    # adds about 50 KB of copy, code and styles (about 13 KB compressed), so it was 850 KB. "Improving Writing"
+    # (December 2026) adds about 25 KB of copy, code and styles, so it is now 880 KB. It was 1.37 MB before
     # the crest was fixed.
-    ok("first load is under 850 KB uncompressed and does not fetch the large crest", total<850000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    ok("first load is under 880 KB uncompressed and does not fetch the large crest", total<880000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout

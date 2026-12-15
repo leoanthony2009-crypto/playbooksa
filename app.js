@@ -37,6 +37,8 @@ function ensurePro(c, legacy) {
   if (!c.coaching && window.PB && window.PB.coaching) c.coaching = JSON.parse(JSON.stringify(window.PB.coaching));
   /* "What's happening in my class?" added in December 2026: give it to devices holding older saved content */
   if (!c.classroom && window.PB && window.PB.classroom) c.classroom = JSON.parse(JSON.stringify(window.PB.classroom));
+  /* "Improving Writing" added in December 2026: give it to devices holding older saved content */
+  if (!c.writing && window.PB && window.PB.writing) c.writing = JSON.parse(JSON.stringify(window.PB.writing));
   c.meta = m;
   return c;
 }
@@ -78,6 +80,9 @@ function parseHash() {
   };
   if (view === "classroom") return {
     view: "classroom"
+  };
+  if (view === "writing") return {
+    view: "writing"
   };
   if (view === "enquiry") return {
     view: "enquiry"
@@ -176,6 +181,12 @@ function SearchOverlay() {
           [["You might notice", x.see || []], ["Possible causes", (x.causes || []).map(c => c.q + " " + (c.d || ""))], ["Try", tries], ["If you are a TA", x.ta || []], ["How you will know it is working", x.signs || []], ["Why this works", (x.why || []).map(w => w.t)]]);
       });
     }
+    if (C.writing && C.writing.title) {
+      const lines = [];
+      const walk = v => { if (typeof v === "string") { if (v.length > 2) lines.push(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.keys(v).forEach(k => { if (k !== "try" && k !== "starterTry" && k !== "s" && k !== "id" && k !== "taSources") walk(v[k]); }); };
+      walk(Object.assign({}, C.writing, { title: "", lead: "", kicker: "", sources: [] }));
+      mk({ kind: "writing", ref: { id: "writing" }, title: C.writing.title, sub: C.writing.lead, icon: "edit" }, [["Improving Writing", lines]]);
+    }
     if (C.ethos && (C.meta.ethosMode || "faith") !== "none") {
       const lines = [];
       ["lead", "context"].forEach(k => typeof C.ethos[k] === "string" && lines.push(C.ethos[k]));
@@ -246,6 +257,7 @@ function SearchOverlay() {
     } else if (e.kind === "research") ctx.go({ view: "research" });
     else if (e.kind === "coaching") ctx.go({ view: "coaching" });
     else if (e.kind === "classroom") ctx.go({ view: "situation", id: e.ref.id });
+    else if (e.kind === "writing") ctx.go({ view: "writing" });
     else if (e.kind === "ethos") ctx.go({ view: "ethos" });
     else ctx.go({ view: "foundations" });
   };
@@ -263,7 +275,7 @@ function SearchOverlay() {
     const el = document.getElementById("sr-opt-" + sel);
     if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
   }, [sel]);
-  const TAGS = { research: "Research", foundation: "Foundations", coaching: "Coaching", ethos: "Ethos", classroom: "My class" };
+  const TAGS = { research: "Research", foundation: "Foundations", coaching: "Coaching", ethos: "Ethos", classroom: "My class", writing: "Writing" };
   /* One order for the eye and the keyboard: rows are drawn in exactly the order of `results`. */
   const Row = (r, flatIndex) => {
     const e = r.e;
@@ -485,7 +497,7 @@ function App() {
   }, [shown.meta.brand, shown.meta.accent]);
   useEffect(() => {
     /* a title per view, most specific part first (WCAG 2.4.2) */
-    const names = { foundations: "Preconditions of learning", research: "Research evidence", ethos: "Why this matters", plan: "My action plan", print: "Whole playbook", coaching: (shown.coaching && shown.coaching.title) || "Instructional Coaching", cards: "Quick-reference cards", classroom: (shown.classroom && shown.classroom.title) || "What\u2019s happening in my class?" };
+    const names = { foundations: "Preconditions of learning", research: "Research evidence", ethos: "Why this matters", plan: "My action plan", print: "Whole playbook", coaching: (shown.coaching && shown.coaching.title) || "Instructional Coaching", cards: "Quick-reference cards", classroom: (shown.classroom && shown.classroom.title) || "What\u2019s happening in my class?", writing: (shown.writing && shown.writing.title) || "Improving Writing" };
     const st = route.id && shown.strategies.find(x => x.id === route.id);
     let page = names[route.view] || "";
     if (route.view === "enquiry") page = "Enquiry";
@@ -497,7 +509,7 @@ function App() {
     else if (route.view === "cards") { const ph = shown.phases.find(x => x.id === route.id); page = (ph ? ph.label + " \u00b7 " : "") + "quick-reference cards"; }
     const base = shown.meta.title + " \u00b7 " + shown.meta.school;
     document.title = page ? page + " \u00b7 " + base : base;
-  }, [shown.meta.school, shown.meta.title, route.view, route.id, shown.strategies, shown.classroom]);
+  }, [shown.meta.school, shown.meta.title, route.view, route.id, shown.strategies, shown.classroom, shown.writing]);
   const go = r => {
     const hash = routeToHash(r);
     if (location.hash !== hash) location.hash = hash;else setRoute(r);
@@ -692,7 +704,7 @@ function App() {
     id: route.id
   });else if (route.view === "cards") view = React.createElement(window.CardsView, {
     phase: route.id
-  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "classroom" && window.ClassroomView) view = React.createElement(window.ClassroomView);else if (route.view === "situation" && window.SituationView) view = React.createElement(window.SituationView, {
+  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "classroom" && window.ClassroomView) view = React.createElement(window.ClassroomView);else if (route.view === "writing" && window.WritingView) view = React.createElement(window.WritingView);else if (route.view === "situation" && window.SituationView) view = React.createElement(window.SituationView, {
     id: route.id
   });else if (route.view === "coachvisit" && window.CoachVisitView) view = React.createElement(window.CoachVisitView, {
     id: route.id

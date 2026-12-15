@@ -2490,7 +2490,9 @@ function Footer() {
     view: "coaching"
   }, "#/coaching"], ["What\u2019s happening in my class?", {
     view: "classroom"
-  }, "#/classroom"], ["My action plan", {
+  }, "#/classroom"], ["Improving Writing", {
+    view: "writing"
+  }, "#/writing"], ["My action plan", {
     view: "plan"
   }, "#/plan"]];
   const mailHref = "mailto:" + (C.meta.contact || "") + "?subject=" + encodeURIComponent("The Teaching & Learning Playbook \u2014 for our school");
@@ -2763,13 +2765,14 @@ function FoundationsBand() {
     go: {
       view: "classroom"
     }
-  }, {
-    /* no page yet: shown as a box, not a button, until its content is written */
+  }, ctx.content.writing && ctx.content.writing.title && {
     icon: "edit",
     tone: "clay",
-    title: "Improving Writing",
-    desc: "Strategies and guidance for moving pupils' writing on.",
-    soon: true
+    title: ctx.content.writing.title,
+    desc: "Planning a writing unit, what the research says, and coaching writing.",
+    go: {
+      view: "writing"
+    }
   }].filter(Boolean);
   return React.createElement("div", {
     className: "found-band",

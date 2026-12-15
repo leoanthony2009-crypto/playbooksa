@@ -15,9 +15,10 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `content-history.js` | Generated. Short hashes of content published earlier in this release, so a device can tell an out-of-date saved copy from a real edit. Regenerate with `node tools/build-history.js` whenever `content.js` is published with a change |
 | `coaching.js` | Instructional Coaching with the playbook: the `#/coaching` page and the two-sided A5 coaching card for each strategy (before, during and after the visit; `#/coaching/visit/:id`, all of them at `#/coaching/cards`), opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `coaching` (the card's wording under `coaching.card`) |
 | `classroom.js` | What's happening in my class?: `#/classroom` lists nine classroom situations; `#/classroom/:id` shows one, with possible causes, the playbook strategies to try, the preconditions to check, a section for TAs, signs it is working and the research behind it. Opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `classroom` |
+| `writing.js` | Improving Writing: `#/writing`, three closed accordions: Planning for writing (the school's English unit guidance: this half term's classic texts, the eight-stage unit structure and lesson starters), Improving writing (what the research says, with sources) and Coaching writing (the coaching cycle with writing as the focus). Opened from the "Before the journey begins" section of the home page. Text lives in `content.js` under `writing`; change the half term's texts there each term |
 | `downloads/` | The printable coaching pack and the 15 coaching cards (PDFs), linked from `#/coaching`. Rebuild `coaching-cards.pdf` after changing a strategy's points or errors or the card wording: open `#/coaching/cards` and print to PDF at A5, or run `python3 tools/printpdf.py . OUTDIR` and copy `OUTDIR/coaching-cards.pdf` here. Rebuild `coaching-with-the-playbook.pdf` with `python3 tools/buildpack.py` |
 | `pack/` | Source of the coaching pack PDF: `coaching-pack.html` (ten A4 pages) and `pack.css`. Change the pack here, not in the PDF; keep it in step with `content.js` → `coaching` |
-| `docs/` | Editorial notes not shown on the site (`coaching-editorial-checks.md` and `classroom-editorial-checks.md`: what must be verified before those pages are promoted) |
+| `docs/` | Editorial notes not shown on the site (`coaching-editorial-checks.md`, `classroom-editorial-checks.md` and `writing-editorial-checks.md`: what must be verified before those pages are promoted) |
 | `styles.css` | Design system, components, print stylesheets |
 | `vendor/` | React 18 + ReactDOM (pinned, self-hosted) |
 | `fonts/` | Fraunces + Public Sans (woff2, self-hosted) |
@@ -26,7 +27,7 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `manifest.webmanifest` | Installable web-app metadata |
 | `_headers` | Netlify security headers (CSP etc.) — regenerate the inline-script hash if the boot script in `index.html` changes |
 
-Routes: `#/` home · `#/foundations` · `#/research` · `#/ethos` · `#/plan` · `#/print` · `#/strategy/:id` · `#/card/:id` · `#/cards/:phase` · `#/coaching` · `#/coaching/visit/:id` · `#/coaching/cards` · `#/classroom` · `#/classroom/:id` · `#/enquiry` (open without the access gate)
+Routes: `#/` home · `#/foundations` · `#/research` · `#/ethos` · `#/plan` · `#/print` · `#/strategy/:id` · `#/card/:id` · `#/cards/:phase` · `#/coaching` · `#/coaching/visit/:id` · `#/coaching/cards` · `#/classroom` · `#/classroom/:id` · `#/writing` · `#/enquiry` (open without the access gate)
 
 Netlify Forms used: `playbook-access`, `playbook-review`, `playbook-enquiry` (definitions in `index.html`).
 

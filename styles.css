@@ -2422,3 +2422,22 @@ button.sf-esc{cursor:pointer; font:inherit}
 @media print{
   .cl-pick, .cl-try, .cl-cause, .cl-box{break-inside:avoid}
 }
+
+/* Foundations band: each box has its own colour so the section stands out (Dec 2026).
+   Tones use the school green and gold where they fit; the others are muted to sit beside them. */
+.fcard.tone-gold {--t:var(--gold-600);  --t-soft:var(--gold-50);  --t-ink:var(--gold-700)}
+.fcard.tone-green{--t:var(--green-600); --t-soft:var(--green-50); --t-ink:var(--i-do-ink)}
+.fcard.tone-teal {--t:var(--we-do);     --t-soft:var(--we-do-soft); --t-ink:var(--we-do-ink)}
+.fcard.tone-blue {--t:#2f5d8a; --t-soft:#e9f0f7; --t-ink:#1d3c5c}
+.fcard.tone-plum {--t:#7a3f6e; --t-soft:#f5ebf3; --t-ink:#53264a}
+.fcard.tone-clay {--t:#a4522d; --t-soft:#f9eee7; --t-ink:#6b3017}
+.found-band .fcard[class*="tone-"]{background:var(--t-soft); border:1px solid color-mix(in srgb, var(--t) 28%, transparent);
+  border-top:5px solid var(--t); box-shadow:var(--sh-sm)}
+.found-band .fcard[class*="tone-"] .fi{color:var(--t)}
+.found-band .fcard[class*="tone-"] h4{color:var(--t-ink)}
+.found-band .fcard[class*="tone-"] p{color:var(--ink-700)}
+.found-band .fcard[class*="tone-"] .fc-go{color:var(--t-ink)}
+.found-band button.fcard[class*="tone-"]:hover{border-color:var(--t); background:#fff; box-shadow:var(--sh-md)}
+.found-band .fcard.fc-soon{cursor:default}
+.found-band .fcard.fc-soon .fc-go{font-style:italic; font-weight:600}
+@media print{.found-band .fcard[class*="tone-"]{box-shadow:none}}

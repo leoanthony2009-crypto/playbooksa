@@ -2725,6 +2725,7 @@ function FoundationsBand() {
   const ethosMode = ctx.content.meta.ethosMode || "faith";
   const cards = [ethosMode !== "none" && {
     icon: "ethos",
+    tone: "gold",
     title: "Why this matters",
     desc: ethosMode === "faith" ? "What our ethos and faith mean for every lesson." : "What our values mean for every lesson.",
     go: {
@@ -2732,6 +2733,7 @@ function FoundationsBand() {
     }
   }, {
     icon: "found",
+    tone: "green",
     title: "Preconditions of learning",
     desc: "The five conditions every lesson is built on.",
     go: {
@@ -2739,6 +2741,7 @@ function FoundationsBand() {
     }
   }, {
     icon: "research",
+    tone: "teal",
     title: "Research evidence",
     desc: "The science and theory that underpin the playbook.",
     go: {
@@ -2746,6 +2749,7 @@ function FoundationsBand() {
     }
   }, ctx.content.coaching && ctx.content.coaching.title && {
     icon: "think-pair-share",
+    tone: "blue",
     title: ctx.content.coaching.title,
     desc: "How teachers use the playbook in pairs, half term by half term.",
     go: {
@@ -2753,11 +2757,19 @@ function FoundationsBand() {
     }
   }, ctx.content.classroom && ctx.content.classroom.title && {
     icon: "eye",
+    tone: "plum",
     title: ctx.content.classroom.title,
     desc: "For teachers and TAs: pick what you are seeing and find strategies to try.",
     go: {
       view: "classroom"
     }
+  }, {
+    /* no page yet: shown as a box, not a button, until its content is written */
+    icon: "edit",
+    tone: "clay",
+    title: "Improving Writing",
+    desc: "Strategies and guidance for moving pupils' writing on.",
+    soon: true
   }].filter(Boolean);
   return React.createElement("div", {
     className: "found-band",
@@ -2773,10 +2785,10 @@ function FoundationsBand() {
     className: "text-pretty"
   }, "Great teaching rests on shared foundations: our faith, the right conditions for learning and a strong evidence base.")), React.createElement("div", {
     className: "fb-links"
-  }, cards.map((c, i) => React.createElement("button", {
+  }, cards.map((c, i) => React.createElement(c.soon ? "div" : "button", {
     key: i,
-    className: "fcard",
-    onClick: () => ctx.go(c.go)
+    className: "fcard tone-" + c.tone + (c.soon ? " fc-soon" : ""),
+    onClick: c.soon ? undefined : () => ctx.go(c.go)
   }, React.createElement("span", {
     className: "fi"
   }, React.createElement(Icon, {
@@ -2784,7 +2796,9 @@ function FoundationsBand() {
     size: 21
   })), React.createElement("h4", null, c.title), React.createElement("p", {
     className: "text-pretty"
-  }, c.desc), React.createElement("span", {
+  }, c.desc), c.soon ? React.createElement("span", {
+    className: "fc-go"
+  }, "Coming soon") : React.createElement("span", {
     className: "fc-go"
   }, "Open ", React.createElement(Icon, {
     name: "arrow-right",

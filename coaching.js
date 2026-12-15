@@ -56,6 +56,22 @@ function ModelDiagram({ M }) {
 }
 
 /* ---- the reading page ----------------------------------------------------- */
+/* From "The half term" on, each section is a closed accordion: the heading is the
+   summary, so the page reads as a list of topics. Jump links and print open them. */
+function Fold({ id, title, children }) {
+  return h("section", { id, className: "coach-sec coach-fold" },
+    h("details", { className: "coach-acc" },
+      h("summary", null, h("h2", null, title),
+        h("span", { className: "coach-acc-icon", "aria-hidden": "true" })),
+      h("div", { className: "coach-acc-body" }, children)));
+}
+function openAndJump(id) {
+  const t = document.getElementById(id);
+  const d = t && t.querySelector(":scope > details");
+  if (d) d.open = true;
+  window.scrollToId(id);
+  if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+}
 const JUMPS = [
   ["coach-model", "Our model"],
   ["coach-half-term", "Half term"],
@@ -94,18 +110,14 @@ function CoachingView() {
     h("div", { className: "dt-actions no-print" },
       K.pdf && h("a", { className: "act-btn primary", href: K.pdf, download: "" },
         h(window.Icon, { name: "download", size: 18 }), "Download the pack (PDF)"),
-      h("button", { className: "act-btn", onClick: () => window.scrollToId("coach-sheets") },
+      h("button", { className: "act-btn", onClick: () => openAndJump("coach-sheets") },
         h(window.Icon, { name: "print", size: 18 }), "Coaching cards")),
 
     h("nav", { className: "dt-jump coach-jump no-print", "aria-label": "On this page" },
       JUMPS.map(([jid, label]) => h("button", {
         key: jid,
         className: "dt-jump-btn",
-        onClick: () => {
-          window.scrollToId(jid);
-          const t = document.getElementById(jid);
-          if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
-        }
+        onClick: () => openAndJump(jid)
       }, label))),
 
     h("p", { className: "coach-start" }, h("b", null, "Where to start. "), E({ tag: "span", value: K.start, path: ["coaching", "start"] })),
@@ -122,8 +134,7 @@ function CoachingView() {
       M.support && E({ className: "coach-p", tag: "p", value: M.support, path: ["coaching", "model", "support"] })),
 
     /* the half term */
-    h("section", { id: "coach-half-term", className: "coach-sec" },
-      h("h2", null, "The half term"),
+    h(Fold, { id: "coach-half-term", title: "The half term" },
       h(Figure, { caption: K.halfTermCaption, hidden: true },
         h(Flow, { items: (K.weeks || []).map((w, i) => ({ k: w.when, t: w.name, d: w.short, open: i === (K.weeks.length - 1) })), cls: "cd-row5", hidden: true })),
       h("ol", { className: "coach-weeks" }, (K.weeks || []).map((w, i) =>
@@ -139,8 +150,7 @@ function CoachingView() {
       E({ className: "coach-again", tag: "p", value: K.again, path: ["coaching", "again"] })),
 
     /* who does what, and time */
-    h("section", { id: "coach-what", className: "coach-sec" },
-      h("h2", null, "Who does what"),
+    h(Fold, { id: "coach-what", title: "Who does what" },
       h(window.Bullets, { items: K.roles || [], path: ["coaching", "roles"] }),
       h("div", { className: "coach-box plain coach-time" },
         h("h3", null, "What it costs in time (planning estimates)"),
@@ -148,8 +158,7 @@ function CoachingView() {
         K.timeNote && E({ className: "coach-note", tag: "p", value: K.timeNote, path: ["coaching", "timeNote"] }))),
 
     /* the conversation */
-    h("section", { id: "coach-conversation", className: "coach-sec" },
-      h("h2", null, "The conversation: 15 minutes"),
+    h(Fold, { id: "coach-conversation", title: "The conversation: 15 minutes" },
       h(Figure, { caption: K.conversationCaption, hidden: true },
         h(Flow, { items: (K.conversation || []).map((c, i, a) => ({ k: c.min, t: c.t.replace(/\.$/, ""), open: i === a.length - 1 })), cls: "cd-row5 cd-conv", hidden: true })),
       h("ol", { className: "coach-lines" }, (K.conversation || []).map((c, i) =>
@@ -167,8 +176,7 @@ function CoachingView() {
         E({ className: "coach-note", tag: "p", value: K.stepNote, path: ["coaching", "stepNote"] }))),
 
     /* coaching cards */
-    h("section", { className: "coach-sec", id: "coach-sheets" },
-      h("h2", null, "Coaching cards: before, during and after"),
+    h(Fold, { id: "coach-sheets", title: "Coaching cards: before, during and after" },
       E({ className: "coach-p", tag: "p", value: K.sheetLead, path: ["coaching", "sheetLead"] }),
       h("div", { className: "dt-actions no-print cc-actions" },
         K.cardsPdf && h("a", { className: "act-btn primary", href: K.cardsPdf, download: "" },
@@ -184,16 +192,14 @@ function CoachingView() {
       K.sheetNote && E({ className: "coach-note", tag: "p", value: K.sheetNote, path: ["coaching", "sheetNote"] })),
 
     /* agreement */
-    h("section", { id: "coach-agreement", className: "coach-sec" },
-      h("h2", null, "The coaching agreement"),
+    h(Fold, { id: "coach-agreement", title: "The coaching agreement" },
       E({ className: "coach-p", tag: "p", value: K.agreementLead, path: ["coaching", "agreementLead"] }),
       h("ol", { className: "coach-terms" }, (K.agreement || []).map((t, i) =>
         h("li", { key: i }, E({ tag: "span", value: t, path: ["coaching", "agreement", i] })))),
       E({ className: "coach-note", tag: "p", value: K.agreementNote, path: ["coaching", "agreementNote"] })),
 
     /* research */
-    h("section", { id: "coach-research", className: "coach-sec" },
-      h("h2", null, "What the research supports"),
+    h(Fold, { id: "coach-research", title: "What the research supports" },
       K.researchLead && E({ className: "coach-p", tag: "p", value: K.researchLead, path: ["coaching", "researchLead"] }),
       h("figure", { className: "cd-fig" },
         h("ol", { className: "cd-flow cd-col cd-toc" }, (K.toc || []).map((s, i, a) =>
@@ -213,8 +219,7 @@ function CoachingView() {
       E({ className: "coach-note", tag: "p", value: K.researchNote, path: ["coaching", "researchNote"] })),
 
     /* the lead */
-    h("section", { id: "coach-lead", className: "coach-sec" },
-      h("h2", null, "For the playbook lead"),
+    h(Fold, { id: "coach-lead", title: "For the playbook lead" },
       E({ className: "coach-p", tag: "p", value: K.leadIntro, path: ["coaching", "leadIntro"] }),
       h("dl", { className: "coach-dl" }, (K.leadWeeks || []).map((w, i) => [
         h("dt", { key: "t" + i }, w.when),

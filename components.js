@@ -2488,7 +2488,9 @@ function Footer() {
     view: "research"
   }, "#/research"], ["Instructional Coaching with the playbook", {
     view: "coaching"
-  }, "#/coaching"], ["My action plan", {
+  }, "#/coaching"], ["What\u2019s happening in my class?", {
+    view: "classroom"
+  }, "#/classroom"], ["My action plan", {
     view: "plan"
   }, "#/plan"]];
   const mailHref = "mailto:" + (C.meta.contact || "") + "?subject=" + encodeURIComponent("The Teaching & Learning Playbook \u2014 for our school");
@@ -2748,6 +2750,13 @@ function FoundationsBand() {
     desc: "How teachers use the playbook in pairs, half term by half term.",
     go: {
       view: "coaching"
+    }
+  }, ctx.content.classroom && ctx.content.classroom.title && {
+    icon: "eye",
+    title: ctx.content.classroom.title,
+    desc: "For teachers and TAs: pick what you are seeing and find strategies to try.",
+    go: {
+      view: "classroom"
     }
   }].filter(Boolean);
   return React.createElement("div", {

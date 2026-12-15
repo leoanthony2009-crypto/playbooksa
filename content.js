@@ -14,6 +14,7 @@
    • phases .......... the three teaching phases (I Do / We Do / You Do)
    • coaching ........ instructional coaching: the half-term rhythm, agreement and guidance
    • strategies ...... every teaching strategy, using one shared template
+   • classroom ....... "What’s happening in my class?": situations mapped to strategies, for teachers and TAs
 
    EACH STRATEGY USES THE SAME TEMPLATE so the playbook stays consistent:
      id, title, phase, icon, summary
@@ -1294,5 +1295,529 @@ window.PB = {
       "Check the privacy notice. Do not publish small-cell results."
     ],
     "packNote": "The pack also holds the run sheets for the introduction session and the week 1 staff meeting, the coaching agreement to sign, the staff survey and the half-term tally and summary."
+  },
+  /* ----------------------------------------------- WHAT'S HAPPENING IN MY CLASS
+     For teachers and TAs: start from what you see, ask what is causing it, check the
+     preconditions, then try one of the playbook's own strategies.
+     Each situation: id, icon, title, sub, see (what you might notice),
+       causes [{ q, d, try: [{ id: strategy id, why }] }],
+       check [{ group: precondition group id, text }],
+       ta (what a teaching assistant can do), signs (how you will know it is working),
+       why [{ t, s: [source ids] }], evidence (ids from the research list above), also (other situation ids)
+     Sources are listed once, under `sources`, and checked in docs/classroom-editorial-checks.md. */
+  classroom: {
+    kicker: "For teachers and TAs",
+    title: "What’s happening in my class?",
+    lead: "Pick what you are seeing. Each situation asks what might be causing it, names the conditions to check first and points to playbook strategies to try, with the research behind them. Every situation has a section for teaching assistants.",
+    steps: [
+      { t: "Pick what you see", d: "Choose the situation closest to your class." },
+      { t: "Ask why", d: "The same problem can have different causes. Choose the one that fits." },
+      { t: "Check the conditions", d: "A missing precondition is often the real problem." },
+      { t: "Try one thing", d: "Pick one strategy and use it for two or three weeks." },
+      { t: "Look again", d: "Use the signs to see whether it is working." }
+    ],
+    why: "Schools are advised to find the cause of a problem before choosing a solution, and to be careful not to confuse what they can see with what is causing it.",
+    whySources: ["eef-impl"],
+    taTitle: "For teaching assistants",
+    ta: "Each situation has a section for TAs. Across all of them, the evidence points the same way: add to the teacher’s teaching rather than replace it, help children become independent rather than reliant on an adult, and know the lesson’s purpose before it starts.",
+    taSources: ["eef-ta"],
+    send: "These are suggestions for the whole class, not a diagnosis. If a child’s difficulties continue despite good teaching, talk to the SENCo.",
+    sendSources: ["eef-send"],
+    coaching: "Working with a coaching partner? A strategy you choose here can be your half-term focus.",
+    labels: {
+      see: "You might notice",
+      causes: "What might be causing it?",
+      check: "Check the preconditions first",
+      try: "Try",
+      ta: "If you are a TA",
+      signs: "How you will know it is working",
+      why: "Why this works",
+      evidence: "In the playbook’s research",
+      sources: "Sources",
+      also: "See also"
+    },
+    situations: [
+      {
+        id: "engagement", icon: "eye",
+        title: "Children seem switched off",
+        sub: "Little effort, drifting attention, and the same few children doing the work.",
+        see: [
+          "Few hands go up, and they are the same ones each time.",
+          "Children wait, copy or look busy rather than think.",
+          "Work starts slowly or is left unfinished."
+        ],
+        causes: [
+          { q: "Are only some children being asked to think?",
+            d: "If one child answers while the rest wait, most of the class can opt out. Engagement rises when every child has to think and respond.",
+            try: [
+              { id: "cold-calling", why: "Any child may be asked, so every child prepares an answer." },
+              { id: "mini-whiteboards", why: "Every child answers at once, and you see every answer." },
+              { id: "think-pair-share", why: "Every child gets thinking time and a partner to rehearse with." }
+            ] },
+          { q: "Is the work pitched too hard or too easy?",
+            d: "Children switch off when they cannot see how to start, and when a task asks nothing new of them.",
+            try: [
+              { id: "modelling", why: "Shows exactly how to begin, so the task feels possible." },
+              { id: "responsive-teaching", why: "Adjust the next step to what the class has just shown you." }
+            ] },
+          { q: "Is the lesson losing pace?",
+            d: "Attention drifts during long stretches of teacher talk, slow transitions and waiting.",
+            try: [
+              { id: "movement-based-engagement", why: "Short, planned movement resets attention without losing learning time." },
+              { id: "breaking-the-plane", why: "Moving around the room keeps you close to the learning." }
+            ] }
+        ],
+        check: [
+          { group: "planning", text: "The objective and success criteria are clear to the children, not only to the adults." },
+          { group: "environment", text: "Seating has been chosen to support focus." },
+          { group: "resources", text: "Resources are simple, so the thinking is about the learning and not the worksheet." }
+        ],
+        ta: [
+          "During teacher input, sit near children who tend to drift and prompt them to write or show an answer. Avoid repeating the teacher’s explanation.",
+          "Ask “What’s your first step?” before offering any help.",
+          "Tell the teacher which children did not respond, so they can check in."
+        ],
+        signs: [
+          "More children respond when asked, not only the usual few.",
+          "Most children have started within a couple of minutes of the task being set."
+        ],
+        why: [
+          { t: "Engagement has behavioural, emotional and cognitive parts. A child can look busy without thinking hard, so aim for the thinking.", s: ["fredricks"] },
+          { t: "We remember what we think about. Tasks that make children think about meaning lead to more learning than tasks that only keep them occupied.", s: ["willingham"] },
+          { t: "Effective teachers ask a large number of questions and check the responses of all pupils, not just volunteers.", s: ["rosenshine"] },
+          { t: "In Kounin’s classroom studies, keeping momentum and making transitions smooth were linked to children staying involved in their work.", s: ["kounin"] }
+        ],
+        evidence: ["tlac", "formative", "behaviour"],
+        also: ["talk", "behaviour"]
+      },
+      {
+        id: "stuck", icon: "steps",
+        title: "Children get stuck in independent work",
+        sub: "Hands go up as soon as the task starts, or work stalls after the first question.",
+        see: [
+          "Many children ask for help in the first few minutes.",
+          "The same mistake appears across the class.",
+          "Children start but cannot get past the first step."
+        ],
+        causes: [
+          { q: "Was the model clear enough?",
+            d: "If the steps were not made visible, children have nothing to follow when they work alone.",
+            try: [
+              { id: "modelling", why: "Model each step, say your thinking aloud and leave the worked example on display." },
+              { id: "targeted-questioning", why: "Check the key step has been understood before moving on." }
+            ] },
+          { q: "Was there enough guided practice?",
+            d: "Going straight from the teacher’s model to independent work is a big jump. Children need to practise with support until most of them are succeeding.",
+            try: [
+              { id: "mini-whiteboards", why: "Try one or two examples together and see who is ready." },
+              { id: "think-pair-share", why: "Children rehearse the method with a partner before trying alone." }
+            ] },
+          { q: "Is there a misconception nobody has spotted?",
+            d: "When the whole class makes the same mistake, the problem is usually in the explanation rather than the children.",
+            try: [
+              { id: "responsive-teaching", why: "Stop the class, reteach the step and set them off again." },
+              { id: "whole-class-feedback", why: "Deal with the common error with everyone at once." }
+            ] }
+        ],
+        check: [
+          { group: "planning", text: "New learning is broken into small steps, and planning anticipates common misconceptions." },
+          { group: "resources", text: "A worked example or sentence stems are ready to use." }
+        ],
+        ta: [
+          "Give the least help first. Ask what the child could try, then prompt, then give a clue, and only model if you need to. Do not do the task for them.",
+          "Point the child back to the teacher’s worked example before explaining it again yourself.",
+          "Note which step children are stuck on and tell the teacher, so it can be retaught."
+        ],
+        signs: [
+          "Fewer hands go up in the first five minutes of independent work.",
+          "Most children get the first few questions right."
+        ],
+        why: [
+          { t: "Present new material in small steps with practice after each one, and get a high success rate in guided practice before children work alone.", s: ["rosenshine"] },
+          { t: "Novices learn more from studying worked examples than from solving problems unaided, because unguided problem solving uses up the working memory they need for learning.", s: ["sweller", "kirschner"] },
+          { t: "Checking understanding during the lesson lets the teacher find and correct misconceptions before they settle.", s: ["blackwiliam"] }
+        ],
+        evidence: ["rosenshine", "clt", "formative"],
+        also: ["dependent", "understood"]
+      },
+      {
+        id: "forgetting", icon: "brain",
+        title: "They forget what was taught last week",
+        sub: "It looked secure in the lesson, but it has gone by the next one.",
+        see: [
+          "Children can do it on the day but not a week later.",
+          "Earlier learning has to be retaught before new learning can start.",
+          "Children cannot use what they learnt in a new context."
+        ],
+        causes: [
+          { q: "Is earlier learning being revisited?",
+            d: "Learning that is never recalled fades quickly. Recalling it from memory, spread out over time, makes it last.",
+            try: [
+              { id: "low-stakes-quizzes", why: "Short, regular quizzes on earlier learning, with no marks that matter." },
+              { id: "mini-whiteboards", why: "A quick recall question at the start of the lesson, with every child answering." }
+            ] },
+          { q: "Did children think hard about what it means?",
+            d: "Children remember what they think about. If a task let them get by on surface features, that is what they will remember.",
+            try: [
+              { id: "targeted-questioning", why: "Ask why and how, not only what." },
+              { id: "agree-challenge-build", why: "Children explain and extend each other’s reasoning." }
+            ] },
+          { q: "Was too much new content introduced at once?",
+            d: "If working memory was overloaded, little of the lesson will have been stored.",
+            try: [
+              { id: "modelling", why: "Break the content into smaller steps." },
+              { id: "responsive-teaching", why: "Check understanding before adding the next step." }
+            ] }
+        ],
+        check: [
+          { group: "planning", text: "Retrieval practice and spaced learning are planned in, not left to chance." },
+          { group: "planning", text: "Content is sequenced so that each lesson builds on what came before." }
+        ],
+        ta: [
+          "At the start of the lesson, ask your group quick recall questions and give them time to remember before you help.",
+          "Let children try to remember before they look at their books or the working wall.",
+          "Keep a note of what your group could not recall and share it with the teacher."
+        ],
+        signs: [
+          "Children answer questions on last week’s and last term’s learning without notes.",
+          "Less time is spent reteaching at the start of a new unit."
+        ],
+        why: [
+          { t: "Practising recall leads to better long-term retention than re-reading the material or being told it again.", s: ["roediger", "dunlosky"] },
+          { t: "Spreading practice out over time gives better retention than the same amount of practice in one block.", s: ["cepeda", "dunlosky"] },
+          { t: "Memory is the residue of thought: we remember what we have thought about.", s: ["willingham"] },
+          { t: "Begin lessons with a short review of previous learning.", s: ["rosenshine"] }
+        ],
+        evidence: ["retrieval", "rosenshine", "clt"],
+        also: ["understood", "shallow"]
+      },
+      {
+        id: "behaviour", icon: "warn",
+        title: "Behaviour is drifting",
+        sub: "Low-level chatter, fidgeting and off-task talk that builds through the lesson.",
+        see: [
+          "Chatter rises during independent work.",
+          "Transitions take a long time.",
+          "The same reminders are given again and again."
+        ],
+        causes: [
+          { q: "Are routines clear and practised?",
+            d: "Children find it easier to behave well when they know exactly what to do, and the routine has been taught and rehearsed.",
+            try: [
+              { id: "movement-based-engagement", why: "Planned, rehearsed movement makes transitions quick and calm." },
+              { id: "proximity-precise-praise", why: "Name the behaviour you want, so others know what it looks like." }
+            ] },
+          { q: "Is an adult where the learning is?",
+            d: "Children are less likely to drift when an adult is nearby and noticing. Teaching from the front all lesson leaves the back of the room alone.",
+            try: [
+              { id: "breaking-the-plane", why: "Teach from different parts of the room." },
+              { id: "proximity-precise-praise", why: "Use proximity before words to bring a child back to the task." }
+            ] },
+          { q: "Do children know what to do next?",
+            d: "Off-task behaviour often starts when children are stuck or have finished. It can be a learning problem rather than a behaviour one.",
+            try: [
+              { id: "modelling", why: "Make the task clear before setting children off." },
+              { id: "responsive-teaching", why: "Check who has started and who has not." }
+            ] }
+        ],
+        check: [
+          { group: "expectations", text: "A calm, predictable classroom with clear routines and behaviour expectations." },
+          { group: "expectations", text: "Positive behaviour strategies that focus on reinforcement." },
+          { group: "environment", text: "Seating has been chosen to support engagement and behaviour." }
+        ],
+        ta: [
+          "Use the class routines and language exactly as the teacher does, so children hear the same message from every adult.",
+          "Use proximity and a quiet word before a public reminder.",
+          "Notice and name good learning behaviour, not only poor behaviour."
+        ],
+        signs: [
+          "Fewer repeated reminders are needed.",
+          "Transitions are quicker."
+        ],
+        why: [
+          { t: "The EEF’s recommendations include knowing and understanding pupils, teaching learning behaviours, using simple classroom routines and applying classroom management strategies consistently.", s: ["eef-behaviour"] },
+          { t: "Teachers who showed they knew what was happening across the room, and kept the lesson moving, had fewer behaviour problems.", s: ["kounin"] },
+          { t: "If one child’s behaviour persists, look for an underlying need. The EEF recommends targeted approaches for individual pupils.", s: ["eef-behaviour"] }
+        ],
+        evidence: ["behaviour", "tlac"],
+        also: ["engagement", "stuck"]
+      },
+      {
+        id: "talk", icon: "active-listening",
+        title: "A few children do all the talking",
+        sub: "Discussion is led by a confident few while others stay quiet.",
+        see: [
+          "The same children answer every question.",
+          "Quieter children say “I don’t know” or nothing at all.",
+          "Children talk to the teacher, not to each other."
+        ],
+        causes: [
+          { q: "Is it hands up by default?",
+            d: "When children choose whether to answer, the confident ones answer and the rest learn they can stay quiet.",
+            try: [
+              { id: "cold-calling", why: "Answering becomes the expectation for everyone." },
+              { id: "think-pair-share", why: "Every child has an answer ready before anyone is asked." }
+            ] },
+          { q: "Do quieter children have time to think?",
+            d: "Many children need a few seconds to form an answer. If the first hand is taken straight away, they never get there.",
+            try: [
+              { id: "think-pair-share", why: "Thinking time first, then rehearse with a partner." },
+              { id: "mini-whiteboards", why: "Every child writes an answer before anyone speaks." }
+            ] },
+          { q: "Are children listening to each other?",
+            d: "If talk only goes between the teacher and one child, everyone else can switch off.",
+            try: [
+              { id: "active-listening", why: "Children track the speaker and respond to what was said." },
+              { id: "agree-challenge-build", why: "Children have to listen in order to agree, challenge or build." }
+            ] }
+        ],
+        check: [
+          { group: "expectations", text: "Inclusive practice that makes every child feel valued." },
+          { group: "expectations", text: "Relationships built on trust, so a wrong answer feels safe." },
+          { group: "resources", text: "Sentence stems are ready to use." }
+        ],
+        ta: [
+          "In paired talk, help a quieter child rehearse an answer so they are ready if they are asked.",
+          "Offer sentence stems rather than answers.",
+          "After asking a question, wait. Count to five in your head before you rephrase it."
+        ],
+        signs: [
+          "More children contribute across the lesson.",
+          "Children refer to what someone else said."
+        ],
+        why: [
+          { t: "Dialogic teaching aims for talk that is collective, reciprocal and supportive, with children building on each other’s ideas.", s: ["alexander"] },
+          { t: "When teachers waited three seconds or more after a question, answers were longer and more children responded.", s: ["rowe"] },
+          { t: "Cold calling makes taking part the expected norm for everyone, not only volunteers.", s: ["lemov"] }
+        ],
+        evidence: ["dialogic", "tlac", "vygotsky"],
+        also: ["shallow", "engagement"]
+      },
+      {
+        id: "shallow", icon: "targeted-questioning",
+        title: "Answers are short or shallow",
+        sub: "Children give one-word answers and find it hard to explain their reasoning.",
+        see: [
+          "One-word answers, even from children who understand.",
+          "Children can give the answer but not say how they got it.",
+          "Written explanations are thin."
+        ],
+        causes: [
+          { q: "Are the questions closed?",
+            d: "Questions with one short right answer get short answers.",
+            try: [
+              { id: "targeted-questioning", why: "Plan questions that ask how and why, and follow up." },
+              { id: "agree-challenge-build", why: "Children have to give reasons to agree or challenge." }
+            ] },
+          { q: "Have children seen what a good explanation looks like?",
+            d: "Children may not know what a full answer sounds like until they have heard one.",
+            try: [
+              { id: "modelling", why: "Model a full spoken or written explanation, then ask children to say it back." },
+              { id: "peer-self-assessment", why: "Children judge answers against a model or the success criteria." }
+            ] },
+          { q: "Is the first answer accepted and the lesson moved on?",
+            d: "If a partly right answer is accepted, children learn that is enough.",
+            try: [
+              { id: "agree-challenge-build", why: "Ask others to agree, challenge or build on it." },
+              { id: "active-listening", why: "Children follow and respond to each other’s answers." }
+            ] }
+        ],
+        check: [
+          { group: "resources", text: "Sentence stems are prepared and used, not just displayed." },
+          { group: "planning", text: "Success criteria show what a full answer includes." }
+        ],
+        ta: [
+          "Ask “How do you know?” and “Can you say more?” rather than accepting the first answer.",
+          "Point to the sentence stems on display.",
+          "Resist finishing the child’s sentence for them."
+        ],
+        signs: [
+          "Children explain using “because” without being prompted.",
+          "Answers are longer in discussion and in books."
+        ],
+        why: [
+          { t: "Effective teachers ask many questions, including questions about process, and ask children to explain how they reached an answer.", s: ["rosenshine"] },
+          { t: "Talk in which children reason, justify and build on others’ ideas supports understanding.", s: ["alexander"] },
+          { t: "When teachers model their thinking aloud, children learn how to plan and explain their own.", s: ["eef-meta"] }
+        ],
+        evidence: ["dialogic", "rosenshine", "metacognition"],
+        also: ["talk", "forgetting"]
+      },
+      {
+        id: "understood", icon: "mini-whiteboards",
+        title: "I can’t tell who has understood",
+        sub: "The lesson moves on without a clear picture of who is secure and who is not.",
+        see: [
+          "Marking shows misunderstandings you did not spot in the lesson.",
+          "“Does everyone understand?” gets nods.",
+          "You find out who was lost only at the end."
+        ],
+        causes: [
+          { q: "Am I only getting answers from a few children?",
+            d: "A few right answers from volunteers tell you little about the rest of the class.",
+            try: [
+              { id: "mini-whiteboards", why: "See every child’s answer at once." },
+              { id: "cold-calling", why: "Sample children you would not otherwise hear from." }
+            ] },
+          { q: "Are my checks precise enough?",
+            d: "“Does everyone understand?” rarely gets an honest answer. A question that would show the misconception tells you much more.",
+            try: [
+              { id: "targeted-questioning", why: "Plan the question that will show who has the misconception." },
+              { id: "low-stakes-quizzes", why: "Wrong answer options that reflect common mistakes show who holds them." }
+            ] },
+          { q: "Do I act on what I find?",
+            d: "Checking only helps if what you see changes what you do next.",
+            try: [
+              { id: "responsive-teaching", why: "Reteach, move on or split the class, depending on what you see." },
+              { id: "whole-class-feedback", why: "Deal with common errors in the next lesson." }
+            ] }
+        ],
+        check: [
+          { group: "planning", text: "What children showed last lesson shapes this one." },
+          { group: "planning", text: "Planning names the likely misconceptions." }
+        ],
+        ta: [
+          "Tell the teacher what you are seeing in your group during the lesson, not only afterwards.",
+          "Ask children to show you how they got their answer, not just the answer.",
+          "Agree with the teacher beforehand what understanding looks like in this task."
+        ],
+        signs: [
+          "You can name who needs more help before the lesson ends.",
+          "There are fewer surprises when you mark books."
+        ],
+        why: [
+          { t: "Formative assessment, gathering evidence of learning and using it to adjust teaching, can raise achievement.", s: ["blackwiliam", "wiliam"] },
+          { t: "Check for understanding often. Asking “Are there any questions?” and taking silence as understanding is a feature of less effective teaching.", s: ["rosenshine"] }
+        ],
+        evidence: ["formative", "rosenshine"],
+        also: ["stuck", "feedback"]
+      },
+      {
+        id: "feedback", icon: "whole-class-feedback",
+        title: "Feedback isn’t making a difference",
+        sub: "Children make the same mistakes after feedback, or the work is finished but not improved.",
+        see: [
+          "The same errors come back after they have been marked.",
+          "Comments are read, or not, and then nothing changes.",
+          "Children finish work but do not improve it."
+        ],
+        causes: [
+          { q: "Does the feedback say what to do next?",
+            d: "Comments that grade or praise the work do little. Feedback helps when it tells the child what to do next.",
+            try: [
+              { id: "whole-class-feedback", why: "Share the common next steps with everyone, with an example." },
+              { id: "intensive-interactions", why: "Short, precise feedback while the child is still working." }
+            ] },
+          { q: "Is there time to act on it?",
+            d: "Feedback that children never use does not improve learning.",
+            try: [
+              { id: "whole-class-feedback", why: "Build in time to correct or redraft straight away." },
+              { id: "peer-self-assessment", why: "Children check and improve their own work against the criteria." }
+            ] },
+          { q: "Do children know what good looks like?",
+            d: "Without a clear picture of success, children cannot judge their own work.",
+            try: [
+              { id: "modelling", why: "Show a strong example and talk through what makes it strong." },
+              { id: "peer-self-assessment", why: "Children compare their work with the model." }
+            ] }
+        ],
+        check: [
+          { group: "planning", text: "Success criteria have clear steps that children can check against." },
+          { group: "stafftime", text: "Teacher time goes on instruction, questioning and feedback." }
+        ],
+        ta: [
+          "Give feedback while the child is working and let them make the correction themselves.",
+          "Point to the success criteria rather than to the error.",
+          "Pass on the common mistakes you see, so the teacher can address them with the whole class."
+        ],
+        signs: [
+          "Children use the feedback in their next piece of work.",
+          "The same error appears less often."
+        ],
+        why: [
+          { t: "Feedback works best when it helps the learner answer three questions: where am I going, how am I doing, and where next?", s: ["hattie"] },
+          { t: "The EEF recommends laying the foundations with good teaching, giving feedback that moves learning forward, and planning how pupils will receive and use it.", s: ["eef-feedback"] },
+          { t: "Checking their own work against a model helps children monitor their learning.", s: ["eef-meta"] }
+        ],
+        evidence: ["feedback", "formative", "metacognition"],
+        also: ["understood", "shallow"]
+      },
+      {
+        id: "dependent", icon: "inclusion",
+        title: "Some children rely on adult help",
+        sub: "Children wait for an adult before starting, or only work when someone sits with them.",
+        see: [
+          "Children wait for an adult before they start.",
+          "Work stops when the adult moves away.",
+          "The same children work with a TA in most lessons."
+        ],
+        causes: [
+          { q: "Does help come too quickly?",
+            d: "If an adult steps in as soon as a child hesitates, the child learns to wait.",
+            try: [
+              { id: "intensive-interactions", why: "Short, focused visits that leave the thinking with the child." },
+              { id: "modelling", why: "Point back to the model instead of explaining again." }
+            ] },
+          { q: "Do these children always work with an adult?",
+            d: "Children who spend most of their time with a TA get less time with the teacher and can become separated from the class.",
+            try: [
+              { id: "intensive-interactions", why: "The teacher plans time with these children too." },
+              { id: "think-pair-share", why: "Talk with a partner before asking an adult." }
+            ] },
+          { q: "Do children know what to do when they are stuck?",
+            d: "Children need to be taught what to do when they don’t know what to do.",
+            try: [
+              { id: "modelling", why: "Think aloud about what you do when you get stuck." },
+              { id: "peer-self-assessment", why: "Children check their work against the criteria before asking for help." }
+            ] }
+        ],
+        check: [
+          { group: "stafftime", text: "Teaching assistants are deployed to support independence, not to create dependency." },
+          { group: "resources", text: "Resources are designed to support independence and self-regulation." }
+        ],
+        ta: [
+          "Give the least help first. Let the child try, then prompt, then give a clue, then model. Correct only as a last resort.",
+          "Give children time to try before you step in. Move away and come back.",
+          "Talk about how they are working (“What will you do if you get stuck?”) as well as what they are doing."
+        ],
+        signs: [
+          "Children start without waiting for an adult.",
+          "Children use the working wall or the model before asking."
+        ],
+        why: [
+          { t: "Large-scale research in England found that pupils who received the most TA support made less progress than similar pupils who received less. TA support had come to replace, rather than add to, time with the teacher.", s: ["blatchford"] },
+          { t: "The EEF recommends that TAs add value to what teachers do rather than replace them, and help pupils develop independent learning skills.", s: ["eef-ta"] },
+          { t: "A scaffolding framework (self-scaffolding, prompting, clueing, modelling, correcting) helps adults give the least help needed.", s: ["bosanquet", "eef-meta"] },
+          { t: "High-quality teaching from the class teacher is the foundation for pupils with SEND.", s: ["eef-send"] }
+        ],
+        evidence: ["metacognition", "vygotsky"],
+        also: ["stuck", "feedback"]
+      }
+    ],
+    sources: [
+      { id: "eef-impl", short: "EEF 2024", cite: "Education Endowment Foundation (2024). A School’s Guide to Implementation. Guidance report, second edition." },
+      { id: "eef-ta", short: "EEF 2018", cite: "Sharples, J., Webster, R. and Blatchford, P. (2015, updated 2018). Making Best Use of Teaching Assistants. Education Endowment Foundation guidance report." },
+      { id: "eef-behaviour", short: "EEF 2019", cite: "Education Endowment Foundation (2019). Improving Behaviour in Schools. Guidance report." },
+      { id: "eef-feedback", short: "EEF 2021", cite: "Education Endowment Foundation (2021). Teacher Feedback to Improve Pupil Learning. Guidance report." },
+      { id: "eef-meta", short: "EEF 2025", cite: "Education Endowment Foundation (2025). Metacognition and Self-Regulated Learning. Guidance report, updated edition." },
+      { id: "eef-send", short: "EEF 2020", cite: "Education Endowment Foundation (2020). Special Educational Needs in Mainstream Schools. Guidance report." },
+      { id: "rosenshine", short: "Rosenshine 2012", cite: "Rosenshine, B. (2012). Principles of Instruction: research-based strategies that all teachers should know. American Educator, 36(1), 12–19 and 39." },
+      { id: "sweller", short: "Sweller et al. 2019", cite: "Sweller, J., van Merriënboer, J. J. G. and Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. Educational Psychology Review, 31(2), 261–292." },
+      { id: "kirschner", short: "Kirschner et al. 2006", cite: "Kirschner, P. A., Sweller, J. and Clark, R. E. (2006). Why minimal guidance during instruction does not work. Educational Psychologist, 41(2), 75–86." },
+      { id: "willingham", short: "Willingham 2021", cite: "Willingham, D. T. (2021). Why Don’t Students Like School? Second edition. Jossey-Bass." },
+      { id: "roediger", short: "Roediger and Karpicke 2006", cite: "Roediger, H. L. and Karpicke, J. D. (2006). Test-enhanced learning: taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255." },
+      { id: "dunlosky", short: "Dunlosky et al. 2013", cite: "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. and Willingham, D. T. (2013). Improving students’ learning with effective learning techniques. Psychological Science in the Public Interest, 14(1), 4–58." },
+      { id: "cepeda", short: "Cepeda et al. 2006", cite: "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T. and Rohrer, D. (2006). Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380." },
+      { id: "blackwiliam", short: "Black and Wiliam 1998", cite: "Black, P. and Wiliam, D. (1998). Assessment and classroom learning. Assessment in Education, 5(1), 7–74." },
+      { id: "wiliam", short: "Wiliam 2018", cite: "Wiliam, D. (2018). Embedded Formative Assessment. Second edition. Solution Tree." },
+      { id: "kounin", short: "Kounin 1970", cite: "Kounin, J. S. (1970). Discipline and Group Management in Classrooms. Holt, Rinehart and Winston." },
+      { id: "alexander", short: "Alexander 2020", cite: "Alexander, R. (2020). A Dialogic Teaching Companion. Routledge." },
+      { id: "rowe", short: "Rowe 1986", cite: "Rowe, M. B. (1986). Wait time: slowing down may be a way of speeding up! Journal of Teacher Education, 37(1), 43–50." },
+      { id: "lemov", short: "Lemov 2021", cite: "Lemov, D. (2021). Teach Like a Champion 3.0. Jossey-Bass." },
+      { id: "hattie", short: "Hattie and Timperley 2007", cite: "Hattie, J. and Timperley, H. (2007). The power of feedback. Review of Educational Research, 77(1), 81–112." },
+      { id: "fredricks", short: "Fredricks et al. 2004", cite: "Fredricks, J. A., Blumenfeld, P. C. and Paris, A. H. (2004). School engagement: potential of the concept, state of the evidence. Review of Educational Research, 74(1), 59–109." },
+      { id: "blatchford", short: "Blatchford et al. 2012", cite: "Blatchford, P., Russell, A. and Webster, R. (2012). Reassessing the Impact of Teaching Assistants. Routledge." },
+      { id: "bosanquet", short: "Bosanquet et al. 2016", cite: "Bosanquet, P., Radford, J. and Webster, R. (2016). The Teaching Assistant’s Guide to Effective Interaction. Routledge." }
+    ]
   },
 };

@@ -2441,3 +2441,52 @@ button.sf-esc{cursor:pointer; font:inherit}
 .found-band .fcard.fc-soon{cursor:default}
 .found-band .fcard.fc-soon .fc-go{font-style:italic; font-weight:600}
 @media print{.found-band .fcard[class*="tone-"]{box-shadow:none}}
+
+/* ---- Improving Writing (#/writing, writing.js) ---------------------------- */
+.wr-folds{margin-top:28px}
+.wr .wr-fold:first-child{margin-top:0}
+.wr-h3{font-size:clamp(18px,2.2vw,21px); letter-spacing:-.01em; margin:26px 0 10px; color:var(--ink-900)}
+.coach-acc-body > .wr-h3:first-child, .coach-acc-body > .wr-p:first-child{margin-top:0}
+.wr-p{max-width:76ch; font-size:16px; line-height:1.6; color:var(--ink-700); margin:0 0 12px}
+.wr-ex{font-style:italic; color:var(--ink-500)}
+.wr-note{max-width:76ch; font-size:14.5px; line-height:1.55; color:var(--ink-500); margin:0 0 14px;
+  padding:10px 14px; border-left:4px solid var(--gold-400); background:var(--gold-50); border-radius:0 var(--r-sm) var(--r-sm) 0}
+.wr-table-wrap{overflow-x:auto; margin:16px 0 4px}
+.wr-table{border-collapse:collapse; width:100%; max-width:760px; font-size:15px}
+.wr-table caption{text-align:left; font-weight:700; color:var(--ink-500); font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding-bottom:8px}
+.wr-table th, .wr-table td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+.wr-table thead th{background:var(--green-50); color:var(--ink-700); font-size:13.5px}
+.wr-table tbody th{white-space:nowrap; color:var(--green-800); font-weight:700}
+.wr-stages{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+.wr-stage{display:flex; gap:14px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px 18px}
+.wr-n{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--green-700); color:#fff;
+  font-weight:800; font-size:14px}
+.wr-stage-b{min-width:0; flex:1}
+.wr-stage-b h4{font-family:var(--display); font-size:17px; font-weight:750; letter-spacing:-.01em; margin:2px 0 4px}
+.wr-stage-b p{margin:0; font-size:15px; line-height:1.55; color:var(--ink-700); max-width:76ch}
+.wr-release{margin:10px 0 0; padding-left:20px; display:grid; gap:6px; font-size:15px; line-height:1.5; color:var(--ink-700); max-width:76ch}
+.wr-stage-b .wr-tip{margin-top:10px; font-size:14px; color:var(--ink-500)}
+.wr-try{margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.wr-try-h{font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-500)}
+.wr-try ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.wr-chip{display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 10px; border-radius:var(--r-pill);
+  background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:13.5px; text-decoration:none; border:1px solid transparent}
+.wr-chip:hover{border-color:var(--accent)}
+.wr-chip:focus-visible{outline:3px solid var(--gold-400); outline-offset:2px}
+.wr-starters, .wr-ta, .wr-evidence{margin-top:18px}
+.wr .cl-box h3{font-size:17px; margin:0 0 6px}
+.wr-from{margin:14px 0 0; font-size:14px; color:var(--ink-500)}
+.wr-from a{color:var(--green-700); font-weight:700}
+.wr-where{margin:8px 0 0; font-size:14px; color:var(--ink-500)}
+.wr-where b{color:var(--ink-700)}
+.wr-points{margin-top:6px}
+.wr-cycle{list-style:none; margin:8px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.wr-cycle li{display:flex; gap:10px; align-items:flex-start; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md);
+  padding:12px 13px; font-size:14.5px; line-height:1.5; color:var(--ink-700)}
+.wr-cycle b{display:block; color:var(--ink-900); font-size:15px; margin-bottom:2px}
+.wr-cycle .wr-n{width:26px; height:26px; font-size:13px}
+@media(max-width:860px){.wr-cycle{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wr-cycle{grid-template-columns:1fr} .wr-stage{padding:14px 13px; gap:11px}}
+.wr-sources{margin-top:28px}
+@media print{.wr-stage, .wr-cycle li{break-inside:avoid; background:none} .wr-chip{background:none; padding:0}}
+.wr a.wr-chip, .wr .cl-box a.wr-chip{text-decoration:none; color:var(--accent-ink); font-weight:700}

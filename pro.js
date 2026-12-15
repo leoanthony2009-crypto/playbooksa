@@ -49,6 +49,11 @@ function applyTheme(brand, accent) {
   accent = HEX.test(accent || "") ? accent : "#f4c23d";
   const r = document.documentElement.style;
   const set = (k, v) => r.setProperty(k, v);
+  /* December 2026: dark mode follows the device unless the menu's Appearance setting says otherwise */
+  applyTheme.last = [brand, accent];
+  const pref = window.pbThemePref ? window.pbThemePref() : "auto";
+  const dark = pref === "dark" || pref === "auto" && !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   const [bh, bs, bl] = hexToHsl(brand);
   const B = (l, sm = 1) => hslToHex(bh, bs * sm, l);
   set("--green-900", B(13));
@@ -80,10 +85,42 @@ function applyTheme(brand, accent) {
   set("--you-do", A(30, .9)); /* 3.0: darkened so white text on the You Do accent meets WCAG AA (≥4.5:1) */
   set("--you-do-soft", A(91, .6));
   set("--you-do-ink", A(24, .9));
+  if (dark) {
+    /* tints become dark washes of the same hue; brand text becomes a light tone of the same hue.
+       The deep brand colours stay as they are: they are backgrounds behind white text. */
+    set("--green-200", B(30, .5));
+    set("--green-100", B(22, .45));
+    set("--green-50", B(17, .4));
+    set("--gt-600", B(68, .8));
+    set("--gt-700", B(72, .8));
+    set("--gt-800", B(80, .7));
+    set("--gt-900", B(86, .6));
+    set("--gold-50", A(15, .45));
+    set("--gold-200", A(36, .6));
+    set("--gold-text", A(70, .9));
+    set("--i-do-soft", B(17, .5));
+    set("--i-do-ink", B(80, .7));
+    set("--we-do-soft", hslToHex(wh, 30, 17));
+    set("--we-do-ink", hslToHex(wh, 50, 80));
+    set("--we-do-200", hslToHex(wh, 30, 32));
+    set("--you-do-soft", A(16, .55));
+    set("--you-do-ink", A(75, .9));
+  } else {
+    ["--gt-600", "--gt-700", "--gt-800", "--gt-900", "--gold-text"].forEach(k => r.removeProperty(k));
+  }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", brand);
+  if (meta) meta.setAttribute("content", dark ? "#121815" : brand);
 }
 window.applyTheme = applyTheme;
+/* re-colour when the device switches between light and dark, or the Appearance setting changes */
+(function () {
+  const again = () => applyTheme.last && applyTheme.apply(null, applyTheme.last);
+  try {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener ? mq.addEventListener("change", again) : mq.addListener(again);
+  } catch (e) {}
+  window.addEventListener("pb-theme", again);
+})();
 
 /* ---------------- palettes ---------------- */
 const PRO_PALETTES = [{
@@ -178,14 +215,20 @@ function PhotoSlot({
   label = "Add a photo",
   maxDim = 1400,
   imgStyle,
-  eager
+  eager,
+  sizes
 }) {
   const ctx = useCtx();
   const inputRef = React.useRef(null);
   const [over, setOver] = React.useState(false);
   if (!ctx.editMode) {
+    /* December 2026: the playbook's own photographs have WebP copies at 800px (phones) and full size;
+       the browser picks the one it needs. A school's own uploaded photo is shown as it is. */
+    const own = typeof src === "string" && /^photos\/[\w-]+\.jpg$/.test(src) ? src.slice(0, -4) : null;
     return src ? /*#__PURE__*/React.createElement("img", {
-      src: src,
+      src: own ? own + ".webp" : src,
+      srcSet: own ? own + "-800.webp 800w, " + own + ".webp 1400w" : undefined,
+      sizes: own ? sizes || "(max-width: 880px) 100vw, 640px" : undefined,
       alt: alt || "",
       loading: eager ? "eager" : "lazy",
       decoding: "async",

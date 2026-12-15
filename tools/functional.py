@@ -88,7 +88,7 @@ try:
     # ---------- edit mode ----------
     nav(page,"#/",700)
     ok("home shows compact dialogue rows, not full strips", page.locator(".phase-station .dlg-row").count()==3 and page.locator(".phase-station .dlg-card").count()==0)
-    ok("Edit is in the footer under 'For playbook leads', not in the top bar", page.locator(".tb-edit").count()==0 and page.locator(".topbar button").count()==2 and page.locator(".footer .f-edit").count()==1)
+    ok("Edit is in the footer under 'For playbook leads', not in the top bar", page.locator(".tb-edit").count()==0 and page.locator(".topbar button").count()==3 and page.locator(".footer .f-edit").count()==1)
     page.click(".footer .f-edit"); page.wait_for_timeout(500)
     ok("edit mode on: banner + body.editing + full dialogue strips editable", page.evaluate("()=>document.body.classList.contains('editing')") and page.locator(".edit-banner").count()==1 and page.locator(".phase-station .dlg-card").count()==3)
     with page.expect_download() as d: page.click(".eb-btn:has-text('Export content file')")
@@ -424,8 +424,9 @@ try:
     # about 14 KB of copy, diagram code and styles, so it was 790 KB. "What's happening in my class?" (December 2026)
     # adds about 50 KB of copy, code and styles (about 13 KB compressed), so it was 850 KB. "Improving Writing"
     # (December 2026) adds about 25 KB of copy, code and styles, so it is now 880 KB. It was 1.37 MB before
-    # the crest was fixed.
-    ok("first load is under 880 KB uncompressed and does not fetch the large crest", total<880000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # the crest was fixed. The menu, dark mode and offline support (December 2026) add about 10 KB of code and
+    # styles (about 3 KB compressed), so it is now 895 KB.
+    ok("first load is under 895 KB uncompressed and does not fetch the large crest", total<895000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout
@@ -677,7 +678,52 @@ try:
     # reduced motion
     rm,rp,_,_,_=ctx_with(b,reduced_motion="reduce"); nav(rp,"#/",800); rp.evaluate(GATE); rp.reload(); rp.wait_for_timeout(800)
     ok("reduced motion honoured", float(rp.evaluate("()=>parseFloat(getComputedStyle(document.querySelector('.view-enter')||document.body).animationDuration)") or 0) <= 0.01)
-    rm.close(); b.close()
+    rm.close()
+    # ---------- December 2026: menu, dark mode, offline, lighter photos ----------
+    mc,mp,merrs,_,_=ctx_with(b,390,844,service_workers="block"); nav(mp,"#/",800); mp.evaluate(GATE); mp.reload(); mp.wait_for_timeout(900)
+    mp.click(".tb-menu"); mp.wait_for_timeout(300)
+    links=mp.locator(".menu-panel .menu-link").all_inner_texts()
+    ok("menu: opens as a dialog listing every section, the current one marked", mp.locator(".menu-panel[role='dialog'][aria-modal='true']").count()==1 and len(links)==8 and mp.locator(".menu-link[aria-current='page']").count()==1, links)
+    ok("menu: open button reports it is expanded", mp.get_attribute(".tb-menu","aria-expanded")=="true")
+    sz=mp.evaluate("()=>[...document.querySelectorAll('.menu-panel a, .menu-panel button, .menu-panel .mt-opt')].map(e=>Math.round(e.getBoundingClientRect().height))")
+    ok("menu: every entry is at least 44px high", sz and min(sz)>=44, sz)
+    mp.keyboard.press("Escape"); mp.wait_for_timeout(200)
+    ok("menu: Escape closes it and focus returns to the menu button", mp.locator(".menu-panel").count()==0 and "tb-menu" in mp.evaluate("()=>document.activeElement.className"))
+    mp.click(".tb-menu"); mp.wait_for_timeout(200); mp.click(".menu-link:has-text('Improving Writing')"); mp.wait_for_timeout(600)
+    ok("menu: choosing a section opens it and closes the menu", "#/writing" in mp.url and mp.locator(".menu-panel").count()==0)
+    ok("phone home: the crest and school name are shown once, in the top bar", (nav(mp,"#/",600) or True) and not mp.locator(".hero-crest").is_visible())
+    mp.click(".tb-menu"); mp.wait_for_timeout(200); mp.click(".mt-opt:has-text('Dark')"); mp.wait_for_timeout(200)
+    ok("appearance: Dark turns on the dark design and is remembered", mp.evaluate("()=>document.documentElement.dataset.theme")=="dark" and mp.evaluate("()=>localStorage.getItem('pbpro-theme-v1')")=="dark")
+    bg=mp.evaluate("()=>getComputedStyle(document.body).backgroundColor")
+    ok("appearance: the page is dark in dark mode", bg in ("rgb(17, 23, 20)",), bg)
+    mp.click(".mt-opt:has-text('Match device')"); mp.wait_for_timeout(200)
+    ok("appearance: Match device follows the device (light here) and forgets the choice", mp.evaluate("()=>document.documentElement.dataset.theme")=="light" and mp.evaluate("()=>localStorage.getItem('pbpro-theme-v1')") is None)
+    ok("menu and appearance: no page errors", not merrs, merrs[:3]); mc.close()
+    dc,dp,derrs,_,_=ctx_with(b,390,844,color_scheme="dark",service_workers="block"); nav(dp,"#/",800); dp.evaluate(GATE); dp.reload(); dp.wait_for_timeout(900)
+    ok("dark mode: follows a device set to dark", dp.evaluate("()=>document.documentElement.dataset.theme")=="dark")
+    if axe_path:
+        bad=[]
+        for r in ["#/","#/strategy/modelling","#/coaching","#/classroom","#/writing","#/ethos","#/research","#/foundations","#/plan"]:
+            nav(dp,r,800); dp.add_script_tag(path=axe_path)
+            v=dp.evaluate("async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa']})).violations.map(v=>v.id+':'+v.nodes.length)")
+            if v: bad.append((r,v))
+        ok("dark mode: no WCAG A/AA failures, contrast included, on the main pages at 390px", not bad, bad)
+    dc.close()
+    pc,pp,_,_,_=ctx_with(b,390,844,service_workers="block"); got=[]
+    pp.on("response", lambda r: got.append(r.url.split("/")[-1]) if "/photos/" in r.url else None)
+    nav(pp,"#/",600); pp.evaluate(GATE); pp.goto(U+"#/strategy/modelling"); pp.reload(); pp.wait_for_timeout(900)
+    pp.evaluate("async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}}"); pp.wait_for_timeout(600)
+    ok("photos: a phone loads the 800px WebP copies, never the full-size JPEGs", got and all(n.endswith("-800.webp") for n in got), got)
+    pc.close()
+    ok("photos: every playbook photograph has both WebP copies", all(os.path.exists(os.path.join(site,"photos",f[:-4]+x)) for f in os.listdir(os.path.join(site,"photos")) if f.endswith(".jpg") for x in (".webp","-800.webp")))
+    oc=b.new_context(viewport={"width":390,"height":844}); op=oc.new_page()
+    op.goto(U+"#/"); op.wait_for_timeout(500); op.evaluate(GATE); op.reload(); op.wait_for_load_state("load")
+    op.wait_for_function("()=>navigator.serviceWorker && navigator.serviceWorker.controller", timeout=15000)
+    op.wait_for_timeout(1500)
+    op.goto(U+"#/strategy/modelling"); oc.set_offline(True); op.reload(); op.wait_for_timeout(1500)
+    ok("offline: after one visit the playbook opens with no connection", op.locator("h1").count()>0 and "Modelling" in op.locator("h1").first.inner_text())
+    oc.set_offline(False); oc.close()
+    b.close()
 finally: srv.terminate()
 passed=sum(1 for r in R if r["pass"]); print(f"\nSUMMARY {passed}/{len(R)} passed")
 json.dump(R,open(OUT/"functional-results.json","w"),indent=1)

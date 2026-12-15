@@ -229,6 +229,13 @@ const ICON_PATHS = {
   }), /*#__PURE__*/React.createElement("path", {
     d: "m15 5 4 4"
   })),
+  "menu": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M4 6h16"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M4 12h16"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M4 18h16"
+  })),
   "close": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
     d: "M18 6 6 18"
   }), /*#__PURE__*/React.createElement("path", {
@@ -2383,11 +2390,168 @@ function Logo({
 }
 window.Logo = Logo;
 
+/* ---- Site sections, shared by the menu and the footer ----------------------- */
+function pbNavLinks(C) {
+  return [["The learning journey", { view: "home" }, "#/"],
+    ["Why this matters", { view: "ethos" }, "#/ethos"],
+    ["Preconditions of learning", { view: "foundations" }, "#/foundations"],
+    ["Research evidence", { view: "research" }, "#/research"],
+    [(C.coaching && C.coaching.title) || "Instructional Coaching with the playbook", { view: "coaching" }, "#/coaching"],
+    [(C.classroom && C.classroom.title) || "What’s happening in my class?", { view: "classroom" }, "#/classroom"],
+    [(C.writing && C.writing.title) || "Improving Writing", { view: "writing" }, "#/writing"],
+    ["My action plan", { view: "plan" }, "#/plan"]];
+}
+window.pbNavLinks = pbNavLinks;
+/* which menu entry the current page belongs to (a strategy page belongs to the learning journey) */
+function pbNavSection(route) {
+  const v = route && route.view;
+  if (v === "coachvisit" || v === "coachcards") return "coaching";
+  if (["strategy", "card", "cards", "home"].indexOf(v) >= 0 || !v) return "home";
+  return v;
+}
+
+/* ---- Appearance: follow the device, or always light, or always dark ------- */
+const THEME_KEY = "pbpro-theme-v1";
+window.pbThemePref = function () {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return v === "light" || v === "dark" ? v : "auto";
+  } catch (e) {
+    return "auto";
+  }
+};
+window.pbSetThemePref = function (v) {
+  try {
+    if (v === "auto") localStorage.removeItem(THEME_KEY);else localStorage.setItem(THEME_KEY, v);
+  } catch (e) {}
+  window.dispatchEvent(new Event("pb-theme"));
+};
+
+/* ---- Menu: every section of the playbook, one tap away on any screen ------- */
+function NavMenu({
+  onClose,
+  openerRef
+}) {
+  const ctx = useCtx();
+  const C = ctx.content;
+  const panelRef = React.useRef(null);
+  const [pref, setPref] = React.useState(window.pbThemePref());
+  const here = pbNavSection(ctx.route);
+  React.useEffect(() => {
+    const first = panelRef.current && panelRef.current.querySelector("a, button");
+    first && first.focus();
+    const onKey = e => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+      if (e.key === "Tab" && panelRef.current) {
+        const f = panelRef.current.querySelectorAll("a[href], button, input");
+        if (!f.length) return;
+        const a = f[0],
+          z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) {
+          e.preventDefault();
+          z.focus();
+        } else if (!e.shiftKey && document.activeElement === z) {
+          e.preventDefault();
+          a.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.classList.add("menu-open");
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.classList.remove("menu-open");
+      const o = openerRef && openerRef.current;
+      o && o.focus && o.focus();
+    };
+  }, []);
+  const pick = go => {
+    onClose();
+    ctx.go(go);
+  };
+  const choose = v => {
+    setPref(v);
+    window.pbSetThemePref(v);
+  };
+  const h = React.createElement;
+  return h("div", {
+    className: "menu-ov no-print"
+  }, h("div", {
+    className: "menu-backdrop",
+    onClick: onClose
+  }), h("div", {
+    className: "menu-panel",
+    id: "pb-menu",
+    ref: panelRef,
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": "Menu"
+  }, h("div", {
+    className: "menu-head"
+  }, h("span", {
+    className: "menu-title"
+  }, "Menu"), h("button", {
+    type: "button",
+    className: "menu-close",
+    onClick: onClose,
+    "aria-label": "Close menu"
+  }, h(Icon, {
+    name: "close",
+    size: 20
+  }))), h("button", {
+    type: "button",
+    className: "menu-search",
+    onClick: () => {
+      onClose();
+      ctx.setSearch(true);
+    }
+  }, h(Icon, {
+    name: "search",
+    size: 18
+  }), "Search the playbook"), h("nav", {
+    "aria-label": "Playbook sections"
+  }, h("ul", {
+    className: "menu-list"
+  }, pbNavLinks(C).map(([label, go, href]) => h("li", {
+    key: href
+  }, h("a", {
+    href,
+    className: "menu-link" + (here === go.view ? " on" : ""),
+    "aria-current": here === go.view ? "page" : undefined,
+    onClick: e => {
+      e.preventDefault();
+      pick(go);
+    }
+  }, h("span", null, label), h(Icon, {
+    name: "chevron-right",
+    size: 18
+  })))))), h("fieldset", {
+    className: "menu-theme"
+  }, h("legend", null, "Appearance"), h("div", {
+    className: "mt-opts"
+  }, [["auto", "Match device"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) => h("label", {
+    key: v,
+    className: "mt-opt" + (pref === v ? " on" : "")
+  }, h("input", {
+    type: "radio",
+    name: "pb-theme",
+    value: v,
+    checked: pref === v,
+    onChange: () => choose(v)
+  }), h("span", null, l)))))));
+}
+window.NavMenu = NavMenu;
+
 /* ---- TopBar -------------------------------------------------------------- */
 function TopBar() {
   const ctx = useCtx();
   const C = ctx.content;
-  return React.createElement("header", {
+  const [menu, setMenu] = React.useState(false);
+  const menuBtn = React.useRef(null);
+  return React.createElement(React.Fragment, null, React.createElement("header", {
     className: "topbar no-print"
   }, React.createElement("div", {
     className: "topbar-inner"
@@ -2442,7 +2606,24 @@ function TopBar() {
   }, React.createElement(Icon, {
     name: "search",
     size: 18
-  }), React.createElement("span", null, "Search the playbook"), React.createElement("kbd", null, "/")))));
+  }), React.createElement("span", null, "Search the playbook"), React.createElement("kbd", null, "/")), React.createElement("button", {
+    type: "button",
+    ref: menuBtn,
+    className: "tb-btn tb-menu",
+    "aria-label": "Menu",
+    onClick: () => setMenu(true),
+    "aria-haspopup": "dialog",
+    "aria-expanded": menu,
+    "aria-controls": menu ? "pb-menu" : undefined
+  }, React.createElement(Icon, {
+    name: "menu",
+    size: 18
+  }), React.createElement("span", {
+    className: "lbl-menu"
+  }, "Menu"))))), menu && React.createElement(NavMenu, {
+    onClose: () => setMenu(false),
+    openerRef: menuBtn
+  }));
 }
 window.TopBar = TopBar;
 
@@ -2478,23 +2659,7 @@ window.EditBanner = EditBanner;
 function Footer() {
   const ctx = useCtx();
   const C = ctx.content;
-  const links = [["The learning journey", {
-    view: "home"
-  }, "#/"], ["Why this matters", {
-    view: "ethos"
-  }, "#/ethos"], ["Preconditions of learning", {
-    view: "foundations"
-  }, "#/foundations"], ["Research evidence", {
-    view: "research"
-  }, "#/research"], ["Instructional Coaching with the playbook", {
-    view: "coaching"
-  }, "#/coaching"], ["What\u2019s happening in my class?", {
-    view: "classroom"
-  }, "#/classroom"], ["Improving Writing", {
-    view: "writing"
-  }, "#/writing"], ["My action plan", {
-    view: "plan"
-  }, "#/plan"]];
+  const links = pbNavLinks(C);
   const mailHref = "mailto:" + (C.meta.contact || "") + "?subject=" + encodeURIComponent("The Teaching & Learning Playbook \u2014 for our school");
   const h = React.createElement;
   /* One grid, four areas: brand and about, explore, for playbook leads, your data on this device. */

@@ -343,7 +343,7 @@ function SearchOverlay() {
     name: "search",
     size: 22,
     style: {
-      color: "var(--green-600)"
+      color: "var(--gt-600)"
     }
   }), React.createElement("input", {
     ref: inputRef,
@@ -787,5 +787,12 @@ window.pbAnnounce = msg => {
   el.textContent = "";
   setTimeout(() => { el.textContent = msg; }, 30);
 };
+/* December 2026: offline support (sw.js). Registered a few seconds after the page has loaded,
+   so saving the playbook for offline use never slows down the first visit. */
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => setTimeout(() => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }, 3000));
+}
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(ErrorBoundary, null, React.createElement(App)));
 })();

@@ -22,7 +22,8 @@ A static, no-login site. Deploy the whole folder as-is (Netlify, GitHub Pages or
 | `styles.css` | Design system, components, print stylesheets |
 | `vendor/` | React 18 + ReactDOM (pinned, self-hosted) |
 | `fonts/` | Fraunces + Public Sans (woff2, self-hosted) |
-| `photos/` | Classroom photography referenced from `content.js` |
+| `photos/` | Classroom photography referenced from `content.js`. Each `.jpg` has two WebP copies, `name.webp` (full size) and `name-800.webp` (phones), which the site shows instead; the JPEGs stay for link previews. After adding or replacing a photo, make both copies (for example with Pillow: quality 78, and 800px wide for the phone copy) |
+| `sw.js` | Offline support. After one visit the playbook opens without a connection. Pages, scripts and content come from the network first and from the saved copy only when the network fails; photos, fonts and PDFs are saved the first time they are shown. Change `VERSION` in it to clear every saved copy |
 | `icons/` | School crest (favicon, app icon, logo fallback) |
 | `manifest.webmanifest` | Installable web-app metadata |
 | `_headers` | Netlify security headers (CSP etc.) — regenerate the inline-script hash if the boot script in `index.html` changes |
@@ -48,6 +49,7 @@ Devices that hold their own edits keep those fields and receive everything else.
 | `pbpro-notes-v1` | Reflection notes per strategy |
 | `pbpro-plan-v1` | Action plan fields |
 | `pbpro-edits-v1` | Fields changed on this device in Edit mode, each marked `edit` or `carried` (carried over from an older saved copy and not yet confirmed) |
+| `pbpro-theme-v1` | The Appearance choice in the menu, `light` or `dark`. Not set means "Match device" |
 | `pbpro-content-v1` | Only on devices that edited before November 2026: the old full saved copy. No longer read as content. Kept untouched as a backup until the user deletes it from the review panel |
 
 "Clear my notes and details" in the footer removes the first four. "Reset" in the device-edits notice empties `pbpro-edits-v1`.
@@ -59,4 +61,4 @@ cd tools && npm install        # once: installs axe-core for the accessibility c
 python3 tools/functional.py    # needs Python 3 with Playwright (pip install playwright && playwright install chromium)
 ```
 
-264 checks: the access gate, every route, cards, plan, print, coaching, the published security headers, device-edit conversion and review, search, accessibility (axe-core, WCAG 2.0 to 2.2 A and AA, on every route at 390 and 1280px), privacy on shared devices, first-load weight, the phone layout (positions on all 15 strategies, 44px targets, folded sections, print), that the desktop layout is unchanged, that the text of all 15 strategies matches the baseline branch, and the November review fixes (a failed save is reported, two tabs stay in step, School setup opens, tablet layout, no on-screen text below 12.5px), and the later fixes (lists with ids tracked item by item, hidden strategies not shown by address, photographs reduced before saving), and the coaching page rebuild (four diagrams, ECT terminology, the no-opportunity follow-up status, the research disclosure opening for print, no sideways scrolling at 320, 375 and 768px), and "What's happening in my class?" (every cause links to playbook strategies, every research sentence cites a listed source, older saved content still gets the section, phone widths). Results are written to `tools/out/`.
+295 checks: the access gate, every route, cards, plan, print, coaching, the published security headers, device-edit conversion and review, search, accessibility (axe-core, WCAG 2.0 to 2.2 A and AA, on every route at 390 and 1280px), privacy on shared devices, first-load weight, the phone layout (positions on all 15 strategies, 44px targets, folded sections, print), that the desktop layout is unchanged, that the text of all 15 strategies matches the baseline branch, and the November review fixes (a failed save is reported, two tabs stay in step, School setup opens, tablet layout, no on-screen text below 12.5px), and the later fixes (lists with ids tracked item by item, hidden strategies not shown by address, photographs reduced before saving), and the coaching page rebuild (four diagrams, ECT terminology, the no-opportunity follow-up status, the research disclosure opening for print, no sideways scrolling at 320, 375 and 768px), the menu, dark mode (accessibility on the main pages in dark), offline use and the WebP photos, and "What's happening in my class?" (every cause links to playbook strategies, every research sentence cites a listed source, older saved content still gets the section, phone widths). Results are written to `tools/out/`.

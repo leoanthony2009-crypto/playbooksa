@@ -2520,6 +2520,68 @@ button.sf-esc{cursor:pointer; font:inherit}
 @media print{.wr-stage, .wr-cycle li{break-inside:avoid; background:none} .wr-chip{background:none; padding:0}}
 .wr a.wr-chip, .wr .cl-box a.wr-chip{text-decoration:none; color:var(--accent-ink); font-weight:700}
 
+/* ---- Writing Excellence (December 2026): eight areas on #/writing, each at #/writing/:id ---- */
+.wx{margin-top:30px; padding:22px 22px 24px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--paper)}
+.wx-title{font-size:clamp(22px,2.8vw,28px); letter-spacing:-.02em; margin:0}
+.wx-tag{margin:4px 0 12px; font-family:var(--display); font-weight:650; font-size:17px; color:var(--gt-700)}
+.wx-steps{list-style:none; margin:14px 0 18px; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.wx-steps li{display:flex; gap:9px; align-items:flex-start; font-size:14px; line-height:1.45; color:var(--ink-500)}
+.wx-steps b{color:var(--ink-900)}
+.wx-sn{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:var(--gold-400); color:#1d1a10;
+  font-weight:800; font-size:13px}
+.wx-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.wx-grid li{display:flex}
+.wx-card{flex:1; display:flex; flex-direction:column; gap:6px; padding:15px 16px; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r-lg); text-decoration:none; color:inherit; min-height:44px}
+.wx-card:hover{border-color:var(--green-400)}
+.wx-card:focus-visible{outline:3px solid var(--gold-400); outline-offset:2px}
+.wx-num{font-family:var(--display); font-weight:800; font-size:13px; letter-spacing:.06em; color:var(--gt-700)}
+.wx-card-t{font-family:var(--display); font-weight:750; font-size:16.5px; line-height:1.2; color:var(--ink-900)}
+.wx-card-d{font-size:13.5px; line-height:1.45; color:var(--ink-500)}
+.wx-card .fc-go{margin-top:auto; padding-top:4px; display:flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; color:var(--gt-700)}
+.wr-units-h{margin-top:38px}
+.wr-units-h + .wr-folds{margin-top:8px}
+.wx-sec-head{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px}
+.wx-sec-head h2{font-size:clamp(21px,2.6vw,26px); letter-spacing:-.02em; margin:0}
+.wx-sec-head .wx-sn{width:32px; height:32px; font-size:15px; margin-top:1px}
+.wx-q{margin:2px 0 0; font-size:15px; color:var(--ink-500)}
+.wx-tries{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.wx-try{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:15px 16px}
+.wx-try h3{font-size:16.5px; margin:0 0 6px}
+.wx-try p{margin:0; font-size:15px; line-height:1.55; color:var(--ink-700)}
+.wx-area .wr-try{margin-top:16px}
+.wx-mis th[scope=row]{white-space:normal; min-width:150px}
+.wx-adapt{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.wx-adapt li{background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:13px 15px; font-size:15px; line-height:1.55; color:var(--ink-700)}
+.wx-adapt li.cl-ta{background:var(--gold-50); border-color:var(--gold-200)}
+.wx-adapt b{display:block; font-family:var(--display); font-size:15.5px; color:var(--ink-900); margin-bottom:3px}
+.wx-reflect .cl-list{font-size:16px}
+.wx-reflect .wr-from{margin-top:12px}
+.wx-builder{margin:4px 0 6px}
+.wx-pick{display:flex; flex-wrap:wrap; gap:12px 18px; padding:14px 16px; background:var(--green-50); border:1px solid var(--green-200); border-radius:var(--r-lg)}
+.wx-pick label{display:grid; gap:5px; font-weight:700; font-size:13.5px; color:var(--ink-700)}
+.wx-pick select{min-height:44px; min-width:180px; padding:6px 10px; font:inherit; font-weight:600; font-size:15.5px; color:var(--ink-900);
+  background:var(--card); border:1px solid var(--line-strong); border-radius:var(--r-md)}
+.wx-pick select:focus-visible{outline:3px solid var(--gold-400); outline-offset:2px}
+.wx-seq-h{font-size:18px; margin:18px 0 10px}
+.wx-seq{margin-bottom:12px}
+.wx-pn{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px}
+.wx-pn-a{display:grid; gap:2px; min-height:44px; padding:8px 0; text-decoration:none; color:var(--gt-700)}
+.wx-pn-a span{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-500)}
+.wx-pn-a b{font-family:var(--display); font-size:16px}
+.wx-pn-next{text-align:right}
+@media(max-width:980px){.wx-grid{grid-template-columns:1fr 1fr} .wx-tries{grid-template-columns:1fr}}
+@media(max-width:700px){.wx-steps{grid-template-columns:1fr 1fr} .wx-adapt{grid-template-columns:1fr}}
+@media(max-width:560px){.wx{padding:16px 14px} .wx-steps, .wx-grid{grid-template-columns:1fr} .wx-pick select{min-width:0; width:100%} .wx-pick label{flex:1 1 100%}
+  .wx-jump{grid-template-columns:repeat(2,1fr)}}
+@media screen and (max-width:560px){
+  .wx-mis thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .wx-mis, .wx-mis tbody, .wx-mis tr, .wx-mis th, .wx-mis td{display:block; width:auto}
+  .wx-mis tr{border:1px solid var(--line); border-radius:var(--r-md); padding:10px 12px; margin-bottom:10px; background:var(--card)}
+  .wx-mis th[scope=row], .wx-mis td{border:0; padding:3px 0; min-width:0}
+  .wx-mis td::before{content:attr(data-label); display:block; font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-500)}}
+@media print{.wx-card, .wx-try, .wx-adapt li{break-inside:avoid; background:none} .wx-pick{display:none}}
+
 /* ============================================================================
    DARK MODE (December 2026)
    On when the device is set to dark, or when chosen under Appearance in the menu.

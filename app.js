@@ -109,7 +109,7 @@ function parseHash() {
     view: "cards",
     id
   };
-  if (["foundations", "research", "ethos", "plan", "print"].includes(view)) return {
+  if (["foundations", "research", "ethos", "plan", "print", "flipbook"].includes(view)) return {
     view
   };
   return {
@@ -517,7 +517,7 @@ function App() {
   }, [shown.meta.brand, shown.meta.accent]);
   useEffect(() => {
     /* a title per view, most specific part first (WCAG 2.4.2) */
-    const names = { foundations: "Preconditions of learning", research: "Research evidence", ethos: "Why this matters", plan: "My action plan", print: "Whole playbook", coaching: (shown.coaching && shown.coaching.title) || "Instructional Coaching", cards: "Quick-reference cards", classroom: (shown.classroom && shown.classroom.title) || "What\u2019s happening in my class?", writing: (shown.writing && shown.writing.title) || "Improving Writing" };
+    const names = { foundations: "Preconditions of learning", research: "Research evidence", ethos: "Why this matters", plan: "My action plan", print: "Whole playbook", coaching: (shown.coaching && shown.coaching.title) || "Instructional Coaching", cards: "Quick-reference cards", classroom: (shown.classroom && shown.classroom.title) || "What\u2019s happening in my class?", writing: (shown.writing && shown.writing.title) || "Improving Writing", flipbook: "Playbook flipbook" };
     const st = route.id && shown.strategies.find(x => x.id === route.id);
     let page = names[route.view] || "";
     if (route.view === "enquiry") page = "Enquiry";
@@ -725,7 +725,7 @@ function App() {
     id: route.id
   });else if (route.view === "cards") view = React.createElement(window.CardsView, {
     phase: route.id
-  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "classroom" && window.ClassroomView) view = React.createElement(window.ClassroomView);else if (route.view === "writing" && window.WritingView) view = React.createElement(window.WritingView);else if (route.view === "writingarea" && window.WritingAreaView) view = React.createElement(window.WritingAreaView, {
+  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "classroom" && window.ClassroomView) view = React.createElement(window.ClassroomView);else if (route.view === "writing" && window.WritingView) view = React.createElement(window.WritingView);else if (route.view === "flipbook" && window.FlipbookView) view = React.createElement(window.FlipbookView);else if (route.view === "writingarea" && window.WritingAreaView) view = React.createElement(window.WritingAreaView, {
     id: route.id
   });else if (route.view === "situation" && window.SituationView) view = React.createElement(window.SituationView, {
     id: route.id

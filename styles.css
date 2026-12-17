@@ -2693,3 +2693,12 @@ button.sf-esc{cursor:pointer; font:inherit}
   .journey-h .pw:not(.open) .pw-btn:not(:hover){color:color-mix(in srgb, var(--accent-ink) calc(var(--jh, 1) * 100%), var(--jh-rest))}
   .journey-h .jh-dot{color:color-mix(in srgb, var(--ink-900) calc(var(--jh, 1) * 100%), var(--jh-rest))}
 }
+
+/* ---- Playbook flipbook page (#/flipbook, December 2026). The book's own styles are in flipbook/flipbook.css ---- */
+.flip-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:4px 0 18px}
+.flip-copied{font-size:14px; color:var(--ink-500)}
+.flip-host{height:clamp(500px, 80vh, 920px); border-radius:16px; background:var(--green-50, #eef4ef); padding:6px 14px 4px}
+:root[data-theme="dark"] .flip-host{background:#0f1c16}
+.flip-fail{padding:18px; border-radius:12px; background:var(--paper); border:1px solid var(--line, #dfe5df)}
+@media (max-width:640px){ .flip-host{height:78vh; padding:4px 8px; border-radius:12px} .flip-actions .act-btn{flex:1 1 auto; justify-content:center} }
+@media print{ .flip-host, .flip-actions{display:none} }

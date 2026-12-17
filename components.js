@@ -257,6 +257,13 @@ const ICON_PATHS = {
   "chevron-down": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
     d: "m6 9 6 6 6-6"
   })),
+  "book": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+    d: "M12 6.5C10 4.8 7 4 3 4v14c4 0 7 .8 9 2.5"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M12 6.5V20.5c1.6-1.4 3.6-2.2 6-2.4V3.2c-2.4.3-4.4 1.4-6 3.3z"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M18 6h3v13"
+  })),
   "download": /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
     d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
   }), /*#__PURE__*/React.createElement("path", {
@@ -2306,6 +2313,7 @@ function pbNavLinks(C) {
     [(C.coaching && C.coaching.title) || "Instructional Coaching with the playbook", { view: "coaching" }, "#/coaching"],
     [(C.classroom && C.classroom.title) || "What’s happening in my class?", { view: "classroom" }, "#/classroom"],
     [(C.writing && C.writing.title) || "Improving Writing", { view: "writing" }, "#/writing"],
+    ["Playbook flipbook", { view: "flipbook" }, "#/flipbook"],
     ["My action plan", { view: "plan" }, "#/plan"]];
 }
 window.pbNavLinks = pbNavLinks;
@@ -2316,6 +2324,63 @@ function pbNavSection(route) {
   if (["strategy", "card", "cards", "home"].indexOf(v) >= 0 || !v) return "home";
   return v;
 }
+
+/* ---- Playbook flipbook (#/flipbook): the page-turning book, its PDF and a link to share -------
+   The book itself is built by flipbook/flipbook.js, which is loaded only when this page opens,
+   with its styles and the page-turning engine (vendor/page-flip.js). The same book is at
+   /flipbook/ for people without access to the playbook, and as downloads/playbook-flipbook.pdf. */
+function pbLoadOnce(tag, attrs) {
+  const key = attrs.src || attrs.href;
+  window.__pbLoaded = window.__pbLoaded || {};
+  if (window.__pbLoaded[key]) return window.__pbLoaded[key];
+  window.__pbLoaded[key] = new Promise((res, rej) => {
+    const e = document.createElement(tag);
+    Object.keys(attrs).forEach(k => e.setAttribute(k, attrs[k]));
+    e.onload = () => res();
+    e.onerror = () => { delete window.__pbLoaded[key]; rej(new Error(key)); };
+    document.head.appendChild(e);
+  });
+  return window.__pbLoaded[key];
+}
+function FlipbookView() {
+  const h = React.createElement, Icon = window.Icon;
+  const ref = React.useRef(null);
+  const [failed, setFailed] = React.useState(false);
+  const [copied, setCopied] = React.useState("");
+  const shareUrl = location.origin + "/flipbook/";
+  React.useEffect(() => { window.scrollTo(0, 0); }, []);
+  React.useEffect(() => {
+    let destroy = null, gone = false;
+    Promise.all([
+      pbLoadOnce("link", { rel: "stylesheet", href: "flipbook/flipbook.css" }),
+      pbLoadOnce("script", { src: "vendor/page-flip.js" }).then(() => pbLoadOnce("script", { src: "flipbook/flipbook.js" }))
+    ]).then(() => {
+      if (gone || !ref.current) return;
+      return window.PBFlipbook.mount(ref.current, {}).then(d => { if (gone) d(); else destroy = d; });
+    }).catch(() => { if (!gone) setFailed(true); });
+    return () => { gone = true; if (destroy) destroy(); };
+  }, []);
+  const copy = () => {
+    const done = ok => { setCopied(ok ? "Link copied" : "Copy the link: " + shareUrl); setTimeout(() => setCopied(""), 4000); };
+    try { navigator.clipboard.writeText(shareUrl).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+  };
+  const mail = "mailto:?subject=" + encodeURIComponent("Our Teaching & Learning Playbook") + "&body=" +
+    encodeURIComponent("Page through our Teaching & Learning Playbook as a flipbook: " + shareUrl + "\n\nThe PDF version is attached, or download it here: " + location.origin + "/downloads/playbook-flipbook.pdf");
+  return h("div", { className: "page view-enter flip-page" },
+    h("div", { className: "page-head" },
+      h("div", { className: "kicker" }, "Share the playbook"),
+      h("h1", { className: "text-pretty" }, "Playbook flipbook"),
+      h("p", { className: "ph-lead text-pretty" }, "The playbook as a 20-page book to page through on any screen. Download the PDF to attach to an email, or send the link: it opens without signing in.")),
+    h("div", { className: "flip-actions no-print" },
+      h("a", { className: "act-btn primary", href: "downloads/playbook-flipbook.pdf", download: "" }, h(Icon, { name: "download", size: 18 }), "Download PDF (1.5 MB)"),
+      h("a", { className: "act-btn", href: mail }, h(Icon, { name: "mail", size: 18 }), "Email the link"),
+      h("button", { type: "button", className: "act-btn", onClick: copy }, h(Icon, { name: "list", size: 18 }), "Copy link"),
+      h("a", { className: "act-btn", href: "flipbook/", target: "_blank", rel: "noopener" }, h(Icon, { name: "book", size: 18 }), "Open on its own page"),
+      h("span", { className: "flip-copied", role: "status" }, copied)),
+    failed ? h("p", { className: "flip-fail" }, "The flipbook could not load. Check your connection and refresh the page, or download the PDF.")
+      : h("div", { className: "flip-host", ref }));
+}
+window.FlipbookView = FlipbookView;
 
 /* ---- Appearance: follow the device, or always light, or always dark ------- */
 const THEME_KEY = "pbpro-theme-v1";
@@ -2844,6 +2909,14 @@ function FoundationsBand() {
     desc: "Writing Excellence in eight areas, planning a writing unit, the research, and coaching writing.",
     go: {
       view: "writing"
+    }
+  }, {
+    icon: "book",
+    tone: "green",
+    title: "Playbook flipbook",
+    desc: "Page through the playbook as a book, or download the PDF to share by email.",
+    go: {
+      view: "flipbook"
     }
   }].filter(Boolean);
   return React.createElement("div", {

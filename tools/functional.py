@@ -459,8 +459,10 @@ try:
     # styles (about 3 KB compressed), so it was 895 KB. The design refresh (December 2026) adds GSAP and
     # ScrollTrigger (118 KB, about 45 KB compressed) and motion.js, and removes the term-focus band, so it was
     # 1,010 KB. Writing Excellence (December 2026, eight areas in six steps, the sequence builder and 19 sources)
-    # adds about 46 KB of copy, code and styles (about 12 KB compressed), so it is now 1,060 KB.
-    ok("first load is under 1,060 KB uncompressed and does not fetch the large crest", total<1060000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # adds about 46 KB of copy, code and styles (about 12 KB compressed), so it was 1,060 KB. The flipbook page
+    # (December 2026) adds about 6 KB of code and styles to the first load (the book itself, its engine and its
+    # pages load only when #/flipbook opens), so it is now 1,070 KB.
+    ok("first load is under 1,070 KB uncompressed and does not fetch the large crest", total<1070000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- design refresh (December 2026): motion stays out of the way ----------
     c1=b.new_context(viewport={"width":1280,"height":900}, reduced_motion="reduce"); page=c1.new_page()
     nav(page,"#/",600); page.evaluate(GATE); page.reload(); page.wait_for_timeout(300)
@@ -496,7 +498,7 @@ try:
     ok("phone home: the term-focus band (Autumn 2) is gone, December 2026", page.locator(".tf-band").count()==0 and "This term's focus" not in page.inner_text("body"))
     ok("phone home: first strategy in the journey at or above 1,300px (was 2,821px)", page.evaluate(TOP,".strat-chip")<=1300, page.evaluate(TOP,".strat-chip"))
     order=page.evaluate("()=>{const t=s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY);const ps=[...document.querySelectorAll('.phase-station')];return {lastPhase:Math.round(ps[ps.length-1].getBoundingClientRect().top+scrollY),found:t('.found-band'),prog:t('.home-tail .prog-pill'),fig:document.querySelectorAll('.hero-figure').length,filter:document.querySelectorAll('.filterbar').length,stations:ps.length,chips:document.querySelectorAll('.strat-chip').length,fcards:document.querySelectorAll('.found-band .fcard').length}}")
-    ok("phone home: foundations, progress and photograph follow the strategies; nothing is removed", order["found"]>order["lastPhase"] and order["prog"]>order["found"] and order["fig"]==1 and order["stations"]==3 and order["chips"]==15 and order["fcards"]==6 and order["filter"]==0, order)
+    ok("phone home: foundations, progress and photograph follow the strategies; nothing is removed", order["found"]>order["lastPhase"] and order["prog"]>order["found"] and order["fig"]==1 and order["stations"]==3 and order["chips"]==15 and order["fcards"]==7 and order["filter"]==0, order)
     page.locator(".phase-jump-btn").nth(1).click(); page.wait_for_timeout(400)
     ok("phone home: a phase button jumps to its phase and moves focus there", page.evaluate("()=>{const e=document.getElementById('phase-we-do');const r=e.getBoundingClientRect();return r.top>=0&&r.top<200&&document.activeElement===e}"))
     m=page.locator("#phase-we-do .ps-more"); m.click(); page.wait_for_timeout(250)
@@ -730,7 +732,7 @@ try:
     mc,mp,merrs,_,_=ctx_with(b,390,844,service_workers="block"); nav(mp,"#/",800); mp.evaluate(GATE); mp.reload(); mp.wait_for_timeout(900)
     mp.click(".tb-menu"); mp.wait_for_timeout(300)
     links=mp.locator(".menu-panel .menu-link").all_inner_texts()
-    ok("menu: opens as a dialog listing every section, the current one marked", mp.locator(".menu-panel[role='dialog'][aria-modal='true']").count()==1 and len(links)==8 and mp.locator(".menu-link[aria-current='page']").count()==1, links)
+    ok("menu: opens as a dialog listing every section, the current one marked", mp.locator(".menu-panel[role='dialog'][aria-modal='true']").count()==1 and len(links)==9 and mp.locator(".menu-link[aria-current='page']").count()==1, links)
     ok("menu: open button reports it is expanded", mp.get_attribute(".tb-menu","aria-expanded")=="true")
     sz=mp.evaluate("()=>[...document.querySelectorAll('.menu-panel a, .menu-panel button, .menu-panel .mt-opt')].map(e=>Math.round(e.getBoundingClientRect().height))")
     ok("menu: every entry is at least 44px high", sz and min(sz)>=44, sz)
@@ -770,6 +772,26 @@ try:
     op.goto(U+"#/strategy/modelling"); oc.set_offline(True); op.reload(); op.wait_for_timeout(1500)
     ok("offline: after one visit the playbook opens with no connection", op.locator("h1").count()>0 and "Modelling" in op.locator("h1").first.inner_text())
     oc.set_offline(False); oc.close()
+    # ---------- Playbook flipbook (December 2026): #/flipbook, /flipbook/ and the PDF ----------
+    for w,hh in ((1280,900),(390,844)):
+        fc,fp,ferrs,ffails,_=ctx_with(b,w,hh,csp=True)
+        nav(fp,"#/",500); fp.evaluate(GATE); fp.goto(U+"#/flipbook"); fp.reload()
+        fp.wait_for_function("()=>document.querySelector('.fl-plabel') && document.querySelector('.fl-plabel').textContent", timeout=10000)
+        before=fp.locator(".fl-plabel").inner_text(); fp.keyboard.press("ArrowRight"); fp.wait_for_timeout(1400); after=fp.locator(".fl-plabel").inner_text()
+        ok(f"flipbook: #/flipbook shows the 20-page book and the arrow key turns the page at {w}px", fp.locator(".fl-book .fl-page").count()>=20 and before!=after and not ferrs and not ffails, (before,after,ferrs[:2],ffails[:2]))
+        ok(f"flipbook: no sideways scrolling at {w}px", fp.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1"))
+        fc.close()
+        if axe_path:
+            fc,fp,_,_,_=ctx_with(b,w,hh)
+            nav(fp,"#/",500); fp.evaluate(GATE); fp.goto(U+"#/flipbook"); fp.reload(); fp.wait_for_timeout(2000)
+            fp.add_script_tag(path=str(axe_path)); v=fp.evaluate(AXE); ok(f"flipbook: no WCAG A/AA violations on #/flipbook at {w}px", not v, v[:3])
+            fc.close()
+    fc,fp,ferrs,ffails,_=ctx_with(b,1280,900)
+    fp.goto(f"http://127.0.0.1:{PORT}/flipbook/"); fp.wait_for_timeout(1800)
+    ok("flipbook: the shareable page /flipbook/ opens without the access gate", fp.locator(".gate").count()==0 and fp.locator(".fl-book .fl-page").count()>=20 and not ferrs and not ffails, (ferrs[:2],ffails[:2]))
+    fc.close()
+    pdf=os.path.join(site,"downloads","playbook-flipbook.pdf")
+    ok("flipbook: the PDF exists and is small enough to email (under 3 MB)", os.path.exists(pdf) and open(pdf,"rb").read(5)==b"%PDF-" and os.path.getsize(pdf)<3_000_000, os.path.exists(pdf) and os.path.getsize(pdf))
     b.close()
 finally: srv.terminate()
 passed=sum(1 for r in R if r["pass"]); print(f"\nSUMMARY {passed}/{len(R)} passed")

@@ -257,10 +257,39 @@ try:
     ok("writing: Coaching writing shows the six coaching stages and links to the coaching page", page.locator(".wr-cycle li").count()==6 and page.locator("#wr-coaching a:has-text('Instructional Coaching')").count()==1)
     ok("writing: accordions open for printing and close again", page.evaluate("()=>{const d=document.querySelector('#wr-improving details');window.dispatchEvent(new Event('beforeprint'));const o=d.open;window.dispatchEvent(new Event('afterprint'));return o&&!d.open}"))
     ok("heading order has no skips on the writing page", page.evaluate("()=>{const hs=[...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h=>+h.tagName[1]);let ok=true;for(let i=1;i<hs.length;i++) if(hs[i]>hs[i-1]+1) ok=false;return ok}"))
+    # ---------- Writing Excellence (#/writing and #/writing/:id) ----------
+    ok("writing excellence: eight areas listed on the writing page with the six steps", page.locator(".wx-grid .wx-card").count()==8 and page.locator(".wx-steps li").count()==6)
+    badx=page.evaluate("""()=>{const W=window.PB.writing,X=W.excellence,ids=new Set(window.PB.strategies.map(s=>s.id)),src=new Set(W.sources.map(s=>s.id)),out=[];
+      X.areas.forEach(a=>{['understand','see','adapt','check','reflect'].forEach(k=>{if(!(a[k]||[]).length)out.push(a.id+' has no '+k)});
+        if(!(a.try||[]).length&&!a.builder)out.push(a.id+' has nothing to try');
+        (a.understand||[]).forEach((u,i)=>{if(!(u.s||[]).length)out.push(a.id+' understand '+i+' has no source');(u.s||[]).forEach(z=>{if(!src.has(z))out.push('source '+z)})});
+        (a.strategies||[]).forEach(z=>{if(!ids.has(z))out.push('strategy '+z)})}); return out}""")
+    ok("writing excellence: every area has all six steps, every evidence point cites a listed source, every strategy exists", not badx, badx[:5])
+    page.click(".wx-card:has-text('Sentence Craft')"); page.wait_for_timeout(600)
+    ok("writing excellence: an area card opens its page", page.url.endswith("#/writing/sentence-craft") and page.locator("main h1").inner_text().strip()=="Sentence Craft", page.url)
+    secs=page.evaluate("()=>[...document.querySelectorAll('.wx-sec h2')].map(h=>h.innerText.trim())")
+    ok("writing excellence: the six steps in order on an area page", secs==["Understand","See it","Try it","Adapt it","Check it","Reflect"], secs)
+    ok("heading order has no skips on a writing area page", page.evaluate("()=>{const hs=[...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h=>+h.tagName[1]);let ok=true;for(let i=1;i<hs.length;i++) if(hs[i]>hs[i-1]+1) ok=false;return ok}"))
+    page.click(".wx-pn-next"); page.wait_for_timeout(600)
+    ok("writing excellence: next link goes to the next area", page.url.endswith("#/writing/teaching"), page.url)
+    nav(page,"#/writing/sequence")
+    page.select_option(".wx-pick label:has-text('Year group') select","y6"); page.select_option(".wx-pick label:has-text('Purpose') select","persuade"); page.wait_for_timeout(200)
+    seq=page.locator(".wx-seq").inner_text()
+    ok("writing excellence: the sequence builder changes with year group and purpose", page.locator(".wx-seq li").count()==9 and "passive" in seq and "point of view" in seq, seq[:200])
+    page.select_option(".wx-pick label:has-text('Year group') select","r"); page.wait_for_timeout(200)
+    ok("writing excellence: Reception sequence uses say it, then write it", "Say it, then write it" in page.locator(".wx-seq").inner_text())
+    nav(page,"#/writing/assess")
+    ok("writing excellence: Assess and Respond shows the misconceptions table", page.locator(".wx-mis tbody tr").count()>=5)
+    nav(page,"#/writing/nope")
+    ok("writing excellence: an unknown area shows not found with a way back", "Not found" in page.locator("main").inner_text() and page.locator(".dt-back").count()==1)
+    nav(page,"#/writing")
+    page.click("#wr-planning summary"); page.wait_for_timeout(300)
     page.click("#wr-planning .wr-chip:has-text('Modelling')"); page.wait_for_timeout(600)
     ok("writing: a strategy link opens the strategy page", page.url.endswith("#/strategy/modelling"), page.url)
     page.evaluate("()=>{const c=JSON.parse(JSON.stringify(window.PB)); delete c.writing; localStorage.setItem('pbpro-content-v1',JSON.stringify(c))}"); nav(page,"#/writing",500)
     ok("saved content without the writing section still gets it", page.locator(".wr-fold").count()==3)
+    page.evaluate("()=>{const c=JSON.parse(JSON.stringify(window.PB)); delete c.writing.excellence; c.writing.sources=c.writing.sources.slice(0,7); localStorage.setItem('pbpro-content-v1',JSON.stringify(c))}"); nav(page,"#/writing/develops",500)
+    ok("saved writing content without Writing Excellence still gets it, with its sources", page.locator("main h1").inner_text().strip()=="How Writing Develops" and "Kellogg" in page.locator(".cl-cite").first.inner_text()+page.locator("main").inner_text())
     page.evaluate("()=>localStorage.removeItem('pbpro-content-v1')")
     ok("writing page: no console or page errors, no CSP violations", not errs, errs[:3])
     ctx.close()
@@ -268,6 +297,8 @@ try:
     for w_ in (320,390):
         mp.set_viewport_size({"width":w_,"height":800}); nav(mp,"#/writing"); mp.evaluate("()=>document.querySelectorAll('.wr details').forEach(d=>d.open=true)"); mp.wait_for_timeout(200)
         sw=mp.evaluate("()=>document.documentElement.scrollWidth"); ok(f"mobile no horizontal overflow #/writing at {w_}px", sw<=w_, sw)
+        for r in ["#/writing/sequence","#/writing/assess","#/writing/adaptive"]:
+            nav(mp,r); sw=mp.evaluate("()=>document.documentElement.scrollWidth"); ok(f"mobile no horizontal overflow {r} at {w_}px", sw<=w_, sw)
     m.close()
     # =====================================================================================
     # Batch 1: safe updates, findable guidance, accessibility, privacy
@@ -386,7 +417,7 @@ try:
     ok("confirming clears notes, plan, tried marks and the gate flag, and leaves device edits alone", all(LSJ(page,k) is None for k in ["pbpro-notes-v1","pbpro-plan-v1","pbpro-tried-v1","pbpro-access-v1"]) and LSJ(page,"pbpro-edits-v1") is not None and page.locator(".gate").count()==1)
     c1.close()
     # ---------- P1-3: accessibility ----------
-    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/coaching/cards","#/classroom","#/classroom/stuck","#/writing","#/print"]
+    ROUTES=["#/","#/strategy/cold-calling","#/foundations","#/research","#/ethos","#/plan","#/card/cold-calling","#/cards/i-do","#/coaching","#/coaching/visit/cold-calling","#/coaching/cards","#/classroom","#/classroom/stuck","#/writing","#/writing/sequence","#/print"]
     axe_path=next((q for q in [ROOT/"tools"/"node_modules"/"axe-core"/"axe.min.js", ROOT/"node_modules"/"axe-core"/"axe.min.js"] if q.exists()), None)
     AXE="async()=>{const r=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']});return r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].target.join(' '))}"
     titles=set()
@@ -425,8 +456,10 @@ try:
     # adds about 50 KB of copy, code and styles (about 13 KB compressed), so it was 850 KB. "Improving Writing"
     # (December 2026) adds about 25 KB of copy, code and styles, so it is now 880 KB. It was 1.37 MB before
     # the crest was fixed. The menu, dark mode and offline support (December 2026) add about 10 KB of code and
-    # styles (about 3 KB compressed), so it is now 895 KB.
-    ok("first load is under 895 KB uncompressed and does not fetch the large crest", total<895000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # styles (about 3 KB compressed), so it was 895 KB. Writing Excellence (December 2026, eight areas in six
+    # steps, the sequence builder and 19 sources) adds about 40 KB of copy, code and styles (about 11 KB
+    # compressed), so it is now 940 KB.
+    ok("first load is under 940 KB uncompressed and does not fetch the large crest", total<940000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout

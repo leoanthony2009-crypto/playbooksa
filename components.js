@@ -2934,7 +2934,7 @@ function FoundationsBand() {
     icon: "edit",
     tone: "clay",
     title: ctx.content.writing.title,
-    desc: "Planning a writing unit, what the research says, and coaching writing.",
+    desc: "Writing Excellence in eight areas, planning a writing unit, the research, and coaching writing.",
     go: {
       view: "writing"
     }

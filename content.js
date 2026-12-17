@@ -1827,7 +1827,7 @@ window.PB = {
   writing: {
     kicker: "For teachers and TAs",
     title: "Improving Writing",
-    lead: "How we plan a writing unit, what the research says about improving pupils' writing, and how to use coaching to get better at teaching it. Open a section to read it.",
+    lead: "Writing Excellence in eight areas, how we plan a writing unit, what the research says about improving pupils' writing, and how to use coaching to get better at teaching it.",
     planning: {
       title: "Planning for writing",
       term: "Spring 1 · Classic Texts",
@@ -1896,6 +1896,339 @@ window.PB = {
       ],
       evidence: "Pupils' books are the main evidence. Bring two or three books to the coaching conversation and look at the step together."
     },
+    excellence: {
+      title: "Writing Excellence",
+      tagline: "From foundational fluency to confident, independent writers",
+      intro: "Eight areas of writing, each set out in the same six steps. Start with the area that matches what your pupils need most.",
+      steps: [
+        { id: "understand", t: "Understand", q: "What does the evidence suggest?" },
+        { id: "see", t: "See it", q: "What does effective practice look like?" },
+        { id: "try", t: "Try it", q: "What can I use tomorrow?" },
+        { id: "adapt", t: "Adapt it", q: "How can I meet different needs?" },
+        { id: "check", t: "Check it", q: "How do I know pupils have learned?" },
+        { id: "reflect", t: "Reflect", q: "What should I change next?" }
+      ],
+      areas: [
+        {
+          id: "develops", n: "01", icon: "brain", title: "How Writing Develops", sub: "Cognitive load, transcription, composition and working memory.",
+          understand: [
+            { t: "Writing draws on two sets of skills at once: transcription (handwriting or typing, and spelling) and composition (generating ideas, choosing words and building sentences and texts). Pupils need to develop both.", s: ["eef-ks1", "berninger-2002"] },
+            { t: "Working memory can only hold a few new things at once. While handwriting and spelling still take effort, they use up the attention pupils need for ideas and sentences.", s: ["sweller-2019", "kellogg-2008"] },
+            { t: "In the primary years, handwriting fluency and spelling explain a large part of the difference in how much, and how well, pupils compose.", s: ["graham-1997"] },
+            { t: "Writing develops over many years, from telling what you know towards shaping a text for a reader. Each step depends on the earlier skills becoming automatic, which takes extended, deliberate practice.", s: ["kellogg-2008"] }
+          ],
+          see: [
+            "Pupils say a sentence aloud and improve it before they write it down.",
+            "New content, new vocabulary and a new text type are not all introduced in the same lesson.",
+            "Short, frequent handwriting and spelling practice runs alongside composition, not instead of it.",
+            "When a pupil writes very little, the teacher checks handwriting and spelling before deciding the pupil is short of ideas."
+          ],
+          try: [
+            { t: "Say it, then write it", d: "Before writing, pupils rehearse each sentence aloud to a partner, then write it. The sentence is held in mind before the effort of writing it down." },
+            { t: "Take away one load", d: "When the focus is composition, give a word bank for tricky topic words or scribe for some pupils. When the focus is handwriting or spelling, keep the content simple and familiar." },
+            { t: "Two-minute copying check", d: "Pupils copy a familiar sentence for two minutes. Note who is slow or whose letters are poorly formed: they need more handwriting practice." }
+          ],
+          strategies: ["think-pair-share", "modelling"],
+          adapt: [
+            { who: "SEND", d: "For pupils with motor or processing difficulties, separate composing from recording: oral composition, a scribe or typing, with handwriting practice planned at another time." },
+            { who: "EAL", d: "Let pupils plan or talk through ideas in their first language, then rehearse the English sentence aloud before writing it." },
+            { who: "Disadvantage", d: "Pupils with less background knowledge have more to hold in mind. Build the content knowledge first, so writing time is spent on writing." },
+            { who: "Greater depth", d: "Once handwriting and spelling are fluent, raise the compositional demand: a tighter word limit, a harder audience or a change of viewpoint." }
+          ],
+          check: [
+            "Can pupils write a familiar sentence quickly and legibly, without stopping to think about letter formation?",
+            "Does the quality of a pupil's writing drop sharply when the content is new? The load may be too high.",
+            "Compare what a pupil can say with what they write. A big gap points to handwriting or spelling, not ideas."
+          ],
+          reflect: [
+            "Which pupils in my class are held back by handwriting and spelling rather than by ideas?",
+            "In my last writing lesson, how many new things were pupils asked to manage at once?",
+            "What one load could I take away next week so pupils can focus on the writing goal?"
+          ]
+        },
+        {
+          id: "foundations", n: "02", icon: "edit", title: "Writing Foundations", sub: "Handwriting, spelling, dictation and sentence fluency.",
+          understand: [
+            { t: "Teaching handwriting improves its legibility and fluency, and also improves the length and quality of pupils' writing.", s: ["santangelo-2016"] },
+            { t: "Spelling should be taught explicitly, building on phonics, and pupils need extensive practice so that it becomes automatic.", s: ["eef-ks1", "eef-ks2"] },
+            { t: "Teaching spelling and composition together improves both, which suggests the two develop together rather than one after the other.", s: ["berninger-2002"] },
+            { t: "Teaching pupils to construct sentences, with plenty of practice, builds the fluency that frees attention for the whole text.", s: ["eef-ks2", "ies-2012"] }
+          ],
+          see: [
+            "Short daily handwriting practice, with the teacher watching how letters are formed, not just the finished line.",
+            "Spelling taught as patterns and word families, then practised in sentences, not only in tests.",
+            "Dictation: the teacher reads a sentence that uses taught words and punctuation, pupils hold it in mind and write it, then check it together.",
+            "Pupils write often: frequent short pieces build fluency."
+          ],
+          try: [
+            { t: "Three-sentence dictation", d: "Dictate three sentences that use this week's spelling pattern and punctuation focus. Pupils write them, check against the correct version and correct in a different colour." },
+            { t: "Handwriting from a model", d: "Model the letter or join on the board, describing the movement as you go. Pupils practise five, circle their best and say why it is the best." },
+            { t: "Sentence sprints", d: "Show a picture and give two minutes. Pupils write as many accurate simple sentences as they can, then choose their best to read aloud." }
+          ],
+          strategies: ["mini-whiteboards", "low-stakes-quizzes"],
+          adapt: [
+            { who: "SEND", d: "Use one consistent letter-formation script, wider lines and pencil grips where needed. For persistent motor difficulties, ask the SENCo about touch-typing." },
+            { who: "EAL", d: "Teach the meaning and pronunciation of spelling words, not just the letters. Choose dictation sentences that model common English sentence patterns." },
+            { who: "Disadvantage", d: "Make sure the practice happens in school. Do not rely on home practice for spelling and handwriting." },
+            { who: "Greater depth", d: "Dictate longer sentences with several clauses, and investigate word origins, prefixes and suffixes." }
+          ],
+          check: [
+            "A short weekly dictation shows whether spelling patterns carry over into sentences, not just lists.",
+            "Watch pupils as they write: letter-formation errors are visible before they become habits.",
+            "Count the words written in a timed task at the start and end of a half term."
+          ],
+          reflect: [
+            "Are my spelling lessons teaching patterns, or only testing lists?",
+            "Whose handwriting has not improved this term, and what have I changed for them?",
+            "Do pupils use the spellings they have been taught in their independent writing?"
+          ]
+        },
+        {
+          id: "sentence-craft", n: "03", icon: "sliders", title: "Sentence Craft", sub: "Sentence combining, expanding, manipulating and refining.",
+          understand: [
+            { t: "Sentence combining, where pupils join short sentences into longer and more varied ones, improves the quality of pupils' writing.", s: ["graham-perin-2007", "saddler-2005"] },
+            { t: "Sentence construction should be taught and practised, with pupils discussing the effect of different choices, rather than taught as separate grammar exercises.", s: ["eef-ks2", "myhill-2012"] },
+            { t: "Grammar taught within writing, linking a structure to its effect on the reader, improves pupils' writing. In one large study the benefit was greatest for more able writers.", s: ["myhill-2012"] },
+            { t: "Explicit, repeated practice at sentence level, such as expanding short sentences and using conjunctions, builds the foundations for longer texts.", s: ["hochman-2017"] }
+          ],
+          see: [
+            "Short sentence activities that use the content pupils are studying.",
+            "The teacher asks: which version works better for the reader, and why?",
+            "Pupils practise one sentence structure several times before using it in a longer piece.",
+            "Grammatical terms are used, and always linked to what the structure does."
+          ],
+          try: [
+            { t: "Combine it", d: "Give two or three short sentences, for example \"The fox crept. It was hungry. It was near the farm.\" Pupils combine them in different ways on mini-whiteboards, then discuss which works best." },
+            { t: "Because, but, so", d: "Give a stem from the topic, for example \"Mr Tumnus helped Lucy\". Pupils finish it three times, with because, but and so, and see how each word changes the thinking." },
+            { t: "Expand the sentence", d: "Start with a short sentence, for example \"The door opened.\" Pupils add when, where, how or why, one question at a time." }
+          ],
+          strategies: ["mini-whiteboards", "agree-challenge-build"],
+          adapt: [
+            { who: "SEND", d: "Use sentence frames and colour for the parts of a sentence. Offer fewer choices and a worked example for each structure." },
+            { who: "EAL", d: "Teach the conjunction or structure explicitly, with its meaning, and rehearse it aloud before writing. Compare with the pupil's first language where it helps." },
+            { who: "Disadvantage", d: "Read aloud sentences from rich texts and talk about them. Pupils who read less at home meet fewer models of longer sentences." },
+            { who: "Greater depth", d: "Ask pupils to shape sentences for effect: move a clause for emphasis, cut words for pace, or vary sentence length on purpose across a paragraph." }
+          ],
+          check: [
+            "Can pupils use the taught structure correctly in a sentence of their own, not only in the exercise?",
+            "Can they explain why they chose one version over another?",
+            "Look at longer writing a few weeks later: does the structure appear without a prompt?"
+          ],
+          reflect: [
+            "Are my sentence activities linked to the writing pupils will do, or do they stand alone?",
+            "Which structure do most pupils still avoid, and why?",
+            "How often do pupils talk about the effect of a sentence, not just its parts?"
+          ]
+        },
+        {
+          id: "teaching", n: "04", icon: "modelling", title: "Teaching Writing", sub: "Explicit instruction, worked examples and guided practice.",
+          understand: [
+            { t: "Explicitly teaching pupils strategies for planning, drafting, revising and editing, with modelling and support that is gradually removed, is one of the most effective ways to improve writing.", s: ["graham-2012-meta", "eef-ks2"] },
+            { t: "Modelling, thinking aloud and worked examples show beginners how an expert approaches a task, which reduces the load of learning something new.", s: ["rosenshine", "sweller-2019"] },
+            { t: "Guided practice with a high success rate, followed by independent practice, is a feature of effective teaching.", s: ["rosenshine"] },
+            { t: "Teaching pupils to plan, monitor and evaluate their own writing helps them become independent writers.", s: ["eef-meta", "ies-2012"] }
+          ],
+          see: [
+            "The teacher writes live in front of the class, thinking aloud about choices, changing their mind and correcting mistakes.",
+            "Worked examples and the model text stay on display and are referred to throughout the unit.",
+            "Support is reduced step by step, I do, we do, you do, with a check for understanding at each step.",
+            "Pupils are taught a named strategy, for example a planning routine, and use it until it is automatic."
+          ],
+          try: [
+            { t: "Think aloud one paragraph", d: "Write one paragraph live. Say one decision per sentence out loud, for example \"I'm starting with the setting so the reader can picture it.\"" },
+            { t: "Spot the difference", d: "Show a weaker and a stronger version of the same paragraph. Pupils find what makes the second one stronger, and add it to the toolkit." },
+            { t: "Shared writing with choices", d: "Collect three suggestions for the next sentence on mini-whiteboards, choose one with the class and say why." }
+          ],
+          strategies: ["modelling", "mini-whiteboards", "responsive-teaching"],
+          adapt: [
+            { who: "SEND", d: "Break the model into smaller steps and give a partly completed example. Put a copy of the modelled text on the pupil's desk, not only on the board." },
+            { who: "EAL", d: "Highlight the language in the model: useful phrases, joining words and vocabulary. Let pupils borrow them directly." },
+            { who: "Disadvantage", d: "Pupils who rarely see adults write at home gain a great deal from watching the teacher write and think aloud." },
+            { who: "Greater depth", d: "Ask pupils to critique and improve the teacher's model, or to rewrite it for a different audience." }
+          ],
+          check: [
+            "During guided practice, look at mini-whiteboards: is the success rate high before pupils write independently?",
+            "Can pupils name the strategy they are using and say what to do next?",
+            "Compare independent writing with the model: what carried over, and what did not?"
+          ],
+          reflect: [
+            "Did I model the thinking, or only the finished product?",
+            "When did I take the support away, and was it too early or too late?",
+            "Which part of my modelling would I like a coach to watch?"
+          ]
+        },
+        {
+          id: "sequence", n: "05", icon: "steps", title: "Writing Sequence Builder", sub: "Adaptable teaching sequences based on year group and purpose.",
+          understand: [
+            { t: "Writing can be taught as a process, from planning to publishing, with pupils taught a strategy for each step.", s: ["eef-ks2", "eef-ks1"] },
+            { t: "Pupils should write for a range of purposes and audiences, and learn the features of each form by reading good examples.", s: ["ies-2012", "dfe-2013"] },
+            { t: "The national curriculum and the early years framework set out what pupils should learn about composition, vocabulary, grammar and punctuation in each year.", s: ["dfe-2013", "dfe-eyfs"] },
+            { t: "Learning sticks when new material builds on what is already secure and is reviewed regularly.", s: ["rosenshine"] }
+          ],
+          see: [
+            "A unit starts with a clear purpose and audience, and every lesson builds towards the final piece.",
+            "Grammar and sentence work is chosen because the final piece needs it.",
+            "Earlier units are revisited: pupils apply skills taught before, not only new ones."
+          ],
+          tryIntro: "Choose a year group and a purpose to build a sequence. It follows the stages in Planning for writing; adapt it to your class, your text and the time you have.",
+          try: [],
+          strategies: ["modelling", "peer-self-assessment"],
+          builder: {
+            years: [
+              { id: "r", label: "Reception", focus: "Write recognisable letters, spell words by saying the sounds, and write simple phrases and sentences that others can read." },
+              { id: "y1", label: "Year 1", focus: "Say a sentence before writing it, join words and clauses with and, and use capital letters, full stops, question marks and exclamation marks. Sequence sentences to make short narratives." },
+              { id: "y2", label: "Year 2", focus: "Expanded noun phrases, joining clauses with when, if, that, because, or, and and but, and keeping past or present tense consistent." },
+              { id: "y3", label: "Year 3", focus: "Paragraphs to group related ideas, headings and subheadings, and conjunctions, adverbs and prepositions to show time and cause." },
+              { id: "y4", label: "Year 4", focus: "Fronted adverbials, noun phrases expanded with prepositional phrases, paragraphs organised around a theme, and Standard English forms." },
+              { id: "y5", label: "Year 5", focus: "Relative clauses, modal verbs and adverbs to show possibility, brackets, dashes or commas for parenthesis, and links within and across paragraphs." },
+              { id: "y6", label: "Year 6", focus: "Formal and informal language, the passive voice, a wide range of ways to link ideas, and colons, semi-colons and dashes." }
+            ],
+            purposes: [
+              { id: "entertain", label: "To entertain", forms: "story, poem, play script or diary", features: "a clear opening, build-up and ending, characters shown through action and speech, and vivid description of setting", audience: "a younger class or a class story collection" },
+              { id: "inform", label: "To inform", forms: "report, explanation, instructions, recount or biography", features: "a clear introduction, facts grouped into sections, subject vocabulary, and a concluding summary", audience: "parents, another class or a class information book" },
+              { id: "persuade", label: "To persuade", forms: "letter, advert, leaflet or speech", features: "a clear point of view, reasons with evidence, language that speaks to the reader, and a strong ending", audience: "the headteacher, a local business or the school council" },
+              { id: "discuss", label: "To discuss", forms: "balanced argument or review", features: "an opening question, points for and against with evidence, linking words for contrast, and a reasoned conclusion", audience: "a class debate or the school newsletter" }
+            ]
+          },
+          adapt: [
+            { who: "SEND", d: "Keep the same purpose but shorten the sequence or the final piece, and plan extra guided writing at the stage pupils find hardest." },
+            { who: "EAL", d: "Add a talk stage before writing: pupils retell or rehearse the text type aloud before they write it." },
+            { who: "Disadvantage", d: "Give the hook and knowledge-building stages their full time. Do not assume pupils share the background knowledge the text needs." },
+            { who: "Greater depth", d: "Add a second, freer outcome: the same purpose in a different form, or a piece for a real reader outside school." }
+          ],
+          check: [
+            "At the end of each stage, check that pupils can do what the next stage needs.",
+            "Compare the final pieces with the toolkit: which features did most pupils use, and which did they miss?",
+            "Look back at the last unit with the same purpose: are skills from then still there?"
+          ],
+          reflect: [
+            "Did the sequence give enough time to the stage pupils found hardest?",
+            "Was the grammar focus the one the final piece needed?",
+            "What will I change next time I teach this purpose?"
+          ]
+        },
+        {
+          id: "adaptive", n: "06", icon: "inclusion", title: "Adaptive Writing", sub: "SEND, EAL, disadvantage, greater depth and targeted support.",
+          understand: [
+            { t: "High-quality teaching for pupils with SEND builds on approaches that work for all pupils, such as scaffolding, explicit instruction and flexible grouping, adapted to the individual.", s: ["eef-send"] },
+            { t: "Scaffolds should be temporary: the aim is to remove them as pupils become more independent.", s: ["eef-send", "rosenshine"] },
+            { t: "Pupils learning English as an additional language benefit from support that develops language and content together, with talk before writing.", s: ["gibbons-2015"] },
+            { t: "Teaching assistants should add to the teacher's teaching, not replace it, and help pupils become independent.", s: ["eef-ta"] },
+            { t: "Pupils who are struggling with writing should be identified early and given targeted support that matches their needs.", s: ["eef-ks2", "ofsted-2022"] }
+          ],
+          see: [
+            "The same ambitious writing goal for every pupil, with different routes to reach it.",
+            "Scaffolds such as word banks, sentence frames and partly completed models are planned, and so is their removal.",
+            "Small-group support is linked to what is being taught in class that week.",
+            "Confident writers are stretched by harder thinking, not just by more writing."
+          ],
+          try: [
+            { t: "Scaffold ladder", d: "Prepare three levels of support for the same task: a sentence frame, a word bank, and the model text only. Pupils start where they need to and move up." },
+            { t: "Pre-teach the words", d: "Before the lesson, teach a small group five words they will need, with pictures and spoken sentences." },
+            { t: "Challenge by constraint", d: "For confident writers, add a constraint: no adjectives, exactly 50 words, or the same scene from the villain's point of view." }
+          ],
+          strategies: ["responsive-teaching", "proximity-precise-praise"],
+          adapt: [
+            { who: "SEND", d: "Agree with the SENCo which barrier matters most for each pupil (handwriting, spelling, language, attention or confidence) and adapt for that barrier, not for a label." },
+            { who: "EAL", d: "Plan for the pupil's stage of English: visuals and talk partners early on, then explicit teaching of the language of each text type." },
+            { who: "Disadvantage", d: "Check who is falling behind early and give extra teaching in school time. Make sure they get the same rich texts and real audiences as everyone else." },
+            { who: "Greater depth", d: "Ask for more control and more choice: deliberate effects, a demanding audience, or the same content in two forms." },
+            { who: "If you are a TA", d: "Prompt pupils to use the model and the toolkit rather than writing for them. Ask a question or point to the model, then step back." }
+          ],
+          check: [
+            "Are pupils using less support over time? Keep a note of which scaffolds each pupil still needs.",
+            "Does targeted support show up in pupils' class writing, not only in intervention books?",
+            "Are pupils with SEND and EAL producing writing for the same purposes and audiences as their classmates?"
+          ],
+          reflect: [
+            "Which scaffold have I left in place for too long?",
+            "Is my most confident writer being stretched, or just kept busy?",
+            "Who has not had a chance to write independently this week?"
+          ]
+        },
+        {
+          id: "assess", n: "07", icon: "check-circle", title: "Assess and Respond", sub: "Diagnostic tools, misconceptions and next teaching steps.",
+          understand: [
+            { t: "Formative assessment of writing, including teacher feedback, peer feedback and self-assessment, improves pupils' writing.", s: ["graham-2011-assess"] },
+            { t: "Feedback should move learning forward against clear goals, and pupils need time to act on it.", s: ["eef-feedback"] },
+            { t: "Teachers should find each pupil's specific strengths and needs, for example spelling, sentence construction or organisation, and target teaching at them.", s: ["eef-ks2", "ofsted-2022"] },
+            { t: "Teaching pupils to evaluate their own writing against clear criteria helps them revise on their own.", s: ["eef-meta", "graham-2011-assess"] }
+          ],
+          see: [
+            "After the lesson the teacher reads the books and sorts them: secure, nearly there, not yet.",
+            "Common errors are taught back to the whole class at the start of the next lesson.",
+            "Pupils revise with one clear focus from the toolkit."
+          ],
+          misconceptions: [
+            { m: "A sentence is a line of writing.", sign: "Full stops at the ends of lines, or none at all.", next: "Say the sentence, count the ideas and mark where each ends. Dictate pairs of short sentences." },
+            { m: "More adjectives make better writing.", sign: "Strings of adjectives before every noun.", next: "Compare a precise noun with an adjective-heavy phrase. Ask pupils to choose one adjective, or none." },
+            { m: "Editing means copying it out neatly.", sign: "The best copy has the same errors as the draft.", next: "Model one edit with one focus, and mark changes in purple pen." },
+            { m: "A comma can join two sentences.", sign: "Long runs of clauses joined by commas.", next: "Teach that two sentences need a full stop or a joining word. Sort correct and incorrect examples." },
+            { m: "Paragraphs are just for length.", sign: "New paragraphs start at random points.", next: "Sort sentences into groups by topic or time, and name the job of each paragraph." },
+            { m: "Spelling only counts in spelling tests.", sign: "Taught words are misspelt in independent writing.", next: "Before handing in, pupils check five taught words in their own writing." }
+          ],
+          try: [
+            { t: "Sort the books", d: "After the lesson, sort books into three piles against the lesson goal. Plan the start of the next lesson for the middle pile." },
+            { t: "Whole-class feedback sheet", d: "Note three strengths, three common errors and two examples to share. Start the next lesson with them." },
+            { t: "One-focus edit", d: "Name one focus, show one example being fixed, then give pupils ten minutes to find and fix it in their own work." }
+          ],
+          strategies: ["whole-class-feedback", "peer-self-assessment", "responsive-teaching"],
+          adapt: [
+            { who: "SEND", d: "Assess what pupils can compose aloud as well as on paper, so handwriting or spelling difficulties do not hide what they know." },
+            { who: "EAL", d: "Separate errors of English from errors of writing: a pupil may plan and organise well while still learning English grammar." },
+            { who: "Disadvantage", d: "Spot gaps early with regular low-stakes checks, and close them in class rather than leaving them to home." },
+            { who: "Greater depth", d: "Use criteria about the effect on the reader, not just a list of features, so feedback pushes beyond the checklist." }
+          ],
+          check: [
+            "Are pupils acting on feedback? Look for the edits, not for the comments.",
+            "Does the error you taught back appear less often in the next piece?",
+            "Can pupils say what they need to improve next in their writing?"
+          ],
+          reflect: [
+            "What did pupils' books tell me this week that I did not expect?",
+            "Is my marking changing my teaching, or only recording it?",
+            "Which misconception keeps coming back, and how will I teach it differently?"
+          ]
+        },
+        {
+          id: "purpose", n: "08", icon: "sparkle", title: "Writing for Purpose", sub: "Authentic audiences, creativity, publishing and pupil agency.",
+          understand: [
+            { t: "Pupils should write for a range of purposes and audiences, and know who they are writing for.", s: ["ies-2012", "dfe-2013"] },
+            { t: "Real audiences and chances to publish can increase pupils' motivation to write.", s: ["young-2021", "cremin-2012"] },
+            { t: "Some choice over topic and form, within a clear structure, helps pupils see themselves as writers.", s: ["young-2021", "cremin-2012"] },
+            { t: "Teachers who write themselves and share their writing help build a community of writers in the classroom.", s: ["cremin-2012"] }
+          ],
+          see: [
+            "Every unit names its real reader at the start: another class, parents, a local business or the school website.",
+            "Published writing is displayed, read aloud or sent.",
+            "Some writing time gives pupils a choice of topic or form.",
+            "Pupils talk about themselves as writers and about the writers they admire."
+          ],
+          try: [
+            { t: "Name the reader", d: "Start the unit by telling pupils exactly who will read the final piece and why. Write the reader's name on the toolkit." },
+            { t: "Author's chair", d: "At the end of the week, two pupils read their writing to the class. Classmates give one specific compliment and ask one question." },
+            { t: "Free-choice slot", d: "Give one short session a week in which pupils choose what to write, using what they have been taught." }
+          ],
+          strategies: ["think-pair-share", "proximity-precise-praise"],
+          adapt: [
+            { who: "SEND", d: "Offer different ways to publish: typed, recorded, illustrated or performed, so every pupil can share their writing." },
+            { who: "EAL", d: "Value writing in a first language for some purposes, for example a dual-language book for younger pupils." },
+            { who: "Disadvantage", d: "Make sure every pupil has a real reader in school. Not every family can be the audience at home." },
+            { who: "Greater depth", d: "Ask confident writers to write for a demanding real reader, for example a letter to a local councillor or a review for the school website." }
+          ],
+          check: [
+            "Can pupils say who they are writing for, and how that changed their choices?",
+            "Do pupils choose to write in their own time? Ask them.",
+            "Did the published piece reach its reader, and did the reader respond?"
+          ],
+          reflect: [
+            "Which of this term's writing pieces reached a real reader?",
+            "Where could pupils have more choice next half term?",
+            "When did I last share my own writing with the class?"
+          ]
+        }
+      ]
+    },
     sources: [
       { id: "school", short: "St Anne's English guidance", cite: "St Anne's Catholic Primary School. Planning an English Unit: Spring 1, Classic Texts. Internal guidance." },
       { id: "eef-ks1", short: "EEF 2020", cite: "Education Endowment Foundation (2020). Improving Literacy in Key Stage 1. Guidance report, second edition." },
@@ -1903,7 +2236,26 @@ window.PB = {
       { id: "eef-meta", short: "EEF 2025", cite: "Education Endowment Foundation (2025). Metacognition and Self-Regulated Learning. Guidance report, updated edition." },
       { id: "eef-feedback", short: "EEF 2021", cite: "Education Endowment Foundation (2021). Teacher Feedback to Improve Pupil Learning. Guidance report." },
       { id: "eef-ta", short: "EEF 2018", cite: "Sharples, J., Webster, R. and Blatchford, P. (2015, updated 2018). Making Best Use of Teaching Assistants. Education Endowment Foundation guidance report." },
-      { id: "rosenshine", short: "Rosenshine 2012", cite: "Rosenshine, B. (2012). Principles of Instruction: research-based strategies that all teachers should know. American Educator, 36(1), 12–19 and 39." }
+      { id: "rosenshine", short: "Rosenshine 2012", cite: "Rosenshine, B. (2012). Principles of Instruction: research-based strategies that all teachers should know. American Educator, 36(1), 12–19 and 39." },
+      { id: "graham-1997", short: "Graham et al. 1997", cite: "Graham, S., Berninger, V. W., Abbott, R. D., Abbott, S. P. and Whitaker, D. (1997). Role of mechanics in composing of elementary school students: a new methodological approach. Journal of Educational Psychology, 89(1), 170–182." },
+      { id: "berninger-2002", short: "Berninger et al. 2002", cite: "Berninger, V. W., Vaughan, K., Abbott, R. D., Begay, K., Coleman, K. B., Curtin, G., Hawkins, J. M. and Graham, S. (2002). Teaching spelling and composition alone and together: implications for the simple view of writing. Journal of Educational Psychology, 94(2), 291–304." },
+      { id: "kellogg-2008", short: "Kellogg 2008", cite: "Kellogg, R. T. (2008). Training writing skills: a cognitive developmental perspective. Journal of Writing Research, 1(1), 1–26." },
+      { id: "sweller-2019", short: "Sweller et al. 2019", cite: "Sweller, J., van Merriënboer, J. J. G. and Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. Educational Psychology Review, 31(2), 261–292." },
+      { id: "santangelo-2016", short: "Santangelo and Graham 2016", cite: "Santangelo, T. and Graham, S. (2016). A comprehensive meta-analysis of handwriting instruction. Educational Psychology Review, 28(2), 225–265." },
+      { id: "graham-perin-2007", short: "Graham and Perin 2007", cite: "Graham, S. and Perin, D. (2007). Writing Next: effective strategies to improve writing of adolescents in middle and high schools. Alliance for Excellent Education." },
+      { id: "saddler-2005", short: "Saddler and Graham 2005", cite: "Saddler, B. and Graham, S. (2005). The effects of peer-assisted sentence-combining instruction on the writing performance of more and less skilled young writers. Journal of Educational Psychology, 97(1), 43–54." },
+      { id: "myhill-2012", short: "Myhill et al. 2012", cite: "Myhill, D., Jones, S., Lines, H. and Watson, A. (2012). Re-thinking grammar: the impact of embedded grammar teaching on students' writing and students' metalinguistic understanding. Research Papers in Education, 27(2), 139–166." },
+      { id: "hochman-2017", short: "Hochman and Wexler 2017", cite: "Hochman, J. C. and Wexler, N. (2017). The Writing Revolution: a guide to advancing thinking through writing in all subjects and grades. Jossey-Bass." },
+      { id: "ies-2012", short: "Graham et al. 2012 (IES)", cite: "Graham, S., Bollinger, A., Booth Olson, C., D'Aoust, C., MacArthur, C., McCutchen, D. and Olinghouse, N. (2012). Teaching Elementary School Students to Be Effective Writers: a practice guide (NCEE 2012-4058). Institute of Education Sciences, US Department of Education." },
+      { id: "graham-2012-meta", short: "Graham et al. 2012", cite: "Graham, S., McKeown, D., Kiuhara, S. and Harris, K. R. (2012). A meta-analysis of writing instruction for students in the elementary grades. Journal of Educational Psychology, 104(4), 879–896." },
+      { id: "graham-2011-assess", short: "Graham, Harris and Hebert 2011", cite: "Graham, S., Harris, K. R. and Hebert, M. (2011). Informing Writing: the benefits of formative assessment. Alliance for Excellent Education." },
+      { id: "eef-send", short: "EEF 2020 (SEND)", cite: "Education Endowment Foundation (2020). Special Educational Needs in Mainstream Schools. Guidance report." },
+      { id: "gibbons-2015", short: "Gibbons 2015", cite: "Gibbons, P. (2015). Scaffolding Language, Scaffolding Learning: teaching English language learners in the mainstream classroom. Second edition. Heinemann." },
+      { id: "ofsted-2022", short: "Ofsted 2022", cite: "Ofsted (2022). Research review series: English." },
+      { id: "dfe-2013", short: "DfE 2013", cite: "Department for Education (2013). The national curriculum in England: English programmes of study, key stages 1 and 2." },
+      { id: "dfe-eyfs", short: "DfE EYFS", cite: "Department for Education. Statutory framework for the early years foundation stage (early learning goal for writing)." },
+      { id: "young-2021", short: "Young and Ferguson 2021", cite: "Young, R. and Ferguson, F. (2021). Writing for Pleasure: theory, research and practice. Routledge." },
+      { id: "cremin-2012", short: "Cremin and Myhill 2012", cite: "Cremin, T. and Myhill, D. (2012). Writing Voices: creating communities of writers. Routledge." }
     ]
   },
 };

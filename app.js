@@ -39,6 +39,12 @@ function ensurePro(c, legacy) {
   if (!c.classroom && window.PB && window.PB.classroom) c.classroom = JSON.parse(JSON.stringify(window.PB.classroom));
   /* "Improving Writing" added in December 2026: give it to devices holding older saved content */
   if (!c.writing && window.PB && window.PB.writing) c.writing = JSON.parse(JSON.stringify(window.PB.writing));
+  /* "Writing Excellence" (eight areas) added later in December 2026: give it, and its sources, to devices holding older saved writing content */
+  if (c.writing && window.PB && window.PB.writing && window.PB.writing.excellence && !c.writing.excellence) {
+    c.writing.excellence = JSON.parse(JSON.stringify(window.PB.writing.excellence));
+    const have = new Set((c.writing.sources || []).map(x => x.id));
+    c.writing.sources = (c.writing.sources || []).concat((window.PB.writing.sources || []).filter(x => !have.has(x.id)).map(x => Object.assign({}, x)));
+  }
   c.meta = m;
   return c;
 }
@@ -81,6 +87,10 @@ function parseHash() {
   if (view === "classroom") return {
     view: "classroom"
   };
+  if (view === "writing" && id) return {
+    view: "writingarea",
+    id
+  };
   if (view === "writing") return {
     view: "writing"
   };
@@ -113,6 +123,7 @@ function routeToHash(r) {
   if (r.view === "coachvisit") return "#/coaching/visit/" + r.id;
   if (r.view === "coachcards") return "#/coaching/cards";
   if (r.view === "situation") return "#/classroom/" + r.id;
+  if (r.view === "writingarea") return "#/writing/" + r.id;
   if (r.view === "home") return "#/";
   return "#/" + r.view;
 }
@@ -184,8 +195,16 @@ function SearchOverlay() {
     if (C.writing && C.writing.title) {
       const lines = [];
       const walk = v => { if (typeof v === "string") { if (v.length > 2) lines.push(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.keys(v).forEach(k => { if (k !== "try" && k !== "starterTry" && k !== "s" && k !== "id" && k !== "taSources") walk(v[k]); }); };
-      walk(Object.assign({}, C.writing, { title: "", lead: "", kicker: "", sources: [] }));
+      walk(Object.assign({}, C.writing, { title: "", lead: "", kicker: "", sources: [], excellence: null }));
       mk({ kind: "writing", ref: { id: "writing" }, title: C.writing.title, sub: C.writing.lead, icon: "edit" }, [["Improving Writing", lines]]);
+      const X = C.writing.excellence;
+      ((X && X.areas) || []).forEach(a => {
+        const st = k => ((X.steps || []).find(z => z.id === k) || { t: k }).t;
+        mk({ kind: "writingarea", ref: { id: a.id }, title: a.title, sub: a.sub, icon: a.icon || "edit" },
+          [[st("understand"), (a.understand || []).map(u => u.t)], [st("see"), a.see || []],
+           [st("try"), (a.try || []).map(t => t.t + ": " + t.d).concat((a.misconceptions || []).map(m => m.m + " " + m.next))],
+           [st("adapt"), (a.adapt || []).map(x => x.who + ": " + x.d)], [st("check"), a.check || []], [st("reflect"), a.reflect || []]]);
+      });
     }
     if (C.ethos && (C.meta.ethosMode || "faith") !== "none") {
       const lines = [];
@@ -258,6 +277,7 @@ function SearchOverlay() {
     else if (e.kind === "coaching") ctx.go({ view: "coaching" });
     else if (e.kind === "classroom") ctx.go({ view: "situation", id: e.ref.id });
     else if (e.kind === "writing") ctx.go({ view: "writing" });
+    else if (e.kind === "writingarea") ctx.go({ view: "writingarea", id: e.ref.id });
     else if (e.kind === "ethos") ctx.go({ view: "ethos" });
     else ctx.go({ view: "foundations" });
   };
@@ -275,7 +295,7 @@ function SearchOverlay() {
     const el = document.getElementById("sr-opt-" + sel);
     if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
   }, [sel]);
-  const TAGS = { research: "Research", foundation: "Foundations", coaching: "Coaching", ethos: "Ethos", classroom: "My class", writing: "Writing" };
+  const TAGS = { research: "Research", foundation: "Foundations", coaching: "Coaching", ethos: "Ethos", classroom: "My class", writing: "Writing", writingarea: "Writing" };
   /* One order for the eye and the keyboard: rows are drawn in exactly the order of `results`. */
   const Row = (r, flatIndex) => {
     const e = r.e;
@@ -505,6 +525,7 @@ function App() {
     else if (route.view === "card") page = st ? st.title + " \u00b7 quick-reference card" : "Quick-reference card";
     else if (route.view === "coachvisit") page = st ? st.title + " \u00b7 coaching card" : "Coaching card";
     else if (route.view === "coachcards") page = "All coaching cards";
+    else if (route.view === "writingarea") { const x = ((shown.writing && shown.writing.excellence && shown.writing.excellence.areas) || []).find(y => y.id === route.id); page = x ? x.title + " \u00b7 Writing Excellence" : "Writing area not found"; }
     else if (route.view === "situation") { const x = ((shown.classroom && shown.classroom.situations) || []).find(y => y.id === route.id); page = x ? x.title : "Situation not found"; }
     else if (route.view === "cards") { const ph = shown.phases.find(x => x.id === route.id); page = (ph ? ph.label + " \u00b7 " : "") + "quick-reference cards"; }
     const base = shown.meta.title + " \u00b7 " + shown.meta.school;
@@ -704,7 +725,9 @@ function App() {
     id: route.id
   });else if (route.view === "cards") view = React.createElement(window.CardsView, {
     phase: route.id
-  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "classroom" && window.ClassroomView) view = React.createElement(window.ClassroomView);else if (route.view === "writing" && window.WritingView) view = React.createElement(window.WritingView);else if (route.view === "situation" && window.SituationView) view = React.createElement(window.SituationView, {
+  });else if (route.view === "foundations") view = React.createElement(FoundationsView);else if (route.view === "research") view = React.createElement(ResearchView);else if (route.view === "ethos") view = React.createElement(EthosView);else if (route.view === "plan") view = React.createElement(window.ActionPlanView);else if (route.view === "print") view = React.createElement(window.PrintView);else if (route.view === "coaching" && window.CoachingView) view = React.createElement(window.CoachingView);else if (route.view === "classroom" && window.ClassroomView) view = React.createElement(window.ClassroomView);else if (route.view === "writing" && window.WritingView) view = React.createElement(window.WritingView);else if (route.view === "writingarea" && window.WritingAreaView) view = React.createElement(window.WritingAreaView, {
+    id: route.id
+  });else if (route.view === "situation" && window.SituationView) view = React.createElement(window.SituationView, {
     id: route.id
   });else if (route.view === "coachvisit" && window.CoachVisitView) view = React.createElement(window.CoachVisitView, {
     id: route.id

@@ -1443,98 +1443,6 @@ window.Icon = Icon;
   };
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>");
 
-  /* --- This term's focus (home page) --- */
-  function TermFocusBand() {
-    const ctx = window.useCtx();
-    const C = ctx.content,
-      T = C.termFocus;
-    if (!T || !(T.strategies || []).length && !ctx.editMode) return null;
-    const chosen = (T.strategies || []).map(id => C.strategies.find(s => s.id === id)).filter(s => s && !s.hidden);
-    const avail = C.strategies.filter(s => !s.hidden && !(T.strategies || []).includes(s.id));
-    return h("section", {
-      className: "tf-band"
-    }, h("div", {
-      className: "tf-inner"
-    }, h("div", {
-      className: "tf-side"
-    }, h("div", {
-      className: "tf-kick"
-    }, h(window.Icon, {
-      name: "sparkle",
-      size: 15
-    }), "This term's focus"), h("h2", {
-      className: "tf-term"
-    }, h(window.Editable, {
-      value: T.term,
-      path: ["termFocus", "term"],
-      tag: "span"
-    })), h(window.Editable, {
-      className: "tf-note text-pretty",
-      tag: "p",
-      value: T.note,
-      path: ["termFocus", "note"]
-    }), h("button", {
-      className: "tf-plan no-print",
-      onClick: () => ctx.go({
-        view: "plan"
-      })
-    }, h(window.Icon, {
-      name: "edit",
-      size: 15
-    }), "Open my action plan", h(window.Icon, {
-      name: "arrow-right",
-      size: 14
-    })), C.coaching && C.coaching.title && h("a", {
-      className: "tf-how no-print",
-      href: "#/coaching",
-      onClick: e => { e.preventDefault(); ctx.go({ view: "coaching" }); }
-    }, "How we work on this: coaching in pairs")), h("div", {
-      className: "tf-strats"
-    }, chosen.map(s => h("div", {
-      key: s.id,
-      className: "tf-chip-wrap",
-      style: window.phaseVars(s.phase)
-    }, h("button", {
-      className: "tf-chip",
-      onClick: () => ctx.go({
-        view: "strategy",
-        id: s.id
-      })
-    }, h("span", {
-      className: "tf-ic"
-    }, h(window.Icon, {
-      name: s.icon,
-      size: 22
-    })), h("span", {
-      className: "tf-body"
-    }, h("span", {
-      className: "tf-t"
-    }, s.title), h("span", {
-      className: "tf-s"
-    }, s.summary)), h(window.Icon, {
-      name: "arrow-right",
-      size: 16
-    })), ctx.editMode && h("button", {
-      className: "tf-x",
-      title: "Remove from focus",
-      onClick: () => ctx.edit(["termFocus", "strategies"], T.strategies.filter(x => x !== s.id))
-    }, h(window.Icon, {
-      name: "close",
-      size: 13
-    })))), ctx.editMode && avail.length > 0 && h("select", {
-      className: "tf-add",
-      value: "",
-      onChange: e => {
-        if (e.target.value) ctx.edit(["termFocus", "strategies"], [...(T.strategies || []), e.target.value]);
-      }
-    }, h("option", {
-      value: ""
-    }, "+ Add a focus strategy\u2026"), avail.map(s => h("option", {
-      key: s.id,
-      value: s.id
-    }, s.title))))));
-  }
-
   /* --- Reflection journal (strategy page) --- */
   function ReflectionJournal({
     id
@@ -1980,7 +1888,6 @@ window.Icon = Icon;
     }, C.meta.school + " \u00b7 " + C.meta.title + " \u00b7 v" + (C.meta.version || 1) + ", " + C.meta.updated));
   }
   Object.assign(window, {
-    TermFocusBand,
     ReflectionJournal,
     ActionPlanView,
     PrintView
@@ -3198,7 +3105,7 @@ function HomeView() {
     path: ["meta", "intro"],
     tag: "p",
     value: C.meta.intro
-  })), !isPhone && pMeta), !isPhone && (C.meta.heroPhoto || ctx.editMode) && pFigure)), pPhaseJump, window.TermFocusBand && React.createElement(window.TermFocusBand, null), /* journey */
+  })), !isPhone && pMeta), !isPhone && (C.meta.heroPhoto || ctx.editMode) && pFigure)), pPhaseJump, /* journey */
   React.createElement("section", {
     className: "section"
   }, React.createElement("div", {

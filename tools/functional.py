@@ -446,7 +446,7 @@ try:
     c1,page,errs=fresh(390,844); nav(page,"#/",800)
     pj=page.evaluate("()=>{const n=document.querySelector('.phase-jump');return n?{n:n.querySelectorAll('button').length,bottom:Math.round(n.getBoundingClientRect().bottom),minH:Math.min(...[...n.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height))}:null}")
     ok("phone home: three phase buttons within the first screen, each at least 44px high", pj and pj["n"]==3 and pj["bottom"]<=844 and pj["minH"]>=44, pj)
-    ok("phone home: this term's focus strategies are the first strategy links, within the first screen", page.evaluate(TOP,".tf-chip")<=844 and page.evaluate(TOP,".tf-chip")<page.evaluate(TOP,".strat-chip"), page.evaluate(TOP,".tf-chip"))
+    ok("phone home: the term-focus band (Autumn 2) is gone, December 2026", page.locator(".tf-band").count()==0 and "This term's focus" not in page.inner_text("body"))
     ok("phone home: first strategy in the journey at or above 1,300px (was 2,821px)", page.evaluate(TOP,".strat-chip")<=1300, page.evaluate(TOP,".strat-chip"))
     order=page.evaluate("()=>{const t=s=>Math.round(document.querySelector(s).getBoundingClientRect().top+scrollY);const ps=[...document.querySelectorAll('.phase-station')];return {lastPhase:Math.round(ps[ps.length-1].getBoundingClientRect().top+scrollY),found:t('.found-band'),prog:t('.home-tail .prog-pill'),fig:document.querySelectorAll('.hero-figure').length,filter:document.querySelectorAll('.filterbar').length,stations:ps.length,chips:document.querySelectorAll('.strat-chip').length,fcards:document.querySelectorAll('.found-band .fcard').length}}")
     ok("phone home: foundations, progress and photograph follow the strategies; nothing is removed", order["found"]>order["lastPhase"] and order["prog"]>order["found"] and order["fig"]==1 and order["stations"]==3 and order["chips"]==15 and order["fcards"]==6 and order["filter"]==0, order)
@@ -520,9 +520,9 @@ try:
     # a damaged record cannot break the page
     page.evaluate("()=>localStorage.setItem('pbpro-edits-v1',JSON.stringify({v:1,units:{research:null,'strategies/modelling/title':{origin:'edit'},'meta/school':'x'}}))"); page.reload(); page.wait_for_timeout(800)
     ok("a damaged change record is ignored and the playbook still opens", page.locator("main h1").count()>=1 and page.locator(".boot-card").count()==0 and not errs, errs[:2])
-    # a term-focus edit is not replaced by the old roll-forward rule
+    # a device still holding a term-focus edit opens normally; the band stays removed
     page.evaluate(SEEDREC({"termFocus/term":U1("Autumn 1 · 2027–28"),"termFocus/strategies":U1(["cold-calling","mini-whiteboards"])})); page.reload(); page.wait_for_timeout(800)
-    ok("a device's term-focus edit is shown as edited", "Autumn 1" in page.locator(".tf-term").inner_text() and page.locator(".tf-chip").count()==2 and "Cold Calling" in page.locator(".tf-strats").inner_text())
+    ok("a device's old term-focus edit does not bring the band back", page.locator(".tf-band").count()==0 and page.locator("main h1").count()>=1 and not errs, errs[:2])
     # a hidden strategy is not linked from the research page
     page.evaluate(SEEDREC({"strategies/modelling/hidden":U1(True)})); page.reload(); page.wait_for_timeout(700); nav(page,"#/research",600)
     ok("a hidden strategy is not linked from the research page", page.locator(".rc-tag:has-text('Modelling')").count()==0 and page.locator(".rc-tag").count()>10)
@@ -552,7 +552,7 @@ try:
     ok("coaching page: jump row, a green main button and a link back to the plan", page.locator(".coach-jump .dt-jump-btn").count()==7 and page.evaluate("()=>getComputedStyle(document.querySelector('.coach .act-btn.primary')).backgroundColor")=="rgb(22, 99, 59)" and page.locator(".coach-plan a").count()==1)
     page.click(".coach-jump .dt-jump-btn:has-text('For the lead')"); page.wait_for_timeout(400)
     ok("coaching page: the jump row reaches 'For the playbook lead'", page.evaluate("()=>{const r=document.getElementById('coach-lead').getBoundingClientRect();return r.top>-10&&r.top<200}"))
-    nav(page,"#/",500); ok("term focus links to how the school works on it", page.locator(".tf-how").count()==1); page.click(".tf-how"); page.wait_for_timeout(500); ok("the term-focus link opens the coaching page", page.url.endswith("#/coaching"))
+    nav(page,"#/",500); page.click(".fcard:has-text('Instructional Coaching')"); page.wait_for_timeout(500); ok("home still links to how the school works in coaching pairs", page.url.endswith("#/coaching"))
     # card and strategy
     nav(page,"#/card/cold-calling",600); n=page.evaluate("()=>window.PB.strategies.find(s=>s.id==='cold-calling').excellent.length")
     ok("quick-reference card: excellent-execution points are numbered with a box each, and carry the general-adaptations note", page.locator(".qr-list.tick li .qr-tick").count()==n and "not specific to a named need" in page.locator(".qr-note").inner_text())
@@ -579,7 +579,7 @@ try:
     # School decisions and remaining defects, 21 November 2026
     # =====================================================================================
     c1,page,errs=fresh(); nav(page,"#/",600)
-    ok("term focus names one strategy, as the coaching page and guide say", page.locator(".tf-chip").count()==1 and "one strategy" in page.locator(".tf-band").inner_text())
+    ok("home: no term-focus band, desktop", page.locator(".tf-band").count()==0 and "Autumn 2" not in page.inner_text("body"))
     ok("home: the tried mark is a personal record, not a score out of 15", "of 15" not in page.locator(".prog-pill").inner_text() and "own record" in page.locator(".prog-pill").inner_text() and page.locator(".prog-pill svg").count()==0)
     ok("desktop home keeps 'Before the journey begins'", "Before the journey begins" in page.locator(".found-band, .fb-side").first.inner_text())
     ok("home: dialogue prompts are labelled for staff and phase meetings", "for staff and phase meetings" in page.locator(".dlg-kick").first.inner_text().lower())

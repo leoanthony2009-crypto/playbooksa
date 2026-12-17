@@ -425,8 +425,23 @@ try:
     # adds about 50 KB of copy, code and styles (about 13 KB compressed), so it was 850 KB. "Improving Writing"
     # (December 2026) adds about 25 KB of copy, code and styles, so it is now 880 KB. It was 1.37 MB before
     # the crest was fixed. The menu, dark mode and offline support (December 2026) add about 10 KB of code and
-    # styles (about 3 KB compressed), so it is now 895 KB.
-    ok("first load is under 895 KB uncompressed and does not fetch the large crest", total<895000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # styles (about 3 KB compressed), so it was 895 KB. The design refresh (December 2026) adds GSAP and
+    # ScrollTrigger (118 KB, about 45 KB compressed) and motion.js, and removes the term-focus band, so it is
+    # now 1,010 KB.
+    ok("first load is under 1,010 KB uncompressed and does not fetch the large crest", total<1010000 and not any(n=="shield.png" for n,_ in sizes), total); c1.close()
+    # ---------- design refresh (December 2026): motion stays out of the way ----------
+    c1=b.new_context(viewport={"width":1280,"height":900}, reduced_motion="reduce"); page=c1.new_page()
+    nav(page,"#/",600); page.evaluate(GATE); page.reload(); page.wait_for_timeout(300)
+    st=page.evaluate("()=>{const h=document.querySelector('.hero h1'),w=document.querySelector('.journey-h .pw-btn');return {op:getComputedStyle(h).opacity,tf:h.style.transform,jh:w&&w.style.getPropertyValue('--jh')}}")
+    ok("reduced motion: the hero stands at once and the journey heading is fully coloured", st["op"]=="1" and not st["tf"] and not st["jh"], st)
+    c1.close()
+    c1=b.new_context(viewport={"width":1280,"height":900}); page=c1.new_page()
+    nav(page,"#/",600); page.evaluate(GATE); page.reload(); page.wait_for_timeout(1600)
+    st=page.evaluate("()=>{const h=document.querySelector('.hero h1');return {gsap:!!window.gsap,op:getComputedStyle(h).opacity,tf:h.style.transform}}")
+    ok("motion: GSAP loads and the hero has fully arrived after 1.6 seconds", st["gsap"] and st["op"]=="1" and not st["tf"], st)
+    page.evaluate("window.scrollTo(0,document.querySelector('.journey-h').getBoundingClientRect().top+scrollY-200)"); page.wait_for_timeout(1200)
+    ok("motion: the journey heading is fully coloured once it is up the screen", page.evaluate("()=>[...document.querySelectorAll('.journey-h .pw-btn')].every(w=>parseFloat(w.style.getPropertyValue('--jh')||'1')>.99)"))
+    c1.close()
     # ---------- content integrity and housekeeping ----------
     if shutil.which("node") and shutil.which("git") and (ROOT/".git").exists():
         cur=subprocess.run(["node",str(ROOT/"tools"/"strategy-hash.js"),os.path.join(site,"content.js")],capture_output=True,text=True).stdout

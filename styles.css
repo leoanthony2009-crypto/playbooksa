@@ -2571,3 +2571,63 @@ button.sf-esc{cursor:pointer; font:inherit}
   :root[data-theme="dark"] .dlg-kick{color:var(--accent-ink, var(--gt-600))}
   :root[data-theme="dark"] .ethos-hero .eh-k, :root[data-theme="dark"] .ethos-hero > div > span{color:#f7dd9b}
 }
+
+/* ============================================================================
+   DESIGN REFRESH (December 2026)
+   A calmer, more confident home page and one motion system across the site.
+   Motion has three layers and nothing else moves (motion.js holds the first two):
+   the hero arrives once a visit, the journey heading lights up with the scroll,
+   and cards and buttons answer the pointer (below). Under reduced motion the
+   rule near the top of this file stops every transition, and motion.js does nothing.
+   ============================================================================ */
+:root{
+  --ease-ui:cubic-bezier(.2,.8,.2,1);
+  --sh-lift:0 10px 24px rgba(19,32,26,.09);
+}
+@media screen{ :root[data-theme="dark"]{--sh-lift:0 10px 24px rgba(0,0,0,.45)} }
+
+/* hero: a bigger photograph in a softer frame, a larger title */
+@media (min-width:881px){
+  .hero-inner{padding:72px 28px 68px}
+  .hero-grid{grid-template-columns:1fr 1fr; gap:64px}
+  .hero h1{font-size:clamp(44px,5.2vw,70px); line-height:1.04; letter-spacing:-.035em; max-width:11ch}
+  .hero-figure{aspect-ratio:5/4.4; border-radius:var(--r-xl); box-shadow:var(--sh-lg)}
+}
+.hero-figure{border-radius:var(--r-xl)}
+.hero-figure img{transform-origin:50% 60%}
+
+/* the journey heading is the page's statement: larger, so it can light up */
+.journey-h{font-size:clamp(30px,4.4vw,52px) !important; letter-spacing:-.03em; line-height:1.08}
+.sec-head .sh-kick{letter-spacing:.14em}
+
+/* softer resting depth on the journey's stations */
+.phase-station, .found-band{box-shadow:var(--sh-sm)}
+
+/* ---- motion layer: hover and press ------------------------------------------------------
+   Linked cards lift 2px with a soft shadow; buttons step up 1px; a press sinks 1px and
+   scales .985. Hover moves only for a mouse or trackpad; press works for touch as well. */
+.fcard, .strat-chip, .rcard, .dt-nav a, .evidence-chip, .cl-pick, .cl-chip, .wr-chip, .sr-item{
+  transition:transform .18s var(--ease-ui), box-shadow .18s var(--ease-ui), border-color .15s ease, background-color .15s ease, color .15s ease}
+.act-btn, .tb-btn, .chip-filter, .gate-btn, .su-btn, .en-btn, .pw-go, .dr-cta, .phase-jump-btn, .dt-back{
+  transition:transform .15s var(--ease-ui), box-shadow .15s var(--ease-ui), border-color .15s ease, background-color .15s ease, color .15s ease}
+@media (hover:hover) and (pointer:fine){
+  .fcard:hover, .strat-chip:hover, .rcard:hover, .dt-nav a:hover, .evidence-chip:hover, .cl-pick:hover, .cl-chip:hover, .wr-chip:hover{
+    transform:translateY(-2px); box-shadow:var(--sh-lift)}
+  .act-btn:hover, .tb-btn:hover, .chip-filter:hover, .gate-btn:hover, .su-btn:hover, .en-btn:hover, .dr-cta:hover{transform:translateY(-1px)}
+  .fcard .fc-go svg, .strat-chip > svg:last-child, .pw-go svg, .act-btn svg:last-child{transition:transform .15s var(--ease-ui)}
+  .fcard:hover .fc-go svg, .pw-go:hover svg{transform:translateX(3px)}
+}
+.fcard:active, .strat-chip:active, .rcard:active, .dt-nav a:active, .cl-pick:active, .cl-chip:active, .wr-chip:active,
+.act-btn:active, .tb-btn:active, .chip-filter:active, .gate-btn:active, .su-btn:active, .en-btn:active, .dr-cta:active,
+.phase-jump-btn:active, .pw-go:active{transform:translateY(1px) scale(.985); transition-duration:.09s}
+.strat-chip:focus-visible, .fcard:focus-visible{transform:translateY(-2px); box-shadow:var(--sh-lift)}
+
+/* the scroll moment animates opacity on these words, so they get their own layer while it runs */
+/* motion.js moves --jh on each word from 0 (resting grey, still 3.5:1 contrast for this large
+   text) to 1 (its full colour). Without motion.js --jh stays 1, so the words read as before. */
+.journey-h{--jh-rest:#7c877f}
+@media screen{ :root[data-theme="dark"] .journey-h{--jh-rest:#6a756d} }
+@media screen{
+  .journey-h .pw:not(.open) .pw-btn:not(:hover){color:color-mix(in srgb, var(--accent-ink) calc(var(--jh, 1) * 100%), var(--jh-rest))}
+  .journey-h .jh-dot{color:color-mix(in srgb, var(--ink-900) calc(var(--jh, 1) * 100%), var(--jh-rest))}
+}

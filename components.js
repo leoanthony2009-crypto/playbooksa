@@ -3022,7 +3022,9 @@ function JourneyHeading({
     className: "text-pretty journey-h"
   }, phases.map((p, i) => React.createElement(React.Fragment, {
     key: p.id
-  }, i > 0 && " · ", React.createElement(PhaseWord, {
+  }, i > 0 && React.createElement("span", {
+    className: "jh-dot"
+  }, " · "), React.createElement(PhaseWord, {
     phase: p
   }))));
 }
@@ -3063,9 +3065,7 @@ function HomeView() {
     path: ["meta", "heroPhoto"],
     label: "Add your hero photo",
     eager: true
-  }), React.createElement("figcaption", null, React.createElement("span", {
-    className: "hf-dot"
-  }), "In our classrooms"));
+  }));
   /* phone: three buttons that jump to the phases, in place of the filter chips */
   const pPhaseJump = isPhone && React.createElement("nav", {
     className: "phase-jump no-print",
@@ -3081,11 +3081,22 @@ function HomeView() {
     }
   }, p.label)));
   const pFound = showFound && React.createElement(FoundationsBand, null);
+  /* motion.js: the hero arrives once a visit; the journey heading lights up with the scroll */
+  const heroRef = React.useRef(null);
+  const journeyRef = React.useRef(null);
+  React.useLayoutEffect(() => {
+    if (window.pbMotion) window.pbMotion.heroEnter(heroRef.current);
+  }, []);
+  React.useEffect(() => {
+    if (!window.pbMotion || !journeyRef.current) return;
+    return window.pbMotion.journeyMoment(journeyRef.current.querySelector(".journey-h"));
+  }, [ctx.editMode]);
   return React.createElement("div", {
     className: "view-enter"
   }, /* hero */
   React.createElement("section", {
-    className: "hero"
+    className: "hero",
+    ref: heroRef
   }, React.createElement("div", {
     className: "hero-inner hero-grid"
   }, React.createElement("div", {
@@ -3109,7 +3120,8 @@ function HomeView() {
   React.createElement("section", {
     className: "section"
   }, React.createElement("div", {
-    className: "sec-head"
+    className: "sec-head",
+    ref: journeyRef
   }, React.createElement("div", null, React.createElement("div", {
     className: "kicker sh-kick"
   }, "The learning journey"), React.createElement(JourneyHeading, {

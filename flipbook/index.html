@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f3d2d">
+<title>Playbook flipbook · St Anne's Catholic Primary School</title>
+<meta name="description" content="Page through St Anne's Teaching &amp; Learning Playbook as a flipbook: I Do, We Do, You Do, the foundations, the research and instructional coaching.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="St Anne's Catholic Primary School">
+<meta property="og:title" content="Teaching &amp; Learning Playbook · Flipbook">
+<meta property="og:description" content="Page through St Anne's Teaching &amp; Learning Playbook as a flipbook, or download it as a PDF.">
+<meta property="og:url" content="https://playbooksa.netlify.app/flipbook/">
+<meta property="og:image" content="https://playbooksa.netlify.app/photos/flipbook-question.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icons/shield-sm.png">
+<link rel="stylesheet" href="flipbook.css">
+<style>
+html,body{height:100%;margin:0}
+body{background:#e6ebe7;color:#16211c;font:16px/1.5 "Public Sans",system-ui,sans-serif;display:flex;flex-direction:column}
+.sh{display:flex;align-items:center;gap:14px;padding:8px 16px;background:#fff;border-bottom:1px solid #cfd8d2}
+.sh img{width:32px;height:32px}
+.sh h1{margin:0;font:600 18px/1.2 "Fraunces",Georgia,serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh a{color:#0f3d2d;font-weight:600;font-size:15px;text-decoration:none;padding:10px 4px}
+.sh a:hover{text-decoration:underline}
+#flipbook{flex:1;min-height:0;padding:0 16px}
+@media (prefers-color-scheme:dark){body{background:#0b1712;color:#e8eee9}.sh{background:#13241c;border-color:#294236}.sh a{color:#f3e6c4}}
+@media print{.sh{display:none}body{background:#fff;display:block}#flipbook{padding:0}}
+</style>
+</head>
+<body>
+<header class="sh">
+  <img src="../icons/shield-sm.png" alt="St Anne's Catholic Primary School logo">
+  <h1>Teaching &amp; Learning Playbook</h1>
+  <a href="../">Open the playbook</a>
+</header>
+<div id="flipbook" data-flipbook-auto data-pdf="../downloads/playbook-flipbook.pdf"></div>
+<script src="../vendor/page-flip.js"></script>
+<script src="flipbook.js"></script>
+</body>
+</html>

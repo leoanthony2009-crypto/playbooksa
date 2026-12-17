@@ -176,8 +176,9 @@ window.PB = {
   },
 
   /* ------------------------------------------------------- THIS TERM'S FOCUS
-     1–2 strategies the whole school is working on. Edit the ids here, or use
-     Edit mode on the home page to add/remove focus strategies. */
+     No longer shown: the "This term's focus" band (Autumn 2) was taken off the
+     home page in December 2026. The data stays so that copies and edits saved
+     on staff devices still load cleanly. */
   termFocus: {
     term: "Autumn 2 · 2026–27",
     note: "Our whole-school focus this half term: one strategy, worked on in coaching pairs. Try it in your classroom, note the impact on learning, and bring your reflections to your coaching conversation and phase meetings.",

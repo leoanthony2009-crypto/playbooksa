@@ -1485,25 +1485,6 @@ body.editing .coach-card .editable{min-height:60px; display:block}
 .pdc-actions{margin-top:18px}
 
 /* ---- this term's focus ---- */
-.tf-band{max-width:var(--maxw); margin:30px auto -14px; padding:0 28px}
-.tf-inner{background:var(--gold-50); border:1px solid var(--gold-200); border-radius:var(--r-lg); display:grid; grid-template-columns:290px 1fr; gap:26px; padding:24px 26px}
-.tf-kick{display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:12.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--gold-text)}
-.tf-side h3{font-size:24px; margin-top:6px}
-.tf-term{font-size:22px; margin:2px 0 0}
-.tf-note{font-size:14px; color:var(--ink-500); margin-top:8px; line-height:1.55}
-.tf-plan{display:inline-flex; align-items:center; gap:7px; margin-top:14px; background:var(--green-700); color:#fff; border:none; border-radius:var(--r-pill); font-weight:700; font-size:13.5px; padding:9px 16px}
-.tf-plan:hover{background:var(--green-800)}
-.tf-strats{display:grid; gap:10px; align-content:center; min-width:0}
-.tf-chip-wrap{position:relative; min-width:0}
-.tf-chip{display:flex; align-items:center; gap:13px; width:100%; min-width:0; text-align:left; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent,var(--green-700)); border-radius:var(--r-md); padding:12px 16px; transition:.15s; color:var(--ink-500)}
-.tf-chip:hover{border-color:var(--accent,var(--green-700))}
-.tf-ic{flex:none; width:38px; height:38px; border-radius:var(--r-sm); background:var(--accent-soft,var(--green-50)); color:var(--accent-ink,var(--gt-800)); display:grid; place-items:center}
-.tf-body{flex:1; min-width:0}
-.tf-t{display:block; font-family:var(--display); font-weight:700; font-size:16px; color:var(--ink-900)}
-.tf-s{display:block; font-size:13px; color:var(--ink-500); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tf-x{position:absolute; top:-7px; right:-7px; width:22px; height:22px; border-radius:50%; border:1px solid var(--line-strong); background:var(--card); display:grid; place-items:center; color:var(--ink-500)}
-.tf-add{border:1.5px dashed var(--line-strong); background:transparent; border-radius:var(--r-md); padding:10px; font-family:inherit; font-size:14px; color:var(--ink-500)}
-@media(max-width:820px){ .tf-inner{grid-template-columns:1fr; gap:16px} .tf-band{padding:0 18px} }
 
 /* ---- reflection journal ---- */
 .journal{margin:18px 0 6px; background:var(--gold-50); border:1px solid var(--gold-200); border-radius:var(--r-lg); padding:16px 18px}
@@ -1652,7 +1633,7 @@ body.editing .reel-z{display:none}
 
   /* interface chrome never prints */
   .skip-link, .review-tab, .review-panel, .demo-ribbon, .boot, .topbar, .edit-banner, .footer,
-  .tf-band, .search-ov, .setup-ov, .gate, .no-print{display:none !important}
+  .search-ov, .setup-ov, .gate, .no-print{display:none !important}
 
   html, body{background:var(--card) !important}
   body{font-size:10.5pt; line-height:1.45; color:#13201a}
@@ -1793,7 +1774,7 @@ body.editing .reel-z{display:none}
 button.sf-esc{cursor:pointer; font:inherit}
 .jr-box:focus-visible, .ap-box:focus-visible{outline:2px solid var(--green-600); outline-offset:1px}
 @media (hover:none){
-  .dlg-more, .tf-plan, .side-nav a, .rc-tag{min-height:44px; display:inline-flex; align-items:center}
+  .dlg-more, .side-nav a, .rc-tag{min-height:44px; display:inline-flex; align-items:center}
   .review-tab{min-width:44px}
 }
 @media print{
@@ -1808,7 +1789,7 @@ button.sf-esc{cursor:pointer; font:inherit}
    3.0 — DECISIONS ADOPTED AFTER COUNCIL REVIEW
    ============================================================================ */
 /* Icon tiles: a bare line icon beside the heading everywhere except the strategy chips (wayfinding) */
-.fcard .fi, .purpose .p-ico, .block-head .bh-ico, .evidence-chip .ec-ico, .sr-item .sri-ic, .tf-ic, .jr-ic{
+.fcard .fi, .purpose .p-ico, .block-head .bh-ico, .evidence-chip .ec-ico, .sr-item .sri-ic, .jr-ic{
   background:transparent !important; border:none; width:auto; height:auto; border-radius:0; padding:0; display:inline-flex; align-items:center}
 .fcard .fi{color:var(--found); margin-bottom:6px}
 .purpose .p-ico{color:var(--accent-ink); align-self:flex-start; margin-top:2px}
@@ -1816,7 +1797,6 @@ button.sf-esc{cursor:pointer; font:inherit}
 .bh-use .bh-ico{color:var(--gt-700)} .bh-excellent .bh-ico{color:var(--gold-text)} .bh-error .bh-ico{color:var(--danger)}
 .bh-routine .bh-ico{color:var(--we-do-ink)} .bh-inclusion .bh-ico, .bh-leaders .bh-ico{color:var(--gt-600)}
 .evidence-chip .ec-ico, .sr-item .sri-ic{color:var(--accent-ink)}
-.tf-ic{color:var(--accent-ink,var(--gt-800))}
 .jr-ic{color:var(--gt-800)}
 @media print{ .block-head .bh-ico{width:auto; height:auto} }
 
@@ -2169,8 +2149,6 @@ button.sf-esc{cursor:pointer; font:inherit}
   .hero{min-height:0}
   .hero .hero-inner{min-height:0; padding-bottom:6px; display:block}
   .hero .hero-lead{margin-bottom:0}
-  .tf-band .tf-note, .tf-band .tf-plan{display:none}
-  .tf-band .tf-inner{padding-top:16px; padding-bottom:16px}
   .sec-head .sec-sub{display:none}
   .section{padding-top:18px}
   /* strategy: the jump row replaces these two */
@@ -2216,8 +2194,8 @@ button.sf-esc{cursor:pointer; font:inherit}
    ============================================================================ */
 /* screen only, so that the print sizes set earlier in this file are untouched */
 @media screen{
-/* containers share one left edge: the term-focus band and footer match the 1320px pages */
-.tf-band, .footer .footer-inner, .f-bottom-inner{max-width:1320px}
+/* containers share one left edge: the footer matches the 1320px pages */
+.footer .footer-inner, .f-bottom-inner{max-width:1320px}
 /* the coaching page's main button was picking up the grey Foundations accent */
 .page .act-btn.primary{background:var(--green-700); border-color:var(--green-700)}
 /* section headings carry a little more weight than the body text beside them */
@@ -2228,9 +2206,6 @@ button.sf-esc{cursor:pointer; font:inherit}
 .coach-jump{margin:18px 0 6px; grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
 .coach-plan{margin:10px 0 0; font-size:14.5px; color:var(--ink-500)}
 .coach-plan a, .ap-coach a{color:var(--gt-700); font-weight:700; text-decoration:underline; text-underline-offset:3px}
-/* term focus: route into coaching */
-.tf-how{display:inline-flex; align-items:center; min-height:32px; margin-top:10px; font-size:14px; font-weight:700; color:var(--gt-700);
-  text-decoration:underline; text-underline-offset:3px}
 /* action plan: fields read as fields, at a size phones do not zoom on */
 .ap-box{background:var(--card); font-size:16px; padding:10px 12px}
 .jr-box{font-size:16px}
@@ -2249,7 +2224,6 @@ button.sf-esc{cursor:pointer; font:inherit}
 .pb-hint{margin-bottom:10px}
 @media (max-width:880px){
   .hero .hero-inner{padding-bottom:16px}
-  .tf-band .tf-how{margin-top:4px}
   .hint-more{display:none}
   /* small links become comfortable targets */
   .rc-tag, .dlg-more, .ps-cards, .footer .f-nav a, .footer .f-link{min-height:44px; display:inline-flex; align-items:center}
@@ -2649,7 +2623,7 @@ button.sf-esc{cursor:pointer; font:inherit}
    the size Apple and Google recommend. Links inside a sentence keep the line height.
    ============================================================================ */
 @media (pointer:coarse), (max-width:880px){
-  .wr-chip, .dt-back, .tf-how{min-height:44px}
+  .wr-chip, .dt-back{min-height:44px}
   .footer .f-nav a, .footer .f-link, .footer .f-pitch, .f-about .f-pitch{display:flex; align-items:center; min-height:44px; padding-top:0; padding-bottom:0}
   .footer .f-privacy summary.f-link{display:list-item; min-height:44px; padding:12px 0; line-height:20px}
 }
@@ -2658,4 +2632,64 @@ button.sf-esc{cursor:pointer; font:inherit}
   :root[data-theme="dark"] .send-n{color:var(--we-do-ink)}
   :root[data-theme="dark"] .dlg-kick{color:var(--accent-ink, var(--gt-600))}
   :root[data-theme="dark"] .ethos-hero .eh-k, :root[data-theme="dark"] .ethos-hero > div > span{color:#f7dd9b}
+}
+
+/* ============================================================================
+   DESIGN REFRESH (December 2026)
+   A calmer, more confident home page and one motion system across the site.
+   Motion has three layers and nothing else moves (motion.js holds the first two):
+   the hero arrives once a visit, the journey heading lights up with the scroll,
+   and cards and buttons answer the pointer (below). Under reduced motion the
+   rule near the top of this file stops every transition, and motion.js does nothing.
+   ============================================================================ */
+:root{
+  --ease-ui:cubic-bezier(.2,.8,.2,1);
+  --sh-lift:0 10px 24px rgba(19,32,26,.09);
+}
+@media screen{ :root[data-theme="dark"]{--sh-lift:0 10px 24px rgba(0,0,0,.45)} }
+
+/* hero: a bigger photograph in a softer frame, a larger title */
+@media (min-width:881px){
+  .hero-inner{padding:72px 28px 68px}
+  .hero-grid{grid-template-columns:1fr 1fr; gap:64px}
+  .hero h1{font-size:clamp(44px,5.2vw,70px); line-height:1.04; letter-spacing:-.035em; max-width:11ch}
+  .hero-figure{aspect-ratio:5/4.4; border-radius:var(--r-xl); box-shadow:var(--sh-lg)}
+}
+.hero-figure{border-radius:var(--r-xl)}
+.hero-figure img{transform-origin:50% 60%}
+
+/* the journey heading is the page's statement: larger, so it can light up */
+.journey-h{font-size:clamp(30px,4.4vw,52px) !important; letter-spacing:-.03em; line-height:1.08}
+.sec-head .sh-kick{letter-spacing:.14em}
+
+/* softer resting depth on the journey's stations */
+.phase-station, .found-band{box-shadow:var(--sh-sm)}
+
+/* ---- motion layer: hover and press ------------------------------------------------------
+   Linked cards lift 2px with a soft shadow; buttons step up 1px; a press sinks 1px and
+   scales .985. Hover moves only for a mouse or trackpad; press works for touch as well. */
+.fcard, .strat-chip, .rcard, .dt-nav a, .evidence-chip, .cl-pick, .cl-chip, .wr-chip, .sr-item{
+  transition:transform .18s var(--ease-ui), box-shadow .18s var(--ease-ui), border-color .15s ease, background-color .15s ease, color .15s ease}
+.act-btn, .tb-btn, .chip-filter, .gate-btn, .su-btn, .en-btn, .pw-go, .dr-cta, .phase-jump-btn, .dt-back{
+  transition:transform .15s var(--ease-ui), box-shadow .15s var(--ease-ui), border-color .15s ease, background-color .15s ease, color .15s ease}
+@media (hover:hover) and (pointer:fine){
+  .fcard:hover, .strat-chip:hover, .rcard:hover, .dt-nav a:hover, .evidence-chip:hover, .cl-pick:hover, .cl-chip:hover, .wr-chip:hover{
+    transform:translateY(-2px); box-shadow:var(--sh-lift)}
+  .act-btn:hover, .tb-btn:hover, .chip-filter:hover, .gate-btn:hover, .su-btn:hover, .en-btn:hover, .dr-cta:hover{transform:translateY(-1px)}
+  .fcard .fc-go svg, .strat-chip > svg:last-child, .pw-go svg, .act-btn svg:last-child{transition:transform .15s var(--ease-ui)}
+  .fcard:hover .fc-go svg, .pw-go:hover svg{transform:translateX(3px)}
+}
+.fcard:active, .strat-chip:active, .rcard:active, .dt-nav a:active, .cl-pick:active, .cl-chip:active, .wr-chip:active,
+.act-btn:active, .tb-btn:active, .chip-filter:active, .gate-btn:active, .su-btn:active, .en-btn:active, .dr-cta:active,
+.phase-jump-btn:active, .pw-go:active{transform:translateY(1px) scale(.985); transition-duration:.09s}
+.strat-chip:focus-visible, .fcard:focus-visible{transform:translateY(-2px); box-shadow:var(--sh-lift)}
+
+/* the scroll moment animates opacity on these words, so they get their own layer while it runs */
+/* motion.js moves --jh on each word from 0 (resting grey, still 3.5:1 contrast for this large
+   text) to 1 (its full colour). Without motion.js --jh stays 1, so the words read as before. */
+.journey-h{--jh-rest:#7c877f}
+@media screen{ :root[data-theme="dark"] .journey-h{--jh-rest:#6a756d} }
+@media screen{
+  .journey-h .pw:not(.open) .pw-btn:not(:hover){color:color-mix(in srgb, var(--accent-ink) calc(var(--jh, 1) * 100%), var(--jh-rest))}
+  .journey-h .jh-dot{color:color-mix(in srgb, var(--ink-900) calc(var(--jh, 1) * 100%), var(--jh-rest))}
 }
